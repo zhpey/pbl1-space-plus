@@ -366,6 +366,26 @@
   outline: 2px solid var(--lesson-accent);
   outline-offset: 3px;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .lesson-paper-entering > :is(.lesson-paper-group, h3, .lesson-image, .lesson-paragraph:first-of-type) {
+    animation: lesson-paper-enter 220ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+  .lesson-room button[data-open-lesson],
+  .lesson-entry a,
+  .pbl-instrument :is([data-voyager-step], [data-finder-option], [data-evidence], [data-webb-view], [data-webb-cue]) {
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+  }
+  @keyframes lesson-paper-enter {
+    from {
+      opacity: 0.72;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
 @media (min-width: 741px) {
   .lesson-room--atlas .lesson-index {
     background: #10201f;

@@ -373,7 +373,7 @@ export function createOdysseyScene({ scene, camera, makePlanet, invalidate, main
   });
   function select(i) {
     i = (i + destinations.length) % destinations.length;
-    if (i === index && !flight) {
+    if (i === index && (!flight || flight.switched)) {
       hold = 0;
       notify();
       return;
@@ -384,7 +384,14 @@ export function createOdysseyScene({ scene, camera, makePlanet, invalidate, main
       apply(i);
       document.body.style.setProperty('--od-flight', '0');
     } else {
-      flight = { index: i, time: 0, switched: false };
+      // Warm the destination during departure. An early change only redirects
+      // the existing flight, so repeated clicks don't restart the camera move.
+      getStage(i);
+      if (flight && !flight.switched) {
+        flight.index = i;
+      } else {
+        flight = { index: i, time: 0, switched: false, start: flight?.pose, pose: null };
+      }
       const label = document.querySelector('[data-od-flight-target]');
       if (label) label.textContent = `${destinations[index].name} → ${destinations[i].name}`;
     }
@@ -528,26 +535,33 @@ export function createOdysseyScene({ scene, camera, makePlanet, invalidate, main
     if (current) current.visible = true;
     let flyBy = 0,
       warp = 0,
-      transit = 0,
       arrivalShift = 0;
-    if (flight && (moving || reduced.matches)) {
-      flight.time += wallDelta;
+    if (flight) {
+      if (moving) flight.time += Math.min(wallDelta, 0.12);
       const progress = Math.min(1, flight.time / flightDuration);
-      const departure = THREE.MathUtils.smootherstep(progress, 0.02, 0.47);
-      const arrival = 1 - THREE.MathUtils.smootherstep(progress, 0.46, 0.98);
-      warp = departure * arrival;
-      transit = departure * arrival;
+      // Keep the star streaks bright across the cut, then let the incoming
+      // view settle after the streaks have faded.
+      const { lerp, smootherstep } = THREE.MathUtils;
+      const handoff = smootherstep(progress, 0.37, 0.64);
+      const departure = smootherstep(progress, 0, 0.43) * (1 - handoff);
+      const arrival = handoff * (1 - smootherstep(progress, 0.62, 1));
+      flyBy = -5.2 * departure + 7.8 * arrival;
+      arrivalShift = 0.18 * departure - 0.24 * arrival;
+      warp = 0.92 * smootherstep(progress, 0.04, 0.45) * (1 - smootherstep(progress, 0.55, 0.94));
+      if (flight.start) {
+        const blend = smootherstep(progress, 0, 0.34);
+        flyBy = lerp(flight.start.flyBy, flyBy, blend);
+        arrivalShift = lerp(flight.start.arrivalShift, arrivalShift, blend);
+        warp = lerp(flight.start.warp, warp, blend);
+      }
+      flight.pose = { flyBy, arrivalShift, warp };
       document.body.style.setProperty('--od-flight', String(warp));
       if (progress >= 0.5 && !flight.switched) {
         flight.switched = true;
         apply(flight.index);
       }
-      const handoff = THREE.MathUtils.smoothstep(progress, 0.37, 0.62);
-      flyBy = THREE.MathUtils.lerp(-6 * departure, 10 * arrival, handoff);
-      arrivalShift = THREE.MathUtils.lerp(0.18 * departure, -0.26 * arrival, handoff);
       if (progress >= 1) {
         flight = null;
-        document.body.style.setProperty('--od-flight', '0');
       }
     }
     if (touring && moving && !flight) {
@@ -765,12 +779,12 @@ export function createOdysseyScene({ scene, camera, makePlanet, invalidate, main
     }
     stars.rotation.y = dragX * 0.012 + Math.sin(t * 0.025) * 0.003;
     stars.rotation.x = dragY * 0.012;
-    stars.position.z = transit * 4;
+    stars.position.z = warp * 4;
     starMaterial.uniforms.uHeight.value = innerHeight;
     nearStars.material.uniforms.uHeight.value = innerHeight;
     nearStars.visible = quality !== 'low' && !studying;
     nearStars.rotation.set(dragY * 0.027, dragX * 0.027, 0);
-    nearStars.position.set(dragX * 0.015, dragY * 0.015, transit * 1.8);
+    nearStars.position.set(dragX * 0.015, dragY * 0.015, warp * 1.8);
     streaks.material.opacity = warp * 0.75;
     streaks.visible = !!flight;
     streaks.position.z = warp * 4;
@@ -786,7 +800,7 @@ export function createOdysseyScene({ scene, camera, makePlanet, invalidate, main
       quality,
     });
     document.body.dataset.odysseyTour = String(touring);
-    return moving || !!flight;
+    return moving;
   }
   return {
     setActive,

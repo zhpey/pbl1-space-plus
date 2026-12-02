@@ -39,6 +39,12 @@ const readingStyles = {
   unknown: '宇宙证据档案',
   observatory: '深空暗房记录',
 };
+const instrumentFeedback = {
+  '[data-voyager-step]': '[data-mission-reading]',
+  '[data-finder-option], [data-finder-reset]': '[data-finder-result]',
+  '[data-evidence]': '[data-evidence-reading]',
+  '[data-webb-view], [data-webb-cue]': '[data-webb-reading]',
+};
 const external = 'target="_blank" rel="noopener noreferrer"';
 const escape = (text) =>
   String(text).replace(
@@ -161,6 +167,8 @@ export function renderLessonCollection(route) {
 
 export function setupLessonReader(app) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const pendingFeedback = new WeakMap();
+  const activeFeedback = new Map();
   let openedSharedLesson = false;
   function showHeading(heading, smooth) {
     heading.focus({ preventScroll: true });
@@ -181,9 +189,54 @@ export function setupLessonReader(app) {
     else return;
     updateList(section, collection, view);
   }
+
+  function emphasizeInstrumentResult(instrument, resultSelector) {
+    if (motion.matches) return;
+    // Instrument handlers are delegated to document. Read the updated panel on the next frame.
+    if (pendingFeedback.has(instrument)) cancelAnimationFrame(pendingFeedback.get(instrument));
+    const frame = requestAnimationFrame(() => {
+      pendingFeedback.delete(instrument);
+      if (motion.matches || !instrument.isConnected) return;
+      const result = instrument.querySelector(resultSelector);
+      if (!result || typeof result.animate !== 'function') return;
+      activeFeedback.get(result)?.cancel();
+      const animation = result.animate(
+        [{ opacity: 0.78 }, { opacity: 1 }],
+        { duration: 200, easing: 'ease-out' }
+      );
+      activeFeedback.set(result, animation);
+      const clear = () => {
+        if (activeFeedback.get(result) === animation) activeFeedback.delete(result);
+      };
+      animation.onfinish = clear;
+      animation.oncancel = clear;
+    });
+    pendingFeedback.set(instrument, frame);
+  }
+
+  motion.addEventListener('change', () => {
+    if (!motion.matches) return;
+    for (const animation of activeFeedback.values()) animation.cancel();
+    activeFeedback.clear();
+  });
   app.addEventListener('input', update);
   app.addEventListener('change', update);
+  app.addEventListener('change', (event) => {
+    const scale = event.target.closest('[data-scale-target]');
+    if (scale) emphasizeInstrumentResult(scale.closest('.scale-lab'), '[data-scale-reading]');
+  });
   app.addEventListener('click', (event) => {
+    const instrument = event.target.closest('.pbl-instrument');
+    if (instrument) {
+      for (const [controlSelector, resultSelector] of Object.entries(instrumentFeedback)) {
+        const control = event.target.closest(controlSelector);
+        if (!control) continue;
+        if (!control.disabled && control.getAttribute('aria-pressed') !== 'true') {
+          emphasizeInstrumentResult(instrument, resultSelector);
+        }
+        break;
+      }
+    }
     const sceneLink = event.target.closest('[data-lesson-scene]');
     if (sceneLink) window.scrollTo({ top: 0, behavior: 'instant' });
     const button = event.target.closest('[data-open-lesson]');
@@ -198,6 +251,7 @@ export function setupLessonReader(app) {
     if (view.id !== lesson.id) {
       view.id = lesson.id;
       reader.innerHTML = renderArticle(route, lesson);
+      reader.firstElementChild.classList.add('lesson-paper-entering');
       updateList(section, collection, view);
     }
     showHeading(reader.querySelector('#lesson-title'), true);

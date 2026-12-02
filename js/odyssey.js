@@ -212,12 +212,12 @@ export function setupOdysseyExperience() {
       copy.innerHTML = heroCopy(d);
       copy.style.setProperty('--od-accent', d.accent);
       copy.dataset.station = d.id;
-      copy.classList.remove('od-copy-arrive');
-      void copy.offsetWidth;
       copy.classList.add('od-copy-arrive');
+      const panel = document.querySelector('[data-od-facts]');
+      panel.innerHTML = facts(d);
+      panel.classList.add('od-facts-arrive');
     }
     document.body.dataset.odysseyStation = d.id;
-    document.querySelector('[data-od-facts]').innerHTML = facts(d);
     document.querySelector('[data-od-coordinates]').textContent = d.coordinates;
     document.querySelector('[data-od-object]').textContent = d.name;
     document.querySelector('.od-orbital-tag small').textContent = 'EXPLORATION / ' + d.number;
@@ -277,6 +277,7 @@ export function setupOdysseyExperience() {
     observationMode = observationStart(id);
     document.body.dataset.odObservation = id;
     command('observation', { station: selected, mode: observationMode });
+    copy.classList.remove('od-copy-arrive');
     copy.innerHTML = renderObservation(id, observationMode);
     reflect();
     copy.querySelector('h1').focus({ preventScroll: true });
