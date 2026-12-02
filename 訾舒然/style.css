@@ -24,7 +24,9 @@
   border: 1px solid var(--line);
   background: #0a1426a6;
   min-width: 0;
-  transition: border-color .25s, background .25s;
+  transition:
+    border-color 0.25s,
+    background 0.25s;
 }
 .image-exhibition .photo-card:hover {
   transform: none;
@@ -99,7 +101,10 @@
   grid-column: auto;
   grid-row: auto;
 }
-.image-exhibition .gallery-grid:has(> .photo-card:nth-child(-n + 2):last-child) .featured-photo .photo-wrap {
+.image-exhibition
+  .gallery-grid:has(> .photo-card:nth-child(-n + 2):last-child)
+  .featured-photo
+  .photo-wrap {
   height: auto;
   min-height: 0;
   aspect-ratio: 16 / 10;

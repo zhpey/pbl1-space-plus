@@ -3,13 +3,20 @@ export function capturePhotoView(viewer, point) {
   const image = viewer.querySelector('img');
   const bounds = viewer.getBoundingClientRect();
   const picture = image.getBoundingClientRect();
-  const anchor = point || {x:viewer.clientWidth / 2, y:viewer.clientHeight / 2};
+  const anchor = point || { x: viewer.clientWidth / 2, y: viewer.clientHeight / 2 };
   return {
-    viewer, id:viewer.dataset.photo, focused:document.activeElement===viewer,
-    dialogScroll:viewer.closest('.dialog').scrollTop,
-    x:anchor.x, y:anchor.y,
-    relativeX:picture.width ? (bounds.left + viewer.clientLeft + anchor.x - picture.left) / picture.width : 0.5,
-    relativeY:picture.height ? (bounds.top + viewer.clientTop + anchor.y - picture.top) / picture.height : 0.5
+    viewer,
+    id: viewer.dataset.photo,
+    focused: document.activeElement === viewer,
+    dialogScroll: viewer.closest('.dialog').scrollTop,
+    x: anchor.x,
+    y: anchor.y,
+    relativeX: picture.width
+      ? (bounds.left + viewer.clientLeft + anchor.x - picture.left) / picture.width
+      : 0.5,
+    relativeY: picture.height
+      ? (bounds.top + viewer.clientTop + anchor.y - picture.top) / picture.height
+      : 0.5,
   };
 }
 
@@ -17,7 +24,10 @@ export function fitPhotoView(viewer, zoom, snapshot) {
   const image = viewer.querySelector('img');
   const fit = () => {
     if (!viewer.isConnected || !image.naturalWidth) return;
-    const factor = Math.min(viewer.clientWidth / image.naturalWidth, viewer.clientHeight / image.naturalHeight);
+    const factor = Math.min(
+      viewer.clientWidth / image.naturalWidth,
+      viewer.clientHeight / image.naturalHeight
+    );
     const width = image.naturalWidth * factor * zoom;
     const height = image.naturalHeight * factor * zoom;
     image.style.width = `${width}px`;
@@ -35,5 +45,5 @@ export function fitPhotoView(viewer, zoom, snapshot) {
     }
   };
   if (image.complete && image.naturalWidth) fit();
-  else image.addEventListener('load', fit, {once:true});
+  else image.addEventListener('load', fit, { once: true });
 }

@@ -137,7 +137,7 @@ photos.push(
     credit:
       'NASA, ESA, G. Illingworth, D. Magee and P. Oesch (University of California, Santa Cruz), R. Bouwens (Leiden University), and the HUDF09 Team',
     url: 'https://images.nasa.gov/details/GSFC_20171208_Archive_e001651',
-  },
+  }
 );
 
 chapters.forEach((chapter, index) => {

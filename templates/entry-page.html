@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090c0f" />
+    <meta name="description" content="{{DESCRIPTION}}" />
+    <title>{{TITLE}}</title>
+    <link rel="icon" href="{{FAVICON}}" type="image/svg+xml" />
+    {{SEO}}
+    <style>
+      {{PREVIEW_STYLE}}
+    </style>
+    {{PRELOADS}}
+    <script>
+      if (new URLSearchParams(location.search).get('view') === 'fast')
+        document.documentElement.dataset.fastView = 'true';
+    </script>
+    <script type="module" src="{{BASE}}js/{{ENTRY_SCRIPT}}"></script>
+    <link
+      rel="stylesheet"
+      href="{{STYLE_HREF}}"
+      data-site-style
+      media="print"
+      onload="this.media = 'all'"
+      onerror="this.dataset.failed = 'true'"
+    />
+  </head>
+  <body
+    data-entry-route="{{ENTRY_ROUTE}}"
+    style="--launch-earth:url('{{BASE}}assets/odyssey/earth-preview.webp')"
+  >
+    {{LAUNCH_MARKUP}}
+    <div id="space-site" hidden>
+      <a class="skip-link" href="#page-content">跳到探索内容</a>
+      <div id="stage">
+        <p class="visually-hidden" id="scene-description"
+          >三维场景以星空、行星球体和轨道构成，展示当前栏目所选的天体与主题。模型为科普示意，并非真实比例或实时星历。鼠标可拖动视角。键盘聚焦场景后：首页主场景可用左右方向键切换站点，用上下方向键或
+          A、D 旋转视角；其他三维栏目可用方向键旋转视角。加号或等号放大，减号缩小，按 0
+          重置，按空格暂停或继续动态。系统启用减少动态效果时，场景保持静止；页面中的文字、按钮和专题内容提供完整的非三维阅读方式。</p
+        >
+        <canvas
+          id="universe"
+          aria-label="可交互的三维宇宙场景；首页主场景用左右键切换站点、上下键或 A 和 D 旋转，其他栏目用方向键旋转；加减号缩放、0 重置、空格暂停"
+          aria-describedby="scene-description"
+          aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown A D + - = 0 Space"
+          tabindex="0"
+        ></canvas>
+        <div class="stage-shade" aria-hidden="true"></div>
+      </div>
+      <div id="app"></div>
+    </div>
+  </body>
+</html>

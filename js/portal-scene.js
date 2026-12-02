@@ -1,61 +1,69 @@
-import * as THREE from "three";
-import { worlds } from "./worlds.js";
-import { planets } from "./data.js";
+import * as THREE from 'three';
+import { worlds } from './worlds.js';
+import { planets } from './data.js';
 import { createCinemaDirector } from './cinema-scene.js';
 
 // The entrance shares the renderer and the real planet materials with the
 // learning scenes. DOM labels follow projected 3D coordinates, not a CSS grid.
-export function createPortalScene({
-  scene,
-  camera,
-  makePlanet,
-  invalidate,
-  onWorld,
-}) {
+export function createPortalScene({ scene, camera, makePlanet, invalidate, onWorld }) {
   const group = new THREE.Group();
-  group.name = "portal-destinations";
+  group.name = 'portal-destinations';
   group.visible = false;
   scene.add(group);
   // The sky belongs to the entire site. Destination meshes can disappear on
   // navigation without taking the nebula and its three-dimensional stars away.
   const backdrop = new THREE.Group();
-  backdrop.name = "persistent-starfield";
+  backdrop.name = 'persistent-starfield';
   scene.add(backdrop);
-  document.body.dataset.spaceBackdrop = "persistent";
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  document.body.dataset.spaceBackdrop = 'persistent';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const mobile = () => innerWidth < 760;
-  const ids = ["earth", "mars", "venus", "neptune", "saturn"];
-  const bodies = worlds.map((world, i) => {
-    const source =
-      planets.find((p) => p.texture === world.texture) ||
-      planets.find((p) => p.id === ids[i]);
-    const model = makePlanet({
-      ...source,
-      texture: world.texture,
-      color: world.color,
+  const ids = ['earth', 'mars', 'venus', 'neptune', 'saturn'];
+  const bodies = [];
+  let foreground = null,
+    foregroundMoon = null;
+  function prepareWorldModels() {
+    if (bodies.length) return;
+    worlds.forEach((world, i) => {
+      const source =
+        planets.find((p) => p.texture === world.texture) || planets.find((p) => p.id === ids[i]);
+      const model = makePlanet({ ...source, texture: world.texture, color: world.color });
+      model.userData.world = world;
+      group.add(model);
+      bodies.push(model);
     });
-    model.userData.world = world;
-    group.add(model);
-    return model;
-  });
-  const foreground = makePlanet({...planets.find((p) => p.id === "mercury"), texture:"moon"});
-  foreground.rotation.z = -0.32;
-  group.add(foreground);
-  const foregroundMoon = makePlanet(planets.find((p) => p.id === "mercury"));
-  group.add(foregroundMoon);
+    foreground = makePlanet({ ...planets.find((p) => p.id === 'mercury'), texture: 'moon' });
+    foreground.rotation.z = -0.32;
+    group.add(foreground);
+    foregroundMoon = makePlanet(planets.find((p) => p.id === 'mercury'));
+    group.add(foregroundMoon);
+    bodies[0].userData.surface.rotation.y = 2.8;
+  }
 
   // A luminous, soft atmosphere and sparse orbit arcs give the landing scene
   // depth without obscuring the real surface imagery.
-  bodies[0].userData.surface.rotation.y = 2.8;
-  const orbitPaths=[];
-  for(let i=0;i<2;i++){
-    const points=[];
-    for(let j=0;j<=150;j++){
-      const a=(j/150)*Math.PI*1.72;
-      points.push(new THREE.Vector3(Math.cos(a)*(2.2+i*.8),Math.sin(a)*(.82+i*.37),0));
+  const orbitPaths = [];
+  for (let i = 0; i < 2; i++) {
+    const points = [];
+    for (let j = 0; j <= 150; j++) {
+      const a = (j / 150) * Math.PI * 1.72;
+      points.push(
+        new THREE.Vector3(Math.cos(a) * (2.2 + i * 0.8), Math.sin(a) * (0.82 + i * 0.37), 0)
+      );
     }
-    const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color:i?0x7778bd:0x8bb7ed,transparent:true,opacity:i?.11:.18,depthWrite:false}));
-    line.rotation.z=.36;line.position.z=-2.5-i;orbitPaths.push(line);group.add(line);
+    const line = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(points),
+      new THREE.LineBasicMaterial({
+        color: i ? 0x7778bd : 0x8bb7ed,
+        transparent: true,
+        opacity: i ? 0.11 : 0.18,
+        depthWrite: false,
+      })
+    );
+    line.rotation.z = 0.36;
+    line.position.z = -2.5 - i;
+    orbitPaths.push(line);
+    group.add(line);
   }
 
   // A continuous field of turbulent dust and gas, computed locally in a shader.
@@ -90,10 +98,7 @@ export function createPortalScene({
     gl_FragColor=vec4(color*(1.+uTravel*.25),1.);
    }`,
   });
-  const nebula = new THREE.Mesh(
-    new THREE.PlaneGeometry(210, 130),
-    nebulaMaterial,
-  );
+  const nebula = new THREE.Mesh(new THREE.PlaneGeometry(210, 130), nebulaMaterial);
   nebula.position.set(0, 0, -70);
   nebula.renderOrder = -20;
   backdrop.add(nebula);
@@ -122,32 +127,18 @@ export function createPortalScene({
     const c = new THREE.Color().setHSL(
       0.53 + random() * 0.16,
       0.08 + random() * 0.3,
-      0.53 + random() * 0.38,
+      0.53 + random() * 0.38
     );
-    if (i % 11 === 0) c.set("#ecc89e");
+    if (i % 11 === 0) c.set('#ecc89e');
     starColors.push(c.r, c.g, c.b);
-    starSizes.push(
-      random() > 0.987 ? 4 + random() * 3 : 0.5 + Math.pow(random(), 3) * 2.4,
-    );
+    starSizes.push(random() > 0.987 ? 4 + random() * 3 : 0.5 + Math.pow(random(), 3) * 2.4);
     starSeeds.push(random() * 20);
   }
   const starsGeometry = new THREE.BufferGeometry();
-  starsGeometry.setAttribute(
-    "position",
-    new THREE.Float32BufferAttribute(starPositions, 3),
-  );
-  starsGeometry.setAttribute(
-    "aColor",
-    new THREE.Float32BufferAttribute(starColors, 3),
-  );
-  starsGeometry.setAttribute(
-    "aSize",
-    new THREE.Float32BufferAttribute(starSizes, 1),
-  );
-  starsGeometry.setAttribute(
-    "aSeed",
-    new THREE.Float32BufferAttribute(starSeeds, 1),
-  );
+  starsGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starPositions, 3));
+  starsGeometry.setAttribute('aColor', new THREE.Float32BufferAttribute(starColors, 3));
+  starsGeometry.setAttribute('aSize', new THREE.Float32BufferAttribute(starSizes, 1));
+  starsGeometry.setAttribute('aSeed', new THREE.Float32BufferAttribute(starSeeds, 1));
   const starsMaterial = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
@@ -164,15 +155,15 @@ export function createPortalScene({
   deepStars.frustumCulled = false;
   backdrop.add(deepStars);
 
-  const glowCanvas = document.createElement("canvas");
+  const glowCanvas = document.createElement('canvas');
   glowCanvas.width = glowCanvas.height = 256;
-  const ctx = glowCanvas.getContext("2d");
+  const ctx = glowCanvas.getContext('2d');
   const gradient = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
-  gradient.addColorStop(0, "rgba(255,246,222,1)");
-  gradient.addColorStop(0.025, "rgba(255,225,179,.95)");
-  gradient.addColorStop(0.075, "rgba(255,190,125,.38)");
-  gradient.addColorStop(0.25, "rgba(165,133,179,.09)");
-  gradient.addColorStop(1, "rgba(90,120,160,0)");
+  gradient.addColorStop(0, 'rgba(255,246,222,1)');
+  gradient.addColorStop(0.025, 'rgba(255,225,179,.95)');
+  gradient.addColorStop(0.075, 'rgba(255,190,125,.38)');
+  gradient.addColorStop(0.25, 'rgba(165,133,179,.09)');
+  gradient.addColorStop(1, 'rgba(90,120,160,0)');
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, 256, 256);
   const glowTexture = new THREE.CanvasTexture(glowCanvas);
@@ -182,7 +173,7 @@ export function createPortalScene({
       transparent: true,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
-    }),
+    })
   );
   beacon.position.set(-1.25, 0.45, -9);
   beacon.material.color.set('#b7c5ff');
@@ -206,25 +197,46 @@ export function createPortalScene({
         Math.sin(a) * r * 1.3,
         -4 - random() * 14,
       ],
-      i * 6,
+      i * 6
     );
   }
   const streakGeometry = new THREE.BufferGeometry();
-  streakGeometry.setAttribute(
-    "position",
-    new THREE.BufferAttribute(streakPositions, 3),
-  );
+  streakGeometry.setAttribute('position', new THREE.BufferAttribute(streakPositions, 3));
   group.add(new THREE.LineSegments(streakGeometry, streakMaterial));
-  const dustPositions=[];
-  for(let i=0;i<(mobile()?42:100);i++)dustPositions.push((random()-.5)*24,(random()-.5)*14,-2+random()*6);
-  const dustGeometry=new THREE.BufferGeometry();dustGeometry.setAttribute('position',new THREE.Float32BufferAttribute(dustPositions,3));
-  const dust=new THREE.Points(dustGeometry,new THREE.PointsMaterial({size:.013,color:'#b6c9df',transparent:true,opacity:.18,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true}));
+  const dustPositions = [];
+  for (let i = 0; i < (mobile() ? 42 : 100); i++)
+    dustPositions.push((random() - 0.5) * 24, (random() - 0.5) * 14, -2 + random() * 6);
+  const dustGeometry = new THREE.BufferGeometry();
+  dustGeometry.setAttribute('position', new THREE.Float32BufferAttribute(dustPositions, 3));
+  const dust = new THREE.Points(
+    dustGeometry,
+    new THREE.PointsMaterial({
+      size: 0.013,
+      color: '#b6c9df',
+      transparent: true,
+      opacity: 0.18,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      sizeAttenuation: true,
+    })
+  );
   group.add(dust);
-  const flare=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexture,color:'#b1c9ff',transparent:true,opacity:.10,depthWrite:false,blending:THREE.AdditiveBlending}));
-  flare.position.copy(beacon.position);flare.scale.set(18,.13,1);backdrop.add(flare);
+  const flare = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: glowTexture,
+      color: '#b1c9ff',
+      transparent: true,
+      opacity: 0.1,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    })
+  );
+  flare.position.copy(beacon.position);
+  flare.scale.set(18, 0.13, 1);
+  backdrop.add(flare);
 
-  const flightLayer = document.createElement("div");
-  flightLayer.className = "portal-flight";
+  const flightLayer = document.createElement('div');
+  flightLayer.className = 'portal-flight';
   flightLayer.hidden = true;
   flightLayer.innerHTML =
     '<div class="flight-curtain"></div><div class="flight-copy" role="status" aria-live="polite"><span>APPROACHING DESTINATION</span><strong></strong><p></p><div class="flight-progress"><i></i></div><small>ESC 取消航行</small></div>';
@@ -236,7 +248,7 @@ export function createPortalScene({
     entrance = 1;
   let backdropTime = 0;
   let foregroundVisible = true;
-  let voyageState = {intensity:0,progress:0};
+  let voyageState = { intensity: 0, progress: 0 };
   let pointer = new THREE.Vector2(),
     pan = new THREE.Vector2(),
     hovered = null;
@@ -244,40 +256,34 @@ export function createPortalScene({
     lastContainer = null;
   const baseCamera = new THREE.Vector3(0, 0, 10),
     look = new THREE.Vector3();
-  const cinema=createCinemaDirector({camera,bodies,invalidate});
+  const cinema = createCinemaDirector({ camera, bodies, invalidate });
   const screenLayouts = {
     desktop: [
       [0.66, 0.435, 1.24, 0],
-      [0.46, 0.755, 0.30, -2],
-      [0.88, 0.30, 0.30, -3],
+      [0.46, 0.755, 0.3, -2],
+      [0.88, 0.3, 0.3, -3],
       [0.875, 0.66, 0.43, -1],
       [0.68, 0.752, 0.27, 0.25],
     ],
     mobile: [
-      [0.40, 0.44, 0.69, 0],
-      [0.23, 0.70, 0.29, -2],
+      [0.4, 0.44, 0.69, 0],
+      [0.23, 0.7, 0.29, -2],
       [0.83, 0.35, 0.25, -3],
-      [0.80, 0.59, 0.33, -1],
+      [0.8, 0.59, 0.33, -1],
       [0.63, 0.795, 0.25, 0],
     ],
   };
   function layout() {
+    if (!bodies.length) return;
     const h = 2 * Math.tan(THREE.MathUtils.degToRad(40 / 2)) * 10,
       w = (h * innerWidth) / innerHeight;
     const positions = mobile() ? screenLayouts.mobile : screenLayouts.desktop;
     for (let i = 0; i < bodies.length; i++) {
       const [nx, ny, r, z] = positions[i],
         depth = (10 - z) / 10;
-      const screenY =
-        mobile() && innerHeight < 760 && i === 0 ? ny + 0.035 : ny;
-      bodies[i].position.set(
-        (nx - 0.5) * w * depth,
-        (0.5 - screenY) * h * depth,
-        z,
-      );
-      const size = mobile()
-        ? r * Math.min(1, innerWidth / 430)
-        : r * (innerWidth < 1100 ? 0.7 : 1);
+      const screenY = mobile() && innerHeight < 760 && i === 0 ? ny + 0.035 : ny;
+      bodies[i].position.set((nx - 0.5) * w * depth, (0.5 - screenY) * h * depth, z);
+      const size = mobile() ? r * Math.min(1, innerWidth / 430) : r * (innerWidth < 1100 ? 0.7 : 1);
       bodies[i].scale.setScalar(size);
     }
     foreground.position.set(-w * 0.48, -h * (mobile() ? 0.81 : 0.78), -0.3);
@@ -287,15 +293,17 @@ export function createPortalScene({
     beacon.position.x = -w * 0.13;
     beacon.position.y = h * 0.13;
     flare.position.copy(beacon.position);
-    orbitPaths.forEach((line,i)=>{line.position.x=bodies[0].position.x;line.position.y=bodies[0].position.y;line.scale.setScalar(mobile()?.6:1.05);});
+    orbitPaths.forEach((line, i) => {
+      line.position.x = bodies[0].position.x;
+      line.position.y = bodies[0].position.y;
+      line.scale.setScalar(mobile() ? 0.6 : 1.05);
+    });
   }
   function refreshLabels() {
-    const container = document.querySelector(".world-map");
+    const container = document.querySelector('.world-map');
     if (container !== lastContainer) {
       lastContainer = container;
-      labelNodes = worlds.map((w) =>
-        document.querySelector(`.world-planet[data-value="${w.id}"]`),
-      );
+      labelNodes = worlds.map((w) => document.querySelector(`.world-planet[data-value="${w.id}"]`));
     }
   }
   function projectLabels() {
@@ -304,8 +312,7 @@ export function createPortalScene({
     group.updateMatrixWorld(true);
     const bounds = lastContainer?.getBoundingClientRect();
     if (!bounds) return;
-    const pixels =
-      innerHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+    const pixels = innerHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
     for (let i = 0; i < bodies.length; i++) {
       const node = labelNodes[i];
       if (!node) continue;
@@ -315,7 +322,7 @@ export function createPortalScene({
       const size = Math.max(44, (bodies[i].scale.x / distance) * pixels * 2);
       node.style.left = `${(p.x * 0.5 + 0.5) * innerWidth - bounds.left}px`;
       node.style.top = `${(-p.y * 0.5 + 0.5) * innerHeight - bounds.top}px`;
-      node.style.setProperty("--hit-size", `${size + 12}px`);
+      node.style.setProperty('--hit-size', `${size + 12}px`);
     }
   }
   function cancelFlight() {
@@ -334,7 +341,7 @@ export function createPortalScene({
     const index = worlds.findIndex((w) => w.id === id);
     if (index < 0) return;
     if (scrollY) {
-      window.scrollTo({top:0,behavior:'instant'});
+      window.scrollTo({ top: 0, behavior: 'instant' });
       group.position.y = 0;
       foregroundVisible = true;
       group.visible = true;
@@ -352,33 +359,34 @@ export function createPortalScene({
       fromLook: look.clone(),
     };
     flightLayer.hidden = false;
-    flightLayer.style.opacity = "1";
-    flightLayer.querySelector(".flight-copy").style.opacity = "";
-    flightLayer.querySelector("strong").textContent = worlds[index].name;
-    flightLayer.querySelector("p").textContent = worlds[index].theme;
-    flightLayer.querySelector(".flight-curtain").style.opacity = "0";
-    document.body.dataset.portalFlight = "true";
+    flightLayer.style.opacity = '1';
+    flightLayer.querySelector('.flight-copy').style.opacity = '';
+    flightLayer.querySelector('strong').textContent = worlds[index].name;
+    flightLayer.querySelector('p').textContent = worlds[index].theme;
+    flightLayer.querySelector('.flight-curtain').style.opacity = '0';
+    document.body.dataset.portalFlight = 'true';
     invalidate();
   }
   function finishFlight() {
     const destination = worlds[flight.index].route;
     flight = null;
     delete document.body.dataset.portalFlight;
-    flightLayer.querySelector(".flight-copy").style.opacity = "0";
+    flightLayer.querySelector('.flight-copy').style.opacity = '0';
     onWorld?.(destination);
     arrivalAnimation = flightLayer.animate([{ opacity: 1 }, { opacity: 0 }], {
       duration: 650,
-      easing: "ease-out",
-      fill: "forwards",
+      easing: 'ease-out',
+      fill: 'forwards',
     });
     arrivalAnimation.onfinish = () => {
       flightLayer.hidden = true;
-      flightLayer.querySelector(".flight-copy").style.opacity = "";
+      flightLayer.querySelector('.flight-copy').style.opacity = '';
     };
   }
   function setActive(value, s) {
+    if (value) prepareWorldModels();
     state = { ...s };
-    if(state.paused||state.dialog)cinema.cancel(state.dialog?'dialog':'paused');
+    if (state.paused || state.dialog) cinema.cancel(state.dialog ? 'dialog' : 'paused');
     if (value !== active) {
       cinema.cancel('navigation');
       active = value;
@@ -398,13 +406,21 @@ export function createPortalScene({
         camera.fov = 40;
         camera.lookAt(0, 0, 0);
         camera.updateProjectionMatrix();
-        document.querySelector("#universe").style.cursor = "";
+        document.querySelector('#universe').style.cursor = '';
         lastContainer = null;
         labelNodes = [];
       }
     }
   }
-  function update(delta, elapsed, dragX, dragY, zoomValue, showForeground = true, scrollPixels = 0) {
+  function update(
+    delta,
+    elapsed,
+    dragX,
+    dragY,
+    zoomValue,
+    showForeground = true,
+    scrollPixels = 0
+  ) {
     const autonomous = !state.paused && !state.dialog && !reduced.matches;
     if (autonomous) backdropTime += delta;
     nebulaMaterial.uniforms.uTime.value = backdropTime;
@@ -412,32 +428,33 @@ export function createPortalScene({
     backdrop.rotation.set(
       Math.sin(backdropTime * 0.013) * 0.002,
       Math.sin(backdropTime * 0.009) * 0.003,
-      reduced.matches ? 0 : -Math.sin(voyageState.progress*.7)*voyageState.intensity*.012,
+      reduced.matches ? 0 : -Math.sin(voyageState.progress * 0.7) * voyageState.intensity * 0.012
     );
     backdrop.position.set(
-      reduced.matches ? 0 : -Math.sin(voyageState.progress*.65)*voyageState.intensity*.65,
-      reduced.matches ? 0 : Math.sin(voyageState.progress*.8)*voyageState.intensity*.20,
-      reduced.matches ? 0 : voyageState.intensity*.8,
+      reduced.matches ? 0 : -Math.sin(voyageState.progress * 0.65) * voyageState.intensity * 0.65,
+      reduced.matches ? 0 : Math.sin(voyageState.progress * 0.8) * voyageState.intensity * 0.2,
+      reduced.matches ? 0 : voyageState.intensity * 0.8
     );
     if (!active) return false;
     foregroundVisible = showForeground;
     group.visible = foregroundVisible;
-    const pixelsPerUnit = innerHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z);
+    const pixelsPerUnit =
+      innerHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z);
     group.position.y = scrollPixels / pixelsPerUnit;
     entrance = Math.min(1, entrance + delta * 0.6);
     const smooth = 1 - Math.exp(-delta * 3);
     const desired = autonomous ? pointer : new THREE.Vector2();
     pan.lerp(desired, smooth);
-    const cinemaPlaying=cinema.active;
+    const cinemaPlaying = cinema.active;
     if (cinemaPlaying) {
-      cinema.update(delta,{paused:state.paused,dialog:state.dialog});
+      cinema.update(delta, { paused: state.paused, dialog: state.dialog });
     } else if (!flight) {
       const intro = 1 - Math.pow(1 - entrance, 3);
       const orbitX = THREE.MathUtils.clamp(dragX, -1.5, 1.5);
       baseCamera.set(
         pan.x * 0.09 + orbitX * 0.3,
         pan.y * 0.06 - dragY * 0.3,
-        10 / zoomValue + (1 - intro) * 3.5,
+        10 / zoomValue + (1 - intro) * 3.5
       );
       camera.position.lerp(baseCamera, 1 - Math.exp(-delta * 6));
       look.set(pan.x * 0.04 + orbitX * 0.9, pan.y * 0.025 - dragY * 0.9, 0);
@@ -454,8 +471,12 @@ export function createPortalScene({
       const destination = targetPosition
         .clone()
         .add(new THREE.Vector3(radius * 0.18, radius * 0.1, radius * 2.4));
-      const takeoff=Math.sin(Math.min(1,t/.42)*Math.PI)*.24;
-      const curve=new THREE.Vector3((flight.index%2?-.32:.38)*Math.sin(t*Math.PI),takeoff+Math.sin(t*Math.PI)*.14,Math.sin(t*Math.PI)*.5);
+      const takeoff = Math.sin(Math.min(1, t / 0.42) * Math.PI) * 0.24;
+      const curve = new THREE.Vector3(
+        (flight.index % 2 ? -0.32 : 0.38) * Math.sin(t * Math.PI),
+        takeoff + Math.sin(t * Math.PI) * 0.14,
+        Math.sin(t * Math.PI) * 0.5
+      );
       camera.position.lerpVectors(flight.start, destination, ease).add(curve);
       look.lerpVectors(flight.fromLook, targetPosition, ease);
       camera.lookAt(look);
@@ -464,10 +485,9 @@ export function createPortalScene({
       starsMaterial.uniforms.uTravel.value = Math.sin(t * Math.PI);
       nebulaMaterial.uniforms.uTravel.value = t;
       streakMaterial.opacity = Math.sin(t * Math.PI) * 0.18;
-      flightLayer.querySelector(".flight-progress i").style.transform =
-        `scaleX(${t})`;
-      flightLayer.querySelector(".flight-curtain").style.opacity = String(
-        THREE.MathUtils.smoothstep(t, 0.73, 1),
+      flightLayer.querySelector('.flight-progress i').style.transform = `scaleX(${t})`;
+      flightLayer.querySelector('.flight-curtain').style.opacity = String(
+        THREE.MathUtils.smoothstep(t, 0.73, 1)
       );
       if (t >= 1) {
         finishFlight();
@@ -477,15 +497,14 @@ export function createPortalScene({
     if (autonomous) {
       for (const [i, body] of bodies.entries()) {
         body.userData.surface.rotation.y += delta * (0.025 + i * 0.006);
-        if (body.userData.clouds)
-          body.userData.clouds.rotation.y += delta * 0.035;
+        if (body.userData.clouds) body.userData.clouds.rotation.y += delta * 0.035;
       }
       foreground.userData.surface.rotation.y += delta * 0.012;
-      dust.rotation.y+=delta*.003;
+      dust.rotation.y += delta * 0.003;
     }
     projectLabels();
-    document.body.dataset.portalReady = "true";
-    if(cinema.active)return !state.paused&&!state.dialog;
+    document.body.dataset.portalReady = 'true';
+    if (cinema.active) return !state.paused && !state.dialog;
     return (
       !!flight ||
       (cinema.active && !state.paused) ||
@@ -500,58 +519,62 @@ export function createPortalScene({
     ray.setFromCamera(
       new THREE.Vector2(
         (event.clientX / innerWidth) * 2 - 1,
-        1 - (event.clientY / innerHeight) * 2,
+        1 - (event.clientY / innerHeight) * 2
       ),
-      camera,
+      camera
     );
     const hits = ray.intersectObjects(bodies, true);
     let model = hits[0]?.object;
     while (model && !model.userData.world) model = model.parent;
     hovered = model?.userData.world?.id || null;
-    document.querySelector("#universe").style.cursor = hovered
-      ? "pointer"
-      : "grab";
+    document.querySelector('#universe').style.cursor = hovered ? 'pointer' : 'grab';
     if (activate && hovered) enterWorld(hovered);
   }
   function pointerMove(event) {
     if (!active) return;
-    pointer.set(
-      (event.clientX / innerWidth - 0.5) * 2,
-      (0.5 - event.clientY / innerHeight) * 2,
-    );
-    if (event.target === document.querySelector("#universe")) pick(event);
+    pointer.set((event.clientX / innerWidth - 0.5) * 2, (0.5 - event.clientY / innerHeight) * 2);
+    if (event.target === document.querySelector('#universe')) pick(event);
     if (!state.paused && !reduced.matches) invalidate();
   }
   function key(event) {
-    if(event.key==='Escape'&&cinema.active){event.preventDefault();cinema.cancel('escape');}
-    if (event.key === "Escape" && flight) {
+    if (event.key === 'Escape' && cinema.active) {
+      event.preventDefault();
+      cinema.cancel('escape');
+    }
+    if (event.key === 'Escape' && flight) {
       event.preventDefault();
       cancelFlight();
     }
   }
   function resize() {
     const h = 2 * Math.tan(THREE.MathUtils.degToRad(40 / 2)) * 10;
-    beacon.position.x = -h * innerWidth / innerHeight * 0.13;
+    beacon.position.x = ((-h * innerWidth) / innerHeight) * 0.13;
     beacon.position.y = h * 0.13;
     if (active) {
       layout();
       invalidate();
     }
   }
-  addEventListener("pointermove", pointerMove, { passive: true });
-  addEventListener("keydown", key);
-  addEventListener("resize", resize);
+  addEventListener('pointermove', pointerMove, { passive: true });
+  addEventListener('keydown', key);
+  addEventListener('resize', resize);
   layout();
   return {
-    playCinematic(){
-      if(!active||flight||state.dialog)return false;
-      if(scrollY)window.scrollTo({top:0,behavior:'instant'});
-      group.position.y=0;group.visible=true;group.updateMatrixWorld(true);
+    playCinematic() {
+      if (!active || flight || state.dialog) return false;
+      if (scrollY) window.scrollTo({ top: 0, behavior: 'instant' });
+      group.position.y = 0;
+      group.visible = true;
+      group.updateMatrixWorld(true);
       return cinema.play();
     },
-    cancelCinematic:cinema.cancel,
-    get cinematicActive(){return cinema.active;},
-    setVoyage(value) { voyageState = value; },
+    cancelCinematic: cinema.cancel,
+    get cinematicActive() {
+      return cinema.active;
+    },
+    setVoyage(value) {
+      voyageState = value;
+    },
     setActive,
     update,
     pick,
@@ -562,9 +585,9 @@ export function createPortalScene({
       arrivalAnimation?.cancel();
       flightLayer.remove();
       glowTexture.dispose();
-      removeEventListener("pointermove", pointerMove);
-      removeEventListener("keydown", key);
-      removeEventListener("resize", resize);
+      removeEventListener('pointermove', pointerMove);
+      removeEventListener('keydown', key);
+      removeEventListener('resize', resize);
       delete document.body.dataset.portalReady;
       delete document.body.dataset.portalRenderer;
       delete document.body.dataset.spaceBackdrop;

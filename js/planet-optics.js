@@ -1,23 +1,25 @@
 import * as THREE from 'three';
 
 export function createEarthAtmosphere(geometry, planet, light) {
- const uniforms = {
-  uCenter: {value: new THREE.Vector3()},
-  uRadius: {value: 1},
-  uSun: {value: new THREE.Vector3()}
- };
- const atmosphere = new THREE.Mesh(geometry, new THREE.ShaderMaterial({
-  uniforms,
-  transparent: true,
-  depthWrite: false,
-  blending: THREE.AdditiveBlending,
-  vertexShader: `varying vec3 vWorld;
+  const uniforms = {
+    uCenter: { value: new THREE.Vector3() },
+    uRadius: { value: 1 },
+    uSun: { value: new THREE.Vector3() },
+  };
+  const atmosphere = new THREE.Mesh(
+    geometry,
+    new THREE.ShaderMaterial({
+      uniforms,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      vertexShader: `varying vec3 vWorld;
    void main(){
     vec4 world=modelMatrix*vec4(position,1.);
     vWorld=world.xyz;
     gl_Position=projectionMatrix*viewMatrix*world;
    }`,
-  fragmentShader: `varying vec3 vWorld;
+      fragmentShader: `varying vec3 vWorld;
    uniform vec3 uCenter, uSun;
    uniform float uRadius;
    void main(){
@@ -47,19 +49,20 @@ export function createEarthAtmosphere(geometry, planet, light) {
     #include <colorspace_fragment>
     // Additive blending happens in the current render target's color space.
     gl_FragColor.rgb*=min(1.,length(inscatter)*23.);
-   }`
- }));
- atmosphere.name = 'earth-atmospheric-scattering';
- atmosphere.scale.setScalar(1.034);
- atmosphere.renderOrder = 4;
- const worldScale = new THREE.Vector3();
- atmosphere.onBeforeRender = () => {
-  planet.getWorldPosition(uniforms.uCenter.value);
-  planet.getWorldScale(worldScale);
-  uniforms.uRadius.value = worldScale.x;
-  uniforms.uSun.value.copy(light.position).normalize();
- };
- return atmosphere;
+   }`,
+    })
+  );
+  atmosphere.name = 'earth-atmospheric-scattering';
+  atmosphere.scale.setScalar(1.034);
+  atmosphere.renderOrder = 4;
+  const worldScale = new THREE.Vector3();
+  atmosphere.onBeforeRender = () => {
+    planet.getWorldPosition(uniforms.uCenter.value);
+    planet.getWorldScale(worldScale);
+    uniforms.uRadius.value = worldScale.x;
+    uniforms.uSun.value.copy(light.position).normalize();
+  };
+  return atmosphere;
 }
 
 // Radii are in Saturn equatorial radii. Fine banding is illustrative.
@@ -87,39 +90,41 @@ const ringProfile = `
  }`;
 
 export function addSaturnRings(planet, surface, light) {
- const equator = new THREE.Group();
- equator.rotation.x = .54;
- planet.add(equator);
- equator.add(surface);
- surface.scale.y = .902;
- const uniforms = {
-  uCenter: {value: new THREE.Vector3()},
-  uRadius: {value: 1},
-  uAxis: {value: new THREE.Vector3()},
-  uSun: {value: new THREE.Vector3()}
- };
- const worldScale = new THREE.Vector3();
- function syncLighting() {
-  equator.updateWorldMatrix(true, false);
-  uniforms.uCenter.value.setFromMatrixPosition(equator.matrixWorld);
-  worldScale.setFromMatrixScale(equator.matrixWorld);
-  uniforms.uRadius.value = worldScale.x;
-  uniforms.uAxis.value.set(0,1,0).transformDirection(equator.matrixWorld);
-  uniforms.uSun.value.copy(light.position).normalize();
- }
- const ring = new THREE.Mesh(new THREE.RingGeometry(1.22,2.34,256,1), new THREE.ShaderMaterial({
-  uniforms,
-  side: THREE.DoubleSide,
-  transparent: true,
-  depthWrite: false,
-  vertexShader: `varying vec3 vWorld;varying vec2 vRing;
+  const equator = new THREE.Group();
+  equator.rotation.x = 0.54;
+  planet.add(equator);
+  equator.add(surface);
+  surface.scale.y = 0.902;
+  const uniforms = {
+    uCenter: { value: new THREE.Vector3() },
+    uRadius: { value: 1 },
+    uAxis: { value: new THREE.Vector3() },
+    uSun: { value: new THREE.Vector3() },
+  };
+  const worldScale = new THREE.Vector3();
+  function syncLighting() {
+    equator.updateWorldMatrix(true, false);
+    uniforms.uCenter.value.setFromMatrixPosition(equator.matrixWorld);
+    worldScale.setFromMatrixScale(equator.matrixWorld);
+    uniforms.uRadius.value = worldScale.x;
+    uniforms.uAxis.value.set(0, 1, 0).transformDirection(equator.matrixWorld);
+    uniforms.uSun.value.copy(light.position).normalize();
+  }
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(1.22, 2.34, 256, 1),
+    new THREE.ShaderMaterial({
+      uniforms,
+      side: THREE.DoubleSide,
+      transparent: true,
+      depthWrite: false,
+      vertexShader: `varying vec3 vWorld;varying vec2 vRing;
    void main(){
     vRing=position.xy;
     vec4 world=modelMatrix*vec4(position,1.);
     vWorld=world.xyz;
     gl_Position=projectionMatrix*viewMatrix*world;
    }`,
-  fragmentShader: `varying vec3 vWorld;varying vec2 vRing;
+      fragmentShader: `varying vec3 vWorld;varying vec2 vRing;
    uniform vec3 uCenter, uSun, uAxis;
    uniform float uRadius;
    ${ringProfile}
@@ -143,28 +148,39 @@ export function addSaturnRings(planet, surface, light) {
     gl_FragColor=vec4(band.rgb*lit*phase*mix(1.,.085,eclipse),opacity);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
-   }`
- }));
- ring.name = 'saturn-rings';
- ring.rotation.x = -Math.PI/2;
- ring.onBeforeRender = syncLighting;
- equator.add(ring);
- surface.onBeforeRender = syncLighting;
- surface.material.onBeforeCompile = shader => {
-  Object.assign(shader.uniforms, uniforms);
-  shader.vertexShader = 'varying vec3 vSaturnWorld;\n'+shader.vertexShader.replace('#include <worldpos_vertex>',`#include <worldpos_vertex>
-   vSaturnWorld=(modelMatrix*vec4(transformed,1.)).xyz;`);
-  shader.fragmentShader = `varying vec3 vSaturnWorld;
+   }`,
+    })
+  );
+  ring.name = 'saturn-rings';
+  ring.rotation.x = -Math.PI / 2;
+  ring.onBeforeRender = syncLighting;
+  equator.add(ring);
+  surface.onBeforeRender = syncLighting;
+  surface.material.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, uniforms);
+    shader.vertexShader =
+      'varying vec3 vSaturnWorld;\n' +
+      shader.vertexShader.replace(
+        '#include <worldpos_vertex>',
+        `#include <worldpos_vertex>
+   vSaturnWorld=(modelMatrix*vec4(transformed,1.)).xyz;`
+      );
+    shader.fragmentShader =
+      `varying vec3 vSaturnWorld;
    uniform vec3 uCenter, uSun, uAxis;
    uniform float uRadius;
-   ${ringProfile}\n`+shader.fragmentShader.replace('#include <opaque_fragment>',`
+   ${ringProfile}\n` +
+      shader.fragmentShader.replace(
+        '#include <opaque_fragment>',
+        `
    vec3 p=(vSaturnWorld-uCenter)/uRadius;
    float s=dot(uSun,uAxis);
    float crossing=-dot(p,uAxis)/(s<0.?min(-.001,s):max(.001,s));
    float ringShadow=ringProfile(length(p+uSun*max(crossing,0.))).a;
    outgoingLight*=1.-.58*ringShadow*step(.001,crossing);
-   #include <opaque_fragment>`);
- };
- surface.material.customProgramCacheKey = () => 'saturn-ring-shadow-v1';
- planet.userData.equator = equator;
+   #include <opaque_fragment>`
+      );
+  };
+  surface.material.customProgramCacheKey = () => 'saturn-ring-shadow-v1';
+  planet.userData.equator = equator;
 }

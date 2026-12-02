@@ -7,18 +7,18 @@ const tab = (action, id, label, selected) =>
   `<button class="tab ${selected ? 'active' : ''}" data-action="${action}" data-value="${id}" aria-pressed="${selected}">${label}</button>`;
 export function renderView(s) {
   if (s.route === 'observatory')
-    return `<section class="page gallery-page image-exhibition" aria-labelledby="page-title"><div class="gallery-heading"><div class="page-head"><div class="eyebrow">THE LIGHT COLLECTION / 05</div><h1 class="page-title" id="page-title">光走了很久，才抵达这里。</h1><p class="intro">六封来自宇宙的信。一场关于诞生、时间与距离的影像展。</p><a class="gallery-story-link" href="#story">阅读原创星际来信 →</a> <button class="text-button pbl-instrument-jump" data-instrument-jump="webb-compare">对照韦伯影像 ↓</button></div><div class="photo-filters" aria-label="影像分类">${[
+    return `<section class="page gallery-page image-exhibition" aria-labelledby="page-title"><div class="gallery-heading"><div class="page-head"><div class="eyebrow">深空影像展</div><h1 class="page-title" id="page-title">光走了很久，才抵达这里。</h1><p class="intro">从恒星诞生的尘埃云，到数百万光年外的星系。</p><a class="gallery-story-link" href="#story">阅读原创星际来信 →</a> <button class="text-button pbl-instrument-jump" data-instrument-jump="webb-compare">走近韦伯星云 ↓</button></div><div class="photo-filters" aria-label="影像分类">${[
       ['all', '全部'],
       ['nebula', '星云'],
       ['galaxy', '星系'],
       ['saved', `收藏 · ${s.savedPhotos.length}`],
     ]
       .map(([id, label]) => tab('filter', id, label, s.filter === id))
-      .join('')}</div></div><div class="gallery-grid">${
+      .join('')}</div></div><div class="gallery-grid" data-gallery-filter="${s.filter}">${
       visiblePhotos(s)
         .map(
           (x, i) =>
-            `<button class="photo-card ${i === 0 ? 'featured-photo' : ''}" data-action="photo" data-value="${x.id}"><div class="photo-wrap"><img src="${photoRoot}${x.image}" alt="${x.title}的哈勃天文影像" loading="lazy"><span class="photo-tag">EXHIBIT 0${i + 1} / ${x.label}${s.savedPhotos.includes(x.id) ? ' / ★' : ''}</span></div><div class="photo-caption"><span class="eyebrow">${x.instrument}</span><h2>${x.title}</h2><p>${x.desc}</p><div class="photo-foot"><span>${x.distance}</span><span aria-hidden="true">↗</span></div></div></button>`,
+            `<button class="photo-card ${i === 0 ? 'featured-photo' : ''}" data-action="photo" data-value="${x.id}"><div class="photo-wrap"><img src="${photoRoot}${x.image}" alt="${x.title}的哈勃天文影像" loading="lazy"><span class="photo-tag">EXHIBIT 0${i + 1} / ${x.label}${s.savedPhotos.includes(x.id) ? ' / ★' : ''}</span></div><div class="photo-caption"><span class="eyebrow">${x.instrument}</span><h2>${x.title}</h2><p>${x.desc}</p><div class="photo-foot"><span>${x.distance}</span><span aria-hidden="true">↗</span></div></div></button>`
         )
         .join('') ||
       '<div class="gallery-empty"><p>收藏夹还是一片等待点亮的星空。</p><button class="text-button" data-action="filter" data-value="all">看看全部影像 →</button></div>'

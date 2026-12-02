@@ -1,5 +1,9 @@
-const escapeAttribute = value => String(value).replace(/[&<>"']/g, character =>
-  ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[character]);
+const escapeAttribute = (value) =>
+  String(value).replace(
+    /[&<>"']/g,
+    (character) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]
+  );
 
 // Callers supply the complete supporting content; the main conclusion stays outside.
 export function renderReadingDetails(key, label, body) {
@@ -7,8 +11,11 @@ export function renderReadingDetails(key, label, body) {
 }
 
 export function captureReadingDetails() {
-  return new Set([...document.querySelectorAll('.reading-disclosure[open]')]
-    .map(element => element.dataset.readingKey));
+  return new Set(
+    [...document.querySelectorAll('.reading-disclosure[open]')].map(
+      (element) => element.dataset.readingKey
+    )
+  );
 }
 
 // The shell rerenders after scene controls and dialogs; keep the reader's choice.

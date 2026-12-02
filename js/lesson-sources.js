@@ -4,7 +4,42 @@ const sky = n('NASA · 观星指南', 'skywatching/');
 const moon = n('NASA · 月相', 'moon/moon-phases/');
 const small = n('NASA · 小行星、彗星与流星', 'asteroids-comets-meteors/facts/');
 export const sources = {
+  'mars-insight': n('NASA · 洞察号火星地震观测', 'mission/insight/'),
+  'deep-space-network': [
+    'NASA · 深空网',
+    'https://www.nasa.gov/directorates/somd/space-communications-navigation-program/what-is-the-deep-space-network/',
+  ],
+  'white-dwarf-age': n('NASA · 恒星演化与白矮星', 'universe/stars/types/'),
+  'aperture-photometry': [
+    'Astropy Photutils · 孔径测光与背景估计',
+    'https://docs.astropy.org/projects/photutils/en/stable/user_guide/aperture.html',
+  ],
+  'crater-counts': n('NASA · 撞击坑观测影像', 'photojournal/impact-craters/'),
+  'planet-albedo': n('NASA · 金星及其大气', 'venus/venus-facts/'),
+  'planet-interiors': n('NASA · 系外行星的探测与表征', 'exoplanets/how-we-find-and-characterize/'),
+  'mars-retrograde': n('NASA · 火星轨道与行星资料', 'mars/facts/'),
+  'globe-at-night': ['NOIRLab · Globe at Night 暗夜观测', 'https://globeatnight.org/'],
+  'galactic-center': ['ESO · S2 恒星轨道观测', 'https://www.eso.org/public/news/eso2006/'],
+  'distance-ladder': n(
+    'NASA · 哈勃的距离阶梯测量',
+    'missions/hubble/hubble-reaches-new-milestone-in-mystery-of-universes-expansion-rate/'
+  ),
+  dither: [
+    'STScI · 偏移曝光的对齐与合成',
+    'https://www.stsci.edu/scientific-community/software/drizzlepac.html',
+  ],
   mercury: n('NASA · 水星', 'mercury/facts/'),
+  titan: n('NASA · 泰坦观测资料', 'photojournal/titan/'),
+  'sample-return': n('NASA · 火星采样返回任务', 'mission/mars-sample-return/'),
+  mro: n('NASA · 火星勘测轨道飞行器', 'mission/mars-reconnaissance-orbiter/'),
+  io: n('NASA · 木卫一的火山活动', 'jupiter/jupiter-moons/io/'),
+  conjunction: [
+    'NASA · 火星太阳合日的任务安排',
+    'https://www.nasa.gov/solar-system/whats-mars-solar-conjunction-and-why-does-it-matter/',
+  ],
+  dart: n('NASA · DART 双小行星改道测试', 'mission/dart/'),
+  'solar-orbiter': n('NASA · 太阳轨道飞行器', 'mission/solar-orbiter/'),
+  spaceflight: n('NASA · 航天任务与发射', 'learn/basics-of-space-flight/chapter14-1/'),
   venus: n('NASA · 金星', 'venus/venus-facts/'),
   seasons: n('NASA · 地轴倾斜与四季', 'earth/facts/'),
   mars: n('NASA · 毅力号在耶泽罗陨石坑', 'mission/mars-2020-perseverance/'),
@@ -27,28 +62,63 @@ export const sources = {
   flyby: n('NASA · 旅行者 2 号与外行星飞掠', 'mission/voyager/voyager-2/'),
   bennu: n('NASA · OSIRIS-REx 样品返回任务', 'mission/osiris-rex/'),
   skywatch: sky,
-  polaris: n('NASA · 怎样找到北极星', 'solar-system/skywatching/what-is-the-north-star-and-how-do-you-find-it/'),
+  polaris: n(
+    'NASA · 怎样找到北极星',
+    'solar-system/skywatching/what-is-the-north-star-and-how-do-you-find-it/'
+  ),
   iau: ['IAU · 星座定义', 'https://www.iau.org/IAU/IAU/Astronomy-FAQs/Constellations.aspx'],
   orion: sky,
-  parallax: ['ESA · Gaia 的视差测量', 'https://www.esa.int/articles/about-us/directorates/science/gaia/parallax'],
+  parallax: [
+    'ESA · Gaia 的视差测量',
+    'https://www.esa.int/articles/about-us/directorates/science/gaia/parallax',
+  ],
   'black-holes': n('NASA · 黑洞的结构', 'universe/black-holes/anatomy/'),
-  eht: ['EHT · 人马座 A* 观测成果', 'https://eventhorizontelescope.org/blog/astronomers-reveal-first-image-black-hole-heart-our-galaxy'],
+  eht: ['ESO / EHT · 人马座 A* 观测成果', 'https://www.eso.org/public/news/eso2208-eht-mw/'],
   ligo: ['LIGO · GW150914 公告', 'https://www.ligo.caltech.edu/page/press-release-gw150914'],
-  lensing: n('NASA · 引力透镜', 'mission/hubble/science/universe-uncovered/hubbles-gravitational-lenses/'),
-  cmb: ['ESA · 普朗克任务的微波背景地图', 'https://www.esa.int/articles/about-us/directorates/science/planck/planck-reveals-an-almost-perfect-universe'],
+  lensing: n(
+    'NASA · 引力透镜',
+    'mission/hubble/science/universe-uncovered/hubbles-gravitational-lenses/'
+  ),
+  cmb: [
+    'ESA · 普朗克任务的微波背景地图',
+    'https://www.esa.int/articles/about-us/directorates/science/planck/planck-reveals-an-almost-perfect-universe',
+  ],
   expansion: n('NASA · 宇宙的演化', 'universe/overview/'),
   'dark-matter': n('NASA · 暗物质', 'dark-matter/'),
   'dark-energy': n('NASA · 暗能量与宇宙膨胀', 'dark-energy/'),
   stars: n('NASA · 恒星生命周期', 'universe/stars/'),
-  kilonova: ['LIGO · GW170817 的引力波与电磁信号', 'https://www.ligo.caltech.edu/page/press-release-gw170817'],
+  euclid: n('NASA · Euclid 与宇宙大尺度结构', 'mission/euclid/'),
+  'first-light': n('NASA · 韦伯与早期宇宙', 'mission/webb/early-universe/'),
+  fermi: n('NASA · 费米伽马射线空间望远镜', 'mission/fermi/'),
+  pulsars: n('NASA · 恒星类型与中子星', 'universe/stars/types/'),
+  bullet: [
+    'Chandra · 子弹星系团的 X 射线与质量图',
+    'https://chandra.harvard.edu/photo/2006/1e0657/',
+  ],
+  wcs: ['NASA/GSFC · 天文影像世界坐标系统', 'https://fits.gsfc.nasa.gov/fits_wcs.html'],
+  fits: ['NASA/GSFC · FITS 科学数据格式', 'https://fits.gsfc.nasa.gov/fits_primer.html'],
+  transients: [
+    'Zooniverse · Supernova Hunters 巡天图像练习',
+    'https://www.zooniverse.org/projects/dwright04/supernova-hunters',
+  ],
+  kilonova: [
+    'LIGO · GW170817 的引力波与电磁信号',
+    'https://www.ligo.caltech.edu/page/press-release-gw170817',
+  ],
   hypotheses: n('NASA · 黑洞研究概述', 'universe/black-holes/'),
   color: ['ESA/Webb · 影像处理', 'https://esawebb.org/about/general/image-processing/'],
   pillars: ['ESA/Webb · 创生之柱', 'https://esawebb.org/images/weic2216a/'],
   cliffs: ['ESA/Webb · 宇宙悬崖', 'https://esawebb.org/images/weic2205a/'],
   spikes: n('NASA · 韦伯影像与衍射尖刺', 'mission/webb/multimedia/about-webb-images/'),
-  'deep-field': n('NASA · 哈勃深场', 'mission/hubble/science/universe-uncovered/hubble-deep-fields/'),
+  'deep-field': n(
+    'NASA · 哈勃深场',
+    'mission/hubble/science/universe-uncovered/hubble-deep-fields/'
+  ),
   crab: ['Chandra X-ray Observatory · 蟹状星云', 'https://chandra.harvard.edu/photo/2017/crab/'],
   andromeda: ['ESA/Hubble · 仙女座星系拼图', 'https://esahubble.org/images/heic1502a/'],
-  spectra: n('NASA · 光谱学', 'mission/webb/science-overview/science-explainers/webbs-scientific-instruments/'),
+  spectra: n(
+    'NASA · 光谱学',
+    'mission/webb/science-overview/science-explainers/webbs-scientific-instruments/'
+  ),
   'pale-dot': n('NASA · 暗淡蓝点', 'mission/voyager/voyager-1s-pale-blue-dot/'),
 };

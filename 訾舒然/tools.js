@@ -5,7 +5,7 @@ export function visiblePhotos(s) {
   return photos.filter((p) =>
     s.filter === 'saved'
       ? s.savedPhotos.includes(p.id)
-      : s.filter === 'all' || p.category === s.filter,
+      : s.filter === 'all' || p.category === s.filter
   );
 }
 

@@ -2,9 +2,19 @@
   "name": "pbl1-space-plus",
   "private": true,
   "scripts": {
-    "build": "node tools/build-public-space.cjs"
+    "dev": "python -m http.server 8011 --bind 127.0.0.1",
+    "build": "node tools/build-public-space.cjs",
+    "build:dev": "node tools/build-public-space.cjs --dev",
+    "build:prod": "node tools/build-public-space.cjs --prod",
+    "clean": "node tools/clean-old-builds.cjs",
+    "preview": "npm run build:prod && npm run dev",
+    "images:optimize": "node tools/optimize-images.cjs"
   },
   "devDependencies": {
-    "rolldown": "1.2.15"
+    "lightningcss": "^1.33.0",
+    "purgecss": "^9.1.0",
+    "rolldown": "1.2.15",
+    "sass": "^1.108.2",
+    "sharp": "^0.35.5"
   }
 }

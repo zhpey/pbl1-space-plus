@@ -1,0 +1,854 @@
+/* Subtle sci-fi telemetry polish for the GitHub Pages home experience.
+   Decorative layers use existing artwork only; no external or replacement images. */
+body[data-route='universe'] .od-hero-art::before {
+  content: '';
+  position: absolute;
+  inset: 4% 0 8% 34%;
+  pointer-events: none;
+  opacity: 0.58;
+  background-image:
+    radial-gradient(
+      ellipse at 62% 52%,
+      transparent 0 25%,
+      #91dfff14 25.1% 25.25%,
+      transparent 25.5% 39%,
+      #91dfff11 39.1% 39.25%,
+      transparent 39.5% 51%,
+      #91dfff0b 51.1% 51.25%,
+      transparent 51.5%
+    ),
+    linear-gradient(#91dfff0a 1px, transparent 1px),
+    linear-gradient(90deg, #91dfff0a 1px, transparent 1px);
+  background-size:
+    auto,
+    54px 54px,
+    54px 54px;
+  background-position:
+    center,
+    right center,
+    right center;
+  -webkit-mask-image: radial-gradient(ellipse at 62% 52%, #000 0 26%, #0009 48%, transparent 76%);
+  mask-image: radial-gradient(ellipse at 62% 52%, #000 0 26%, #0009 48%, transparent 76%);
+}
+
+body[data-route='universe'] .od-hero-art::after {
+  content: '';
+  position: absolute;
+  top: -22%;
+  left: 31%;
+  width: 69%;
+  height: 18%;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(180deg, transparent, #8edfff05 68%, #8edfff16 96%, #d7f5ff0a);
+  filter: blur(2px);
+  animation: spfx-telemetry-sweep 18s ease-in-out 1.2s infinite;
+}
+
+body[data-route='universe'] .od-trajectory-track {
+  stroke-width: 1.15;
+  filter: drop-shadow(0 0 3px #75dfff66);
+}
+
+body[data-route='universe'] .od-signal-line {
+  stroke: #a7e9ff70;
+  stroke-width: 1;
+  filter: drop-shadow(0 0 4px #76dfff99);
+  animation-duration: 4.8s;
+}
+
+body[data-route='universe'] .od-hero-flare {
+  transform: translate3d(calc(var(--pointer-x, 0) * -10px), calc(var(--pointer-y, 0) * -8px), 0);
+  transition: transform 1.2s ease-out;
+}
+
+body[data-route='universe'] .od-chapter-kicker i {
+  animation: spfx-status-pulse 3.2s ease-in-out infinite;
+}
+
+body[data-route='universe'] .od-hero h1 .od-title-last {
+  background-size: 180% 100%;
+  animation: spfx-title-glint 14s ease-in-out infinite;
+}
+
+body[data-route='universe'] .od-flight-label > i {
+  background: linear-gradient(90deg, #8dddff20, #8dddffb0 52%, transparent);
+  background-size: 200% 100%;
+  animation: spfx-signal-line 5s ease-in-out infinite;
+}
+
+body[data-route='universe'] .od-crosshair {
+  animation: spfx-reticle 5s ease-in-out infinite;
+}
+
+body[data-route='universe'] .od-facts {
+  border: 1px solid #9bdfff27;
+  border-left-color: #9bdfff61;
+  background: linear-gradient(125deg, #081321d9, #0813219c 72%, #08132155);
+  box-shadow:
+    0 18px 60px #0005,
+    inset 0 0 28px #80dfff08;
+  isolation: isolate;
+}
+
+body[data-route='universe'] .od-facts::before,
+body[data-route='universe'] .od-facts::after {
+  content: '';
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  pointer-events: none;
+}
+
+body[data-route='universe'] .od-facts::before {
+  top: -1px;
+  right: -1px;
+  border-top: 1px solid #a9eaffb8;
+  border-right: 1px solid #a9eaffb8;
+}
+
+body[data-route='universe'] .od-facts::after {
+  bottom: -1px;
+  left: -1px;
+  border-bottom: 1px solid #a9eaff68;
+  border-left: 1px solid #a9eaff68;
+}
+
+body[data-route='universe'] .od-station-rail button[aria-pressed='true'] > i {
+  animation: spfx-station-lock 2.8s ease-in-out infinite;
+}
+
+body[data-route='universe'] .od-station-rail button:focus-visible,
+body[data-route='universe'] .od-hero :is(button, a, select):focus-visible,
+body[data-route='universe'] .od-topbar :is(button, a):focus-visible {
+  outline: 2px solid #a6e9ff;
+  outline-offset: 4px;
+  box-shadow:
+    0 0 0 5px #79d8ff20,
+    0 0 22px #79d8ff45;
+}
+
+@keyframes spfx-telemetry-sweep {
+  0%,
+  9% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  16% {
+    opacity: 0.58;
+  }
+  82% {
+    opacity: 0.38;
+    transform: translateY(760%);
+  }
+  94%,
+  100% {
+    opacity: 0;
+    transform: translateY(760%);
+  }
+}
+
+@keyframes spfx-status-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 7px #a9eaff55;
+  }
+  50% {
+    box-shadow: 0 0 19px #a9eaffb8;
+  }
+}
+
+@keyframes spfx-title-glint {
+  0%,
+  72%,
+  100% {
+    background-position: 0% 50%;
+  }
+  88% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes spfx-signal-line {
+  0%,
+  100% {
+    background-position: 100% 50%;
+    opacity: 0.5;
+  }
+  50% {
+    background-position: 0% 50%;
+    opacity: 1;
+  }
+}
+
+@keyframes spfx-reticle {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 #91dfff00;
+  }
+  50% {
+    box-shadow:
+      0 0 0 5px #91dfff0b,
+      0 0 17px #91dfff20;
+  }
+}
+
+@keyframes spfx-station-lock {
+  0%,
+  100% {
+    box-shadow: 0 0 8px #f1c98450;
+  }
+  50% {
+    box-shadow: 0 0 19px #9eeaffb0;
+  }
+}
+
+@media (max-width: 759px) {
+  body[data-route='universe'] .od-hero-art::before {
+    inset: 16% -22% 12% 19%;
+    opacity: 0.38;
+    background-size:
+      auto,
+      42px 42px,
+      42px 42px;
+  }
+
+  body[data-route='universe'] .od-hero-art::after {
+    left: 10%;
+    width: 90%;
+    height: 15%;
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-route='universe'] .od-hero-art::after,
+  body[data-route='universe'] .od-chapter-kicker i,
+  body[data-route='universe'] .od-hero h1 .od-title-last,
+  body[data-route='universe'] .od-flight-label > i,
+  body[data-route='universe'] .od-crosshair,
+  body[data-route='universe'] .od-station-rail button[aria-pressed='true'] > i {
+    animation: none !important;
+  }
+
+  body[data-route='universe'] .od-hero-flare {
+    transition: none;
+  }
+}
+
+/* Route-specific ambient light keeps the shared 3D stage from feeling like one template. */
+body[data-route='explore'] #stage .stage-shade {
+  background:
+    radial-gradient(ellipse at 67% 52%, #42b99924, transparent 48%),
+    linear-gradient(90deg, #07110ff5 0%, #07110fa8 38%, transparent 68%),
+    linear-gradient(0deg, #07110f 0%, transparent 28%, transparent 82%, #07110f77);
+}
+body[data-route='solar'] #stage .stage-shade {
+  background:
+    radial-gradient(ellipse at 48% 48%, #e1a34a26, transparent 48%),
+    linear-gradient(90deg, #100d08f2 0%, #100d089e 38%, transparent 68%),
+    linear-gradient(0deg, #100d08 0%, transparent 28%, transparent 82%, #100d0877);
+}
+body[data-route='atlas'] #stage .stage-shade {
+  background:
+    radial-gradient(ellipse at 54% 46%, #50b6df22, transparent 50%),
+    linear-gradient(90deg, #071019f4 0%, #0710199c 39%, transparent 69%),
+    linear-gradient(0deg, #071019 0%, transparent 28%, transparent 82%, #07101977);
+}
+body[data-route='unknown'] #stage .stage-shade {
+  background:
+    radial-gradient(ellipse at 47% 49%, #9568dd27, transparent 49%),
+    linear-gradient(90deg, #0d0918f4 0%, #0d09189c 40%, transparent 70%),
+    linear-gradient(0deg, #0d0918 0%, transparent 28%, transparent 82%, #0d091877);
+}
+body[data-route='observatory'] #stage .stage-shade {
+  background:
+    radial-gradient(ellipse at 69% 45%, #529ed326, transparent 48%),
+    linear-gradient(90deg, #07101af4 0%, #07101a9c 39%, transparent 69%),
+    linear-gradient(0deg, #07101a 0%, transparent 28%, transparent 82%, #07101a77);
+}
+
+/* Member signature systems: each page gets its own visual language. */
+body[data-route='explore'] {
+  --cosmos-route: #91dfbf;
+}
+body[data-route='solar'] {
+  --cosmos-route: #f1c77d;
+}
+body[data-route='atlas'] {
+  --cosmos-route: #8bdff1;
+}
+body[data-route='unknown'] {
+  --cosmos-route: #bda4f2;
+}
+body[data-route='observatory'] {
+  --cosmos-route: #9dcaff;
+}
+
+/* 01 ? Planet fieldwork ? topographic contour lines and a calm survey sweep. */
+body[data-route='explore'] .hero-page::before {
+  content: '';
+  position: absolute;
+  inset: 5% 0 4% 38%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.7;
+  background:
+    radial-gradient(
+      ellipse at 66% 50%,
+      transparent 0 27%,
+      #91e2d02b 27.2% 27.5%,
+      transparent 27.7% 39%,
+      #91e2d024 39.2% 39.5%,
+      transparent 39.7% 52%,
+      #91e2d019 52.2% 52.5%,
+      transparent 52.7%
+    ),
+    linear-gradient(116deg, transparent 0 48%, #91e2d00c 48.1% 48.25%, transparent 48.4%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28%, #000 86%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 28%, #000 86%, transparent);
+  animation: spfx-survey-drift 24s ease-in-out infinite alternate;
+}
+body[data-route='explore'] .hero-page .hero-copy,
+body[data-route='explore'] .hero-page .planet-identity,
+body[data-route='explore'] .hero-page .orbit-label,
+body[data-route='explore'] .hero-page .scene-note {
+  z-index: 1;
+}
+body[data-route='explore'] .hero-page .hero-stats strong {
+  color: #c1efe2;
+  text-shadow: 0 0 18px #91e2d033;
+}
+
+/* Keep the tablet reading column wide enough for the heading while the
+   planet labels stay in their own absolute HUD layer. */
+@media (min-width: 760px) and (max-width: 1100px) {
+  body[data-route='explore'] .hero-page .hero-copy {
+    width: min(500px, 50vw);
+  }
+
+  body[data-route='explore'] .hero-page .hero-copy h1 {
+    font-size: clamp(36px, 4.1vw, 46px);
+    line-height: 1.32;
+  }
+
+  body[data-route='explore'] .hero-page .hero-copy > p {
+    max-width: 410px;
+    line-height: 1.95;
+  }
+
+  body[data-route='explore'] .hero-page .buttons {
+    gap: 18px;
+    margin-top: 24px;
+  }
+
+  body[data-route='explore'] .hero-page .hero-stats {
+    gap: 16px;
+    margin-top: 31px;
+  }
+
+  body[data-route='explore'] .hero-page .hero-stats div + div {
+    padding-left: 14px;
+  }
+
+  body[data-route='explore'] .hero-page .planet-quick-pick {
+    gap: 6px;
+  }
+}
+
+/* Preserve the intended two-line planet headline on extra-wide screens. */
+@media (min-width: 1500px) {
+  body[data-route='explore'] .hero-page .hero-copy {
+    width: min(520px, 40vw);
+  }
+}
+
+/* 02 ? Solar system ? warm, slow precession around the orbital instrument. */
+body[data-route='solar'] .orbital-viewport::before {
+  content: '';
+  position: absolute;
+  inset: 13% 13%;
+  border: 1px solid #f1c77d26;
+  border-radius: 50%;
+  transform: rotate(-24deg) scaleY(0.72);
+  box-shadow:
+    0 0 0 22px #f1c77d08,
+    0 0 0 48px #f1c77d06;
+  pointer-events: none;
+  animation: spfx-orbit-precession 32s linear infinite;
+}
+body[data-route='solar'] .orbital-viewport::after {
+  content: '';
+  position: absolute;
+  inset: 8% 7%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 72%,
+    #f1c77d00 78%,
+    #f1c77d1a 86%,
+    transparent 92% 100%
+  );
+  -webkit-mask: radial-gradient(ellipse, transparent 0 53%, #000 54% 55%, transparent 56%);
+  mask: radial-gradient(ellipse, transparent 0 53%, #000 54% 55%, transparent 56%);
+  animation: spfx-orbit-precession 48s linear infinite reverse;
+}
+body[data-route='solar'] .solar-emblem {
+  animation: spfx-solar-corona 5s ease-in-out infinite;
+}
+
+/* 03 ? Star atlas ? a cool coordinate reticle and occasional chart sweep. */
+body[data-route='atlas'] .sky-workbench .star-map::before,
+body[data-route='atlas'] .sky-workbench .star-map::after {
+  content: '';
+  position: absolute;
+  inset: 12% 10%;
+  z-index: 0;
+  pointer-events: none;
+}
+body[data-route='atlas'] .sky-workbench .star-map::before {
+  background:
+    linear-gradient(
+      90deg,
+      transparent calc(50% - 0.5px),
+      #a8e8fa25 50%,
+      transparent calc(50% + 0.5px)
+    ),
+    linear-gradient(transparent calc(50% - 0.5px), #a8e8fa25 50%, transparent calc(50% + 0.5px)),
+    radial-gradient(
+      circle at center,
+      transparent 0 24%,
+      #a8e8fa1c 24.2% 24.45%,
+      transparent 24.7% 40%,
+      #a8e8fa14 40.2% 40.45%,
+      transparent 40.7%
+    );
+  opacity: 0.62;
+}
+body[data-route='atlas'] .sky-workbench .star-map::after {
+  inset: 12% 10% auto;
+  height: 22%;
+  background: linear-gradient(180deg, transparent, #a8e8fa10 70%, #a8e8fa32 100%);
+  border-bottom: 1px solid #a8e8fa70;
+  opacity: 0;
+  animation: spfx-atlas-scan 13s ease-in-out 2s infinite;
+}
+body[data-route='atlas'] .sky-workbench .star-map svg {
+  position: relative;
+  z-index: 1;
+}
+body[data-route='atlas'] .sky-workbench .star-map circle {
+  filter: drop-shadow(0 0 4px #a8e8fa66);
+}
+body[data-route='atlas'] .sky-workbench .star-map circle.finder-highlight {
+  animation: spfx-atlas-star 3.6s ease-in-out infinite;
+}
+
+/* 04 ? Cosmic theory ? a violet gravitational lens, explicitly illustrative. */
+body[data-route='unknown'] .theory-visual::before,
+body[data-route='unknown'] .theory-visual::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: min(66%, 390px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+body[data-route='unknown'] .theory-visual::before {
+  background:
+    radial-gradient(
+      circle at center,
+      #03040b 0 13%,
+      #c8b5ff35 13.3% 14.2%,
+      transparent 14.8% 27%,
+      #c8b5ff12 27.3% 27.8%,
+      transparent 28.4%
+    ),
+    repeating-radial-gradient(
+      ellipse at center,
+      transparent 0 25px,
+      #c8b5ff12 26px 27px,
+      transparent 28px 43px
+    );
+  box-shadow: 0 0 55px #8870cf13;
+  transform: translate(-50%, -50%);
+  animation: spfx-lens-pulse 8s ease-in-out infinite;
+}
+body[data-route='unknown'] .theory-visual::after {
+  width: min(76%, 450px);
+  height: min(24%, 115px);
+  aspect-ratio: auto;
+  border: 1px solid #d4c5ff70;
+  border-inline-color: #c8b5ff10;
+  box-shadow:
+    0 0 14px #c8b5ff22,
+    inset 0 0 12px #c8b5ff0c;
+  transform: translate(-50%, -50%) rotate(-16deg);
+  animation: spfx-lens-rotation 38s linear infinite;
+}
+body[data-route='unknown'] .theory-visual figcaption {
+  z-index: 1;
+  padding: 8px 12px;
+  background: linear-gradient(90deg, #090c0fe8, #090c0f88);
+}
+
+/* 05 ? Observatory ? image-exhibition viewfinder and slow wavelength scan. */
+body[data-route='observatory'] .image-exhibition .photo-wrap::before,
+body[data-route='observatory'] .image-exhibition .photo-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  z-index: 1;
+  pointer-events: none;
+}
+body[data-route='observatory'] .image-exhibition .photo-wrap::before {
+  background:
+    linear-gradient(#a9d9ff 0 0) left top / 18px 1px no-repeat,
+    linear-gradient(#a9d9ff 0 0) left top / 1px 18px no-repeat,
+    linear-gradient(#a9d9ff 0 0) right top / 18px 1px no-repeat,
+    linear-gradient(#a9d9ff 0 0) right top / 1px 18px no-repeat,
+    linear-gradient(#a9d9ff 0 0) left bottom / 18px 1px no-repeat,
+    linear-gradient(#a9d9ff 0 0) left bottom / 1px 18px no-repeat,
+    linear-gradient(#a9d9ff 0 0) right bottom / 18px 1px no-repeat,
+    linear-gradient(#a9d9ff 0 0) right bottom / 1px 18px no-repeat;
+  opacity: 0.42;
+  transition: opacity 0.35s ease;
+}
+body[data-route='observatory'] .image-exhibition .photo-wrap::after {
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 35%,
+    #a9d9ff00 43%,
+    #a9d9ff1e 49%,
+    #a9d9ff00 55%,
+    transparent 64%
+  );
+  background-size: 100% 260%;
+  opacity: 0.42;
+  animation: spfx-observatory-scan 11s ease-in-out infinite;
+}
+body[data-route='observatory'] .image-exhibition .photo-card:hover .photo-wrap::before {
+  opacity: 0.9;
+}
+body[data-route='observatory'] .image-exhibition .photo-wrap img {
+  transition:
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.7s ease;
+}
+body[data-route='observatory'] .image-exhibition .photo-card:hover .photo-wrap img {
+  transform: scale(1.035);
+  filter: saturate(1.08) brightness(1.04);
+}
+
+@keyframes spfx-survey-drift {
+  from {
+    transform: translate3d(-1.2%, 0, 0);
+    opacity: 0.46;
+  }
+  to {
+    transform: translate3d(1.2%, 0, 0);
+    opacity: 0.78;
+  }
+}
+@keyframes spfx-orbit-precession {
+  to {
+    transform: rotate(336deg) scaleY(0.72);
+  }
+}
+@keyframes spfx-solar-corona {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 9px #edc18408,
+      0 0 0 10px #edc18424,
+      0 0 46px #e9ac5622;
+  }
+  50% {
+    box-shadow:
+      0 0 0 12px #edc1840b,
+      0 0 0 16px #edc1842c,
+      0 0 58px #e9ac5640;
+  }
+}
+@keyframes spfx-atlas-scan {
+  0%,
+  12% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  22% {
+    opacity: 0.64;
+  }
+  78% {
+    opacity: 0.46;
+    transform: translateY(250%);
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: translateY(250%);
+  }
+}
+@keyframes spfx-atlas-star {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 3px #a8e8fa55);
+  }
+  50% {
+    filter: drop-shadow(0 0 9px #a8e8fae8);
+  }
+}
+@keyframes spfx-lens-pulse {
+  0%,
+  100% {
+    opacity: 0.54;
+    filter: brightness(0.86);
+  }
+  50% {
+    opacity: 0.9;
+    filter: brightness(1.24);
+  }
+}
+@keyframes spfx-lens-rotation {
+  from {
+    transform: translate(-50%, -50%) rotate(-16deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(344deg);
+  }
+}
+@keyframes spfx-observatory-scan {
+  0%,
+  8% {
+    background-position: 0 -80%;
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.4;
+  }
+  80% {
+    background-position: 0 100%;
+    opacity: 0.32;
+  }
+  94%,
+  100% {
+    background-position: 0 180%;
+    opacity: 0;
+  }
+}
+
+body[data-paused='true'] .hero-page::before,
+body[data-paused='true'] .orbital-viewport::before,
+body[data-paused='true'] .orbital-viewport::after,
+body[data-paused='true'] .solar-emblem,
+body[data-paused='true'] .sky-workbench .star-map::after,
+body[data-paused='true'] .sky-workbench .star-map circle.finder-highlight,
+body[data-paused='true'] .theory-visual::before,
+body[data-paused='true'] .theory-visual::after,
+body[data-paused='true'] .image-exhibition .photo-wrap::after {
+  animation-play-state: paused !important;
+}
+
+@media (max-width: 760px) {
+  body[data-route='explore'] .hero-page::before {
+    inset: 8% 0 4% 24%;
+    opacity: 0.46;
+  }
+  body[data-route='solar'] .orbital-viewport::before {
+    inset: 18% 8%;
+  }
+  body[data-route='solar'] .orbital-viewport::after {
+    inset: 10% 3%;
+  }
+  body[data-route='atlas'] .sky-workbench .star-map::before,
+  body[data-route='atlas'] .sky-workbench .star-map::after {
+    inset-inline: 4%;
+  }
+  body[data-route='unknown'] .theory-visual::before {
+    width: min(78%, 300px);
+  }
+  body[data-route='unknown'] .theory-visual::after {
+    width: min(88%, 350px);
+  }
+  body[data-route='observatory'] .image-exhibition .photo-wrap::after {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-route='explore'] .hero-page::before,
+  body[data-route='solar'] .orbital-viewport::before,
+  body[data-route='solar'] .orbital-viewport::after,
+  body[data-route='solar'] .solar-emblem,
+  body[data-route='atlas'] .sky-workbench .star-map::after,
+  body[data-route='atlas'] .sky-workbench .star-map circle.finder-highlight,
+  body[data-route='unknown'] .theory-visual::before,
+  body[data-route='unknown'] .theory-visual::after,
+  body[data-route='observatory'] .image-exhibition .photo-wrap::after {
+    animation: none !important;
+  }
+  body[data-route='observatory'] .image-exhibition .photo-wrap img,
+  body[data-route='observatory'] .image-exhibition .photo-wrap::before {
+    transition: none !important;
+  }
+}
+
+/* Keep the planet headline and stat units intact on the narrowest phones. */
+@media (max-width: 359px) {
+  body[data-route='explore'] .hero-page .hero-copy h1 {
+    font-size: 32px;
+    line-height: 1.4;
+  }
+
+  body[data-route='explore'] .hero-page .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  body[data-route='explore'] .hero-page .hero-stats > div {
+    min-width: 0;
+  }
+
+  body[data-route='explore'] .hero-page .hero-stats > div + div {
+    padding-left: 8px;
+  }
+
+  body[data-route='explore'] .hero-page .hero-stats strong {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  body[data-route='explore'] .hero-page .hero-stats small {
+    margin-left: 2px;
+  }
+
+  body[data-route='explore'] .hero-page .hero-stats label {
+    font-size: 9px;
+    white-space: nowrap;
+  }
+}
+
+/* Ten small, route-specific HUD passes; each stays clear of the reading layer. */
+
+/* Round 01 - survey beacon on the planet identity readout. */
+body[data-route='explore'] .planet-identity .sequence {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #b8e8d8;
+}
+body[data-route='explore'] .planet-identity .sequence::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border: 1px solid #a6ead2;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3px #91dfbf18,
+    0 0 12px #91dfbf8c;
+}
+
+/* Round 02 - locator halo on the selected planet. */
+body[data-route='explore'] .planet-quick-pick .tab[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 3px #91dfbf17,
+    inset 0 0 14px #91dfbf0d;
+}
+
+/* Round 03 - turn the solar coordinate label into an instrument readout. */
+body[data-route='solar'] .viewport-coordinate {
+  border-left: 1px solid #f1c77d70;
+  padding-left: 10px;
+  text-shadow: 0 0 14px #f1c77d38;
+}
+body[data-route='solar'] .viewport-coordinate::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin: 0 7px 1px 0;
+  border: 1px solid #f1c77d;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #f1c77d78;
+}
+
+/* Round 04 - clarify the selected orbital neighbourhood. */
+body[data-route='solar'] .zone-button.active small {
+  outline: 1px solid #f1c77d77;
+  outline-offset: 3px;
+  box-shadow: 0 0 15px #f1c77d40;
+}
+
+/* Round 05 - add a static coordinate beacon to the atlas. */
+body[data-route='atlas'] .sky-workbench .map-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #a8e8fa;
+}
+body[data-route='atlas'] .sky-workbench .map-label::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  border-radius: 50%;
+  background: #a8e8fa;
+  box-shadow:
+    0 0 0 3px #a8e8fa19,
+    0 0 10px #a8e8fad9;
+}
+
+/* Round 06 - finish the chart with a fine cyan survey datum. */
+body[data-route='atlas'] .sky-workbench .map-corner {
+  padding-top: 7px;
+  border-top: 1px solid #a8e8fa45;
+  color: #a8c6d0;
+}
+
+/* Round 07 - distinguish the active theory data channel. */
+body[data-route='unknown'] .editorial-index .tab.active {
+  box-shadow:
+    inset 0 -2px #bda4f2,
+    0 3px 12px -8px #bda4f2;
+  text-shadow: 0 0 12px #bda4f255;
+}
+
+/* Round 08 - add an acquisition marker to the theory status chip. */
+body[data-route='unknown'] .unknown-page .status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  box-shadow:
+    inset 2px 0 #bda4f27a,
+    0 0 20px #bda4f20b;
+}
+body[data-route='unknown'] .unknown-page .status-chip::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  border: 1px solid #d1bfff;
+  border-radius: 50%;
+  box-shadow: 0 0 9px #bda4f2a6;
+}
+
+/* Round 09 - frame the lead observatory image with a cool optical edge. */
+body[data-route='observatory'] .image-exhibition .featured-photo {
+  border-color: #9dcaff55;
+  box-shadow:
+    0 18px 42px #02071245,
+    inset 0 0 0 1px #9dcaff0b;
+}
+
+/* Round 10 - give each exhibition label a sensor-strip marker. */
+body[data-route='observatory'] .image-exhibition .photo-tag {
+  border-color: #9dcaff55;
+  background: linear-gradient(90deg, #9dcaff45 0 2px, transparent 2px 7px), #07111bd9;
+  box-shadow: 0 4px 16px #02071266;
+}

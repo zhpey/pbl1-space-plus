@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zhpey.github.io/pbl1-space-plus/sitemap.xml

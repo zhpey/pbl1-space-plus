@@ -209,7 +209,7 @@
   }
   .planet-identity {
     top: 85px;
-    right: 24px;
+    right: 64px;
   }
   .planet-identity h2 {
     font-size: 32px;
@@ -357,7 +357,7 @@
   }
   .compare-controls select {
     min-width: 0;
-    width: 135px;
+    width: 100%;
     max-width: 100%;
     padding: 9px;
     font-size: 11px;
@@ -541,11 +541,14 @@
   }
   .compare-controls .discovery-icon {
     width: 30px;
+    flex: 0 0 30px;
     height: 30px;
     font-size: 17px;
   }
   .compare-controls label {
-    width: calc((100% - 50px) / 2);
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
   }
   .size-globe {
     box-shadow: inset -6px -2px 12px #000a;

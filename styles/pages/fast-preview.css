@@ -1,0 +1,222 @@
+body[data-route='universe'][data-portal-renderer='loading'][data-odyssey-station='earth'] .od-hero,
+body[data-route='universe'][data-flight-mode='scene'][data-odyssey-station='earth']:not(
+    [data-od-observation]
+  ):not([data-space-film='true']):has(#universe[data-earth-texture-pending])
+  .od-hero,
+html[data-fast-view] body[data-route='universe'][data-odyssey-station='earth'] .od-hero {
+  background-image:
+    linear-gradient(90deg, #03070df0, #03070d55 65%), url('../../assets/odyssey/earth-preview.webp');
+  background-size:
+    cover,
+    auto 88%;
+  background-repeat: no-repeat;
+  background-position:
+    center,
+    right center;
+}
+body[data-portal-renderer='fallback'] :is(.controls, .solar-view-controls, .scene-note) {
+  display: none;
+}
+@media (max-width: 760px) {
+  /* On narrow fallback pages, keep a compact visual anchor above the copy. */
+  body[data-route='explore'][data-portal-renderer='fallback'] .hero-page {
+    isolation: isolate;
+  }
+  body[data-route='explore'][data-portal-renderer='fallback'] .hero-page::after {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    top: 64px;
+    right: auto;
+    left: 50%;
+    width: min(72vw, 288px);
+    aspect-ratio: 1;
+    pointer-events: none;
+    transform: translateX(-50%);
+    background: url('../../assets/odyssey/earth-preview.webp') center / contain no-repeat;
+    mix-blend-mode: screen;
+    opacity: 0.82;
+    filter: drop-shadow(0 0 30px #85bedc40);
+    -webkit-mask-image: radial-gradient(ellipse 48% 48% at center, #000 72%, transparent 100%);
+    mask-image: radial-gradient(ellipse 48% 48% at center, #000 72%, transparent 100%);
+  }
+  body[data-route='universe'][data-portal-renderer='loading'][data-odyssey-station='earth']
+    .od-hero,
+  body[data-route='universe'][data-flight-mode='scene'][data-odyssey-station='earth']:not(
+      [data-od-observation]
+    ):not([data-space-film='true']):has(#universe[data-earth-texture-pending])
+    .od-hero,
+  html[data-fast-view] body[data-route='universe'][data-odyssey-station='earth'] .od-hero {
+    background-position:
+      center,
+      center 57%;
+    background-size:
+      cover,
+      auto 58%;
+  }
+}
+.planet-quick-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 20px;
+}
+.planet-quick-pick .tab {
+  padding: 8px;
+  min-height: 36px;
+}
+.planet-quick-pick .tab.active {
+  border-color: var(--accent);
+}
+.solar-static-chart {
+  display: none;
+}
+body:not([data-portal-renderer='webgl']) .solar-static-chart {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  position: absolute;
+  inset: 62px 16px 18px;
+  align-content: center;
+}
+.solar-static-chart strong,
+.solar-static-chart a {
+  padding: 8px 4px;
+  text-align: center;
+  border: 1px solid #edc18440;
+  border-radius: 8px;
+  color: #e9edf2;
+  font-size: 13px;
+}
+.solar-static-chart strong {
+  color: #edc184;
+}
+.solar-static-chart a::before {
+  content: '';
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--world-color);
+}
+body[data-route='solar']:not([data-portal-renderer='webgl'])
+  :is(.viewport-instruction, .solar-speed, .solar-view-controls) {
+  display: none;
+}
+.gallery-story-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: #badcf1;
+  text-underline-offset: 4px;
+}
+
+body:not([data-portal-renderer='webgl']) :is(#stage, #universe) {
+  pointer-events: none;
+}
+
+.planet-quick-pick,
+.solar-static-chart,
+.gallery-story-link {
+  pointer-events: auto;
+}
+body:not([data-portal-renderer='webgl']) #app {
+  pointer-events: auto;
+}
+
+/* The fast-preview CTA lives in the hero action row, clear of fixed navigation. */
+html[data-fast-view] body[data-route='universe'] .od-key-hint a.fast-preview-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 9px;
+  border: 1px solid #8fb7d8;
+  border-radius: 4px;
+  background: #102335;
+  color: #f2f8ff;
+  font:
+    600 11px/1 system-ui,
+    sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.18s,
+    border-color 0.18s;
+}
+html[data-fast-view] body[data-route='universe'] .od-key-hint a.fast-preview-link:hover {
+  background: #1c3d58;
+  border-color: #c1e4ff;
+}
+
+/* Keep the fast-preview explanation in the page flow on non-home routes. */
+.fast-preview-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  max-width: calc(100% - 108px);
+  margin: 0 0 18px 108px;
+  padding: 8px 12px;
+  border: 1px solid #58718a;
+  border-radius: 4px;
+  background: #0d1b2b;
+  color: #d3e1ed;
+  font:
+    12px/1.5 system-ui,
+    sans-serif;
+}
+.fast-preview-notice a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid #8fb7d8;
+  border-radius: 4px;
+  color: #f2f8ff;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.fast-preview-notice a:hover {
+  background: #1c3d58;
+}
+.fast-preview-notice a:focus-visible {
+  outline: 2px solid #c1e4ff;
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  /* The compact route tabs are absolutely positioned below the top bar. */
+  .fast-preview-notice {
+    max-width: 100%;
+    margin: 66px 0 18px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  /* The tablet navigation is a horizontal bar below the top bar. Keep the
+     notice in normal flow beneath it instead of letting the two overlap. */
+  .fast-preview-notice {
+    margin-top: 66px;
+  }
+}
+@media (max-width: 420px) {
+  .fast-preview-notice {
+    align-items: center;
+    flex-direction: row;
+    gap: 8px;
+    padding: 6px 10px;
+  }
+  .fast-preview-notice > span {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  .fast-preview-notice a {
+    min-height: 44px;
+    padding-inline: 8px;
+  }
+}

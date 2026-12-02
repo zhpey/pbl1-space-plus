@@ -13,7 +13,7 @@ export function renderView(s) {
           <div class="orbital-viewport">
             <span class="viewport-coordinate">HELIOCENTRIC VIEW<br>日心轨道示意</span>
             <div class="solar-legend"><span>类地行星轨道</span><span>巨行星轨道</span></div>
-            <div class="solar-static-chart" aria-label="按顺序浏览八大行星"><strong>太阳</strong>${planets.map(p=>`<a href="#explore/${p.id}" style="--world-color:${p.color}">${p.name}</a>`).join('')}</div>
+            <div class="solar-static-chart" aria-label="按顺序浏览八大行星"><strong>太阳</strong>${planets.map((p) => `<a href="#explore/${p.id}" style="--world-color:${p.color}">${p.name}</a>`).join('')}</div>
             <span class="viewport-instruction">拖动改变视角 · 点击行星查看档案</span>
           </div>
           ${renderOrbitControls(s)}

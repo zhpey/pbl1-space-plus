@@ -1,33 +1,43 @@
-import {createController} from './controller.js';
-import {renderHeader,renderSidebar,renderContent,renderDock,renderFooter,renderControls,renderDialog} from './ui.js';
-import {renderLearning,renderReadingEntry} from './learning.js';
-import {setupSpaceAudio} from './ambient.js';
-import {setupSpaceExperience} from './experience.js';
-import {setupCinematicPresentation} from './cinema-presentation.js';
-import {captureReadingDetails,restoreReadingDetails} from './reading-details.js';
-import {setupOdysseyExperience} from './odyssey.js';
-import {setupFilmPlayer} from './film-player.js';
-import {setupOdysseyVisuals} from './odyssey-visuals.js';
-import {setupShipboardExperience} from './shipboard.js';
-import {setupCosmos,renderNextChapter} from './cosmos.js';
-import {setupExpedition,renderFieldGuide} from './expedition.js';
-import {renderScaleLab,bindScaleLab} from '../陈冠伟/scale-lab.js';
-import {renderMissionLog,bindMissionLog} from '../邹海鹏/mission-log.js';
-import {bindFinder} from '../朱雷/star-finder.js';
-import {renderEvidence,bindEvidence} from '../滕紫涵/evidence.js';
-import {renderWebbCompare,bindWebbCompare} from '../訾舒然/webb-compare.js';
-import {setupInterface} from './interface.js';
-import {renderLessonCollection,setupLessonReader} from './lesson-reader.js';
-import {lessonCollections} from './lesson-data.js';
+import { createController } from './controller.js';
+import {
+  renderHeader,
+  renderSidebar,
+  renderContent,
+  renderDock,
+  renderFooter,
+  renderControls,
+  renderDialog,
+} from './ui.js';
+import { renderLearning, renderReadingEntry } from './learning.js';
+import { setupSpaceAudio } from './ambient.js';
+import { setupSpaceExperience } from './experience.js';
+import { setupCinematicPresentation } from './cinema-presentation.js';
+import { captureReadingDetails, restoreReadingDetails } from './reading-details.js';
+import { setupOdysseyExperience } from './odyssey.js';
+import { setupFilmPlayer } from './film-player.js';
+import { setupOdysseyVisuals } from './odyssey-visuals.js';
+import { setupShipboardExperience } from './shipboard.js';
+import { setupCosmos, renderNextChapter } from './cosmos.js';
+import { setupExpedition, renderFieldGuide } from './expedition.js';
+import { renderScaleLab, bindScaleLab } from '../陈冠伟/scale-lab.js';
+import { renderMissionLog, bindMissionLog } from '../邹海鹏/mission-log.js';
+import { bindFinder } from '../朱雷/star-finder.js';
+import { renderEvidence, bindEvidence } from '../滕紫涵/evidence.js';
+import { renderWebbCompare, bindWebbCompare } from '../訾舒然/webb-compare.js';
+import { setupInterface } from './interface.js';
+import { renderLessonCollection, setupLessonReader } from './lesson-reader.js';
+import { lessonCollections } from './lesson-data.js';
+import { enableLazyImages, prepareResponsiveImages } from './shared/image-loading.js';
 const stylesheet = document.querySelector('[data-site-style]');
 if (stylesheet?.media === 'print' && !stylesheet.dataset.failed) {
-  await new Promise(resolve => {
-    stylesheet.addEventListener('load', resolve, {once:true});
-    stylesheet.addEventListener('error', resolve, {once:true});
+  await new Promise((resolve) => {
+    stylesheet.addEventListener('load', resolve, { once: true });
+    stylesheet.addEventListener('error', resolve, { once: true });
   });
 }
 if (stylesheet?.dataset.failed) throw new Error('站点样式加载失败');
 const fastPreview = new URLSearchParams(location.search).get('view') === 'fast';
+if (fastPreview) document.documentElement.dataset.fastView = 'true';
 document.body.dataset.portalRenderer = fastPreview ? 'fallback' : 'loading';
 document.body.dataset.spaceBackdrop = 'static';
 const canvas = document.querySelector('#universe');
@@ -38,40 +48,51 @@ if (!location.hash && entryRoute && entryRoute !== 'universe') {
 }
 
 setupSpaceAudio();
-const app=document.querySelector('#app');
-const controller=createController();
-const lessonReader=setupLessonReader(app);
-const experience=setupSpaceExperience();
-const cinema=setupCinematicPresentation();
-const odyssey=setupOdysseyExperience();
-const filmPlayer=setupFilmPlayer();
-const visuals=setupOdysseyVisuals();
-const shipboard=setupShipboardExperience();
-const cosmos=setupCosmos();
-const expedition=setupExpedition();
-const interfaceExperience=setupInterface();
+const app = document.querySelector('#app');
+enableLazyImages(app);
+const controller = createController();
+const lessonReader = setupLessonReader(app);
+const experience = setupSpaceExperience();
+const cinema = setupCinematicPresentation();
+const odyssey = setupOdysseyExperience();
+const filmPlayer = setupFilmPlayer();
+const visuals = setupOdysseyVisuals();
+const shipboard = setupShipboardExperience();
+const cosmos = setupCosmos();
+const expedition = setupExpedition();
+const interfaceExperience = setupInterface();
 bindScaleLab();
 bindMissionLog();
 bindFinder();
 bindEvidence();
 bindWebbCompare();
-app.addEventListener('click', event => {
+app.addEventListener('click', (event) => {
   const trigger = event.target.closest('[data-instrument-jump]');
   const section = trigger && document.getElementById(trigger.dataset.instrumentJump);
   if (!section) return;
   if (trigger.matches('a')) event.preventDefault();
-  const heading = section.querySelector('h2');
-  heading.tabIndex = -1;
-  heading.focus({preventScroll:true});
-  section.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  const heading = section.querySelector('h1,h2');
+  if (heading) {
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  }
+  section.scrollIntoView({
+    block: 'start',
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+  });
 });
 function renderObservingInstrument(state) {
   switch (state.route) {
-    case 'explore': return renderScaleLab(state.planet);
-    case 'solar': return renderMissionLog();
-    case 'unknown': return state.mystery === 'blackhole' ? renderEvidence() : '';
-    case 'observatory': return renderWebbCompare();
-    default: return '';
+    case 'explore':
+      return renderScaleLab(state.planet);
+    case 'solar':
+      return renderMissionLog();
+    case 'unknown':
+      return state.mystery === 'blackhole' ? renderEvidence() : '';
+    case 'observatory':
+      return renderWebbCompare();
+    default:
+      return '';
   }
 }
 function renderLessonEntry(route) {
@@ -84,13 +105,51 @@ function render() {
   const expanded = captureReadingDetails();
   const enable3d = new URL(location.href);
   enable3d.searchParams.delete('view');
-  const previewBar = fastPreview ? `<aside class="fast-preview-bar" aria-label="三维展示">快速预览 <a data-enable-3d>开启 3D ↗</a></aside>` : '';
-  app.innerHTML = renderHeader(state) + renderSidebar(state) +
+  const markup =
+    renderHeader(state) +
+    renderSidebar(state) +
     `<main id="page-content" tabindex="-1">${renderContent(state)}${renderLessonEntry(state.route)}${renderDock(state)}${renderObservingInstrument(state)}${renderReadingEntry(state)}${renderLessonCollection(state.route)}${renderFieldGuide(state.route)}${renderLearning(state)}${renderNextChapter(state.route)}</main>` +
-    renderControls(state) + renderFooter(state) + previewBar +
+    renderControls(state) +
+    renderFooter(state) +
     `<div class="dialog-host ${state.dialog ? '' : 'hidden'}">${renderDialog(state)}</div>`;
-  const enableLink = app.querySelector('[data-enable-3d]');
-  if (enableLink) enableLink.href = enable3d.href;
+  const template = document.createElement('template');
+  template.innerHTML = markup;
+  prepareResponsiveImages(template.content);
+  app.replaceChildren(template.content);
+  if (fastPreview && state.route !== 'universe') {
+    const notice = document.createElement('aside');
+    notice.className = 'fast-preview-notice';
+    notice.setAttribute('role', 'status');
+    notice.setAttribute('aria-live', 'polite');
+    notice.setAttribute('aria-label', '快速预览状态');
+    const status = document.createElement('span');
+    status.textContent = '快速预览 · 三维场景未加载';
+    const link = document.createElement('a');
+    link.href = enable3d.href;
+    link.textContent = '开启完整 3D 场景 ↗';
+    notice.append(status, link);
+    app.querySelector('#page-content')?.prepend(notice);
+  }
+  if (fastPreview && state.route === 'universe') {
+    const fallback = app.querySelector('.od-fallback');
+    if (fallback) {
+      fallback.classList.add('visually-hidden');
+      fallback.textContent = '快速预览模式未加载三维场景，仍可切换八站与阅读档案。';
+    }
+    const keyHint = app.querySelector('.od-key-hint');
+    if (keyHint) {
+      const link = document.createElement('a');
+      link.className = 'fast-preview-link';
+      link.href = enable3d.href;
+      link.setAttribute('aria-label', '退出快速预览并开启三维场景');
+      link.append(document.createTextNode('开启 3D '));
+      const arrow = document.createElement('span');
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = '↗';
+      link.append(arrow);
+      keyHint.append(' ', link);
+    }
+  }
   restoreReadingDetails(expanded);
   controller.afterRender();
   lessonReader.afterRender(state.route);
@@ -120,7 +179,10 @@ preview?.remove();
 const sceneCommands = new Map();
 function rememberSceneCommand(event) {
   const action = event.detail?.action;
-  if (!['select','quality','bridge','observation','ship-mode','dialog','tour'].includes(action)) return;
+  if (
+    !['select', 'quality', 'bridge', 'observation', 'ship-mode', 'dialog', 'tour'].includes(action)
+  )
+    return;
   sceneCommands.delete(action);
   sceneCommands.set(action, event.detail);
 }
@@ -128,27 +190,36 @@ if (!fastPreview) document.addEventListener('space-odyssey-command', rememberSce
 
 async function loadScene() {
   try {
-    const {createUniverse} = await import('./universe.js');
+    const { createUniverse } = await import('./universe.js');
     document.removeEventListener('space-odyssey-command', rememberSceneCommand);
-    controller.attachEngine(createUniverse(canvas, {
-      onPlanet:controller.selectPlanet,
-      onWorld:controller.selectWorld,
-      onPause:controller.togglePause,
-      initialState:controller.state,
-    }));
+    controller.attachEngine(
+      createUniverse(canvas, {
+        onPlanet: controller.selectPlanet,
+        onWorld: controller.selectWorld,
+        onPause: controller.togglePause,
+        initialState: controller.state,
+      })
+    );
     canvas.inert = document.body.dataset.portalRenderer !== 'webgl';
     if (!canvas.inert && controller.state.route === 'universe') {
       for (const detail of sceneCommands.values()) {
-        document.dispatchEvent(new CustomEvent('space-odyssey-command', {detail}));
+        document.dispatchEvent(new CustomEvent('space-odyssey-command', { detail }));
       }
     }
   } catch (error) {
     console.warn('三维场景加载失败', error);
     document.body.dataset.portalRenderer = 'fallback';
     document.body.dataset.spaceBackdrop = 'static';
-const canvas = document.querySelector('#universe');
-canvas.inert = true;
+    const canvas = document.querySelector('#universe');
+    canvas.inert = true;
     canvas.hidden = true;
+    if (!document.querySelector('.fallback-note')) {
+      const notice = document.createElement('p');
+      notice.className = 'fallback-note';
+      notice.setAttribute('role', 'status');
+      notice.textContent = '三维场景暂不可用，已保留行星文字介绍与可交互内容。';
+      document.body.append(notice);
+    }
   }
   document.removeEventListener('space-odyssey-command', rememberSceneCommand);
   sceneCommands.clear();

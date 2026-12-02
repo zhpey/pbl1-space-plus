@@ -1,4 +1,4 @@
-import {renderMissionArchives} from '../js/fieldwork.js';
+import { renderMissionArchives } from '../js/fieldwork.js';
 import { renderModuleLibrary } from '../js/library.js';
 import { solarZones, missions } from './data.js';
 import { heading, cards, timeline } from '../js/learning/shared.js';
@@ -15,6 +15,6 @@ export function solarReading(s) {
         '彗星与小行星',
         '小行星常以岩石、金属为主；彗星富含挥发性冰，接近太阳时可产生彗发和彗尾。实际分类也存在过渡天体。',
       ],
-    ],
-  )}</section><section>${heading('HUMANITY LOOKS UP', '从第一颗卫星，到更远的世界。', '八个航天里程碑，连接我们理解宇宙的不同方式。')}${timeline(missions)}<div class="reading-callout"><h3>为什么探测器要“借力”行星？</h3><p>引力助推可以改变飞船相对于太阳的速度与方向。它并不是无中生有地获得能量，而是与运动中的行星交换极少量的动量和能量。</p></div><p class="reading-footnote">资料：<button class="local-source-link" data-action="article" data-value="solar-scale">太阳系尺度说明</button> · <button class="local-source-link" data-action="article" data-value="solar-voyager">探测任务与深空通信</button></p></section>${renderMissionArchives(s)}${renderModuleLibrary('solar',s)}`;
+    ]
+  )}</section><section>${heading('HUMANITY LOOKS UP', '从第一颗卫星，到更远的世界。', '八个航天里程碑，连接我们理解宇宙的不同方式。')}${timeline(missions)}<div class="reading-callout"><h3>为什么探测器要“借力”行星？</h3><p>引力助推可以改变飞船相对于太阳的速度与方向。它并不是无中生有地获得能量，而是与运动中的行星交换极少量的动量和能量。</p></div><p class="reading-footnote">资料：<button class="local-source-link" data-action="article" data-value="solar-scale">太阳系尺度说明</button> · <button class="local-source-link" data-action="article" data-value="solar-voyager">探测任务与深空通信</button></p></section>${renderMissionArchives(s)}${renderModuleLibrary('solar', s)}`;
 }

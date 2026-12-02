@@ -14,9 +14,9 @@ python -m http.server 8011 --bind 127.0.0.1
 
 ## 深度专题
 
-五个栏目各有 11 篇专题，涵盖行星观测、轨道与航天、实地观星、宇宙证据和影像解读。首页的「宇宙的五个篇章」和各栏目开头都有入口。专题可按关键词和主题筛选，每篇附练习解析、原始资料和直达链接。
+五个栏目共有 108 篇专题，涵盖行星观测、轨道与航天、实地观星、宇宙证据和影像解读。首页的「宇宙的五个篇章」和各栏目开头都有入口。专题可按关键词和主题筛选，每篇附练习解析、资料来源和直达链接。各栏目可通过「重点专题」查看火星地震波、深空无线电测距、月面晨昏线、白矮星年龄或天文测光的案例与数据表。
 
-组员可在自己的目录更新 `lessons.js`。来源集中在 `js/lesson-sources.js`，共用阅读界面与样式分别在 `js/lesson-reader.js` 和 `lesson-reader.css`。
+组员可在自己的目录更新 `lessons.js`。来源集中在 `js/lesson-sources.js`，共用阅读界面与样式分别在 `js/lesson-reader.js` 和 `styles/components/lesson-reader.css`。
 
 ## 小组协作
 
@@ -32,3 +32,7 @@ npm run build
 提交时包含源文件、生成的六个 `index.html` 和引用的 `public-*` 资源。GitHub Pages 可以从 `main` 分支的 `/(root)` 发布。
 
 素材来源及使用条款见 [素材与科学资料来源](assets/SOURCES.md)，Three.js 许可证见 [LICENSE](vendor/three/LICENSE)。
+
+## 样式目录
+
+源 CSS 已按用途整理到 `styles/`，目录分类、构建顺序和维护方式见 [样式目录说明](styles/README.md)。

@@ -51,7 +51,9 @@
           const drawing = texture.getContext('2d', { willReadFrequently: true });
           drawing.drawImage(image, 0, 0, width, height);
           resolve(drawing.getImageData(0, 0, width, height).data);
-        } catch (error) { reject(error); }
+        } catch (error) {
+          reject(error);
+        }
       };
       image.onerror = reject;
       image.src = path;
@@ -71,8 +73,8 @@
     const { day, night, clouds } = textures;
     for (let row = 0; row < size; row++) {
       for (let column = 0; column < size; column++) {
-        const x = (column + 0.5) * 2 / size - 1;
-        const y = 1 - (row + 0.5) * 2 / size;
+        const x = ((column + 0.5) * 2) / size - 1;
+        const y = 1 - ((row + 0.5) * 2) / size;
         const depth = 1 - x * x - y * y;
         if (depth <= 0) continue;
         const z = Math.sqrt(depth);
@@ -95,14 +97,19 @@
   }
 
   const cloudOpacity = Float32Array.from({ length: 256 }, (_, value) =>
-    Math.pow(Math.max(0, value / 255 - 0.06), 1.24));
+    Math.pow(Math.max(0, value / 255 - 0.06), 1.24)
+  );
 
   function shadeEarth(angle) {
     const { data, colors } = geometry;
     const output = pixels.data;
     const side = Math.sin(angle);
     const front = Math.cos(angle);
-    for (let pixel = 0, normal = 0, color = 0; pixel < output.length; pixel += 4, normal += 3, color += 7) {
+    for (
+      let pixel = 0, normal = 0, color = 0;
+      pixel < output.length;
+      pixel += 4, normal += 3, color += 7
+    ) {
       if (!output[pixel + 3]) continue;
       const illumination = data[normal] * side + data[normal + 1] * front;
       const daylight = Math.max(0, illumination);
@@ -115,8 +122,10 @@
       const amber = Math.max(colors[color + 3] - 7, 0) * city * 1.43;
       const pale = Math.max(colors[color + 4] - 9, 0) * city;
       output[pixel] = 2 + colors[color] * ground + amber + cloudLight + 25 * heat + 38 * rim;
-      output[pixel + 1] = 6 + colors[color + 1] * ground + pale * 1.12 + cloudLight + 9 * heat + 112 * rim;
-      output[pixel + 2] = 15 + colors[color + 2] * ground + pale * 0.69 + cloudLight * 1.04 + 213 * rim;
+      output[pixel + 1] =
+        6 + colors[color + 1] * ground + pale * 1.12 + cloudLight + 9 * heat + 112 * rim;
+      output[pixel + 2] =
+        15 + colors[color + 2] * ground + pale * 0.69 + cloudLight * 1.04 + 213 * rim;
     }
     surface.putImageData(pixels, 0, 0);
   }
@@ -139,17 +148,31 @@
   function draw() {
     context.fillStyle = '#030711';
     context.fillRect(0, 0, width, height);
-    glow(centerX, centerY, radius * 2.45, [[0, '#152643'], [0.38, '#0a1729'], [1, '#03071100']]);
+    glow(centerX, centerY, radius * 2.45, [
+      [0, '#152643'],
+      [0.38, '#0a1729'],
+      [1, '#03071100'],
+    ]);
     for (const [x, y, brightness, tint] of stars) {
       const size = 0.45 + brightness * 1.23;
-      context.fillStyle = tint > 0.86 ? `rgba(255,220,176,${0.12 + brightness * 0.64})` : `rgba(174,210,246,${0.13 + brightness * 0.71})`;
+      context.fillStyle =
+        tint > 0.86
+          ? `rgba(255,220,176,${0.12 + brightness * 0.64})`
+          : `rgba(174,210,246,${0.13 + brightness * 0.71})`;
       context.fillRect(x * width, y * height, size, size);
     }
 
     const angle = (163 - 1.36 * phase) * radians;
     const horizonX = centerX + radius * sunX;
     const horizonY = centerY - radius * sunY;
-    const limb = context.createRadialGradient(centerX, centerY, radius * 0.997, centerX, centerY, radius * 1.066);
+    const limb = context.createRadialGradient(
+      centerX,
+      centerY,
+      radius * 0.997,
+      centerX,
+      centerY,
+      radius * 1.066
+    );
     limb.addColorStop(0, '#6daafd85');
     limb.addColorStop(0.23, '#2668c44a');
     limb.addColorStop(1, '#1c55a200');
@@ -157,7 +180,11 @@
     context.beginPath();
     context.arc(centerX, centerY, radius * 1.066, 0, Math.PI * 2);
     context.fill();
-    glow(horizonX, horizonY, radius * 0.51, [[0, '#65b6ff67'], [0.48, '#2f7bc22e'], [1, '#2463bd00']]);
+    glow(horizonX, horizonY, radius * 0.51, [
+      [0, '#65b6ff67'],
+      [0.48, '#2f7bc22e'],
+      [1, '#2463bd00'],
+    ]);
 
     shadeEarth(angle);
     context.drawImage(earth, centerX - radius, centerY - radius, radius * 2, radius * 2);
@@ -170,8 +197,19 @@
       context.save();
       context.globalCompositeOperation = 'screen';
       context.globalAlpha = sunrise;
-      glow(x, y, radius * 0.9, [[0, '#ffd48bba'], [0.12, '#f9a34462'], [0.42, '#ce572c25'], [1, '#b65d1e00']]);
-      glow(x, y, radius * 0.22, [[0, '#fff9e7'], [0.08, '#fff8d7'], [0.24, '#ffe4a689'], [0.55, '#ff9c363c'], [1, '#ff9c3600']]);
+      glow(x, y, radius * 0.9, [
+        [0, '#ffd48bba'],
+        [0.12, '#f9a34462'],
+        [0.42, '#ce572c25'],
+        [1, '#b65d1e00'],
+      ]);
+      glow(x, y, radius * 0.22, [
+        [0, '#fff9e7'],
+        [0.08, '#fff8d7'],
+        [0.24, '#ffe4a689'],
+        [0.55, '#ff9c363c'],
+        [1, '#ff9c3600'],
+      ]);
       const streak = context.createLinearGradient(x - radius * 0.62, y, x + radius * 0.62, y);
       streak.addColorStop(0, '#ffb36500');
       streak.addColorStop(0.49, '#ffe1a99e');
@@ -189,7 +227,7 @@
     height = bounds.height;
     if (compact.matches) {
       const slot = sceneSpace.getBoundingClientRect();
-      radius = Math.min(width * 0.405, 214, slot.height * 0.50);
+      radius = Math.min(width * 0.405, 214, slot.height * 0.5);
       centerX = width * 0.51;
       centerY = slot.top - bounds.top + slot.height * 0.48;
     } else {
@@ -203,14 +241,17 @@
     if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
     if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const size = Math.max(256, Math.min(820, Math.ceil(radius * 2 * ratio / 40) * 40));
+    const size = Math.max(256, Math.min(820, Math.ceil((radius * 2 * ratio) / 40) * 40));
     if (earth.width !== size || !geometry) geometry = mapEarth(size);
     draw();
   }
 
   function queueDraw() {
     if (redraw) return;
-    redraw = requestAnimationFrame(() => { redraw = 0; draw(); });
+    redraw = requestAnimationFrame(() => {
+      redraw = 0;
+      draw();
+    });
   }
 
   function setPhase(value) {
@@ -260,7 +301,10 @@
   }
 
   function play() {
-    if (playback) { pause(); return; }
+    if (playback) {
+      pause();
+      return;
+    }
     if (reducedMotion.matches) {
       setPhase(phase >= 75 ? start : 89);
       updateButton(false);
@@ -304,8 +348,13 @@
         button.addEventListener('click', () => scrub(Number(button.dataset.phase)));
       }
       playButton.addEventListener('click', play);
-      reducedMotion.addEventListener('change', () => { pause(); updateButton(false); });
-      document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+      reducedMotion.addEventListener('change', () => {
+        pause();
+        updateButton(false);
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) pause();
+      });
       addEventListener('pagehide', pause);
       new ResizeObserver(resize).observe(view);
     } catch {

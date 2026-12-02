@@ -1,4 +1,8 @@
-import {renderWaveComparison,renderMissionArchives,renderCommunication} from '../js/fieldwork.js';
+import {
+  renderWaveComparison,
+  renderMissionArchives,
+  renderCommunication,
+} from '../js/fieldwork.js';
 import { renderModuleLibrary } from '../js/library.js';
 import { chapters } from './data.js';
 import { telescopes } from './data.js';
@@ -18,8 +22,8 @@ export function observatoryReading(s) {
         '最后看尺度与时间',
         '图中不同天体可能有不同距离。长时间曝光累积微弱光信号，看到的也都是光离开天体时的过去。',
       ],
-    ],
-  )}<div class="reading-callout"><h3>哈勃极深场：在一小片天空里，看见许多星系</h3><p>深场影像使用长时间、多次观测叠加来显示暗弱目标。一个不起眼的光斑可能是一整个星系，因此不能仅凭图片里点的大小判断天体的真实体积。</p><button class="text-button" data-action="photo" data-value="deepfield">打开极深场档案 ↗</button></div></section>${renderWaveComparison(s)}${renderMissionArchives(s)}${renderModuleLibrary('observatory',s)}`;
+    ]
+  )}<div class="reading-callout"><h3>哈勃极深场：在一小片天空里，看见许多星系</h3><p>深场影像使用长时间、多次观测叠加来显示暗弱目标。一个不起眼的光斑可能是一整个星系，因此不能仅凭图片里点的大小判断天体的真实体积。</p><button class="text-button" data-action="photo" data-value="deepfield">打开极深场档案 ↗</button></div></section>${renderWaveComparison(s)}${renderMissionArchives(s)}${renderModuleLibrary('observatory', s)}`;
 }
 export function storyReading(s) {
   const chapter = chapters[s.chapter];
@@ -37,6 +41,6 @@ export function storyReading(s) {
         '我们为什么探索',
         '探索帮助理解地球的独特性、行星的演化和人类在宇宙中的位置。科学问题与文学想象可以相互启发，同时保持各自的边界。',
       ],
-    ],
+    ]
   )}</section>${renderCommunication(s)}<section class="story-more"><h2>读完来信，再读懂星光。</h2><p>从真实影像中，继续寻找故事背后的科学线索。</p><button class="text-button" data-action="article" data-value="image-reading">怎样读懂一张宇宙照片 →</button></section>`;
 }

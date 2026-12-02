@@ -1,0 +1,18 @@
+@use './tokens' as tokens;
+
+@mixin focus-ring($color: tokens.$color-focus, $offset: 4px) {
+  outline: 2px solid $color;
+  outline-offset: $offset;
+}
+
+@mixin mobile($max: tokens.$breakpoint-mobile) {
+  @media (max-width: $max) {
+    @content;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
