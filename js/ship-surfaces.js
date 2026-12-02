@@ -1,4 +1,3 @@
-// Original physically based texture channels, generated locally and deterministically.
 export function createShipSurfaces({ canvasTexture, random }) {
   const albedo = canvasTexture(1024, 1024, (c, w, h) => {
     c.fillStyle = '#a6b0b5';
@@ -83,7 +82,6 @@ export function createShipSurfaces({ canvasTexture, random }) {
       c.stroke();
     }
   });
-  // These channels encode material data, rather than display colours.
   for (const texture of [roughness, height, brushed]) texture.colorSpace = '';
   return { albedo, roughness, height, brushed };
 }

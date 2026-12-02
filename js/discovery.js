@@ -1,4 +1,3 @@
-// Shared assembly only; each member owns their interactive tools.
 import { planets } from './data.js';
 import { gravityReading, renderSizeComparison, renderGravity } from '../陈冠伟/tools.js';
 export { gravityReading, renderSizeComparison, renderGravity };

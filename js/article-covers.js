@@ -1,5 +1,3 @@
-// Thumbnail illustrations are separate from each article's cited scientific image.
-// The full article keeps its original figure, caption and credit.
 const cover = (id, alt) => ({
   src: new URL(`../assets/covers/${id}.svg`, import.meta.url).href,
   alt,

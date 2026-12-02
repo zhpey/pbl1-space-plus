@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 
-// Original faceted observation module, informed by pressure-window construction.
 export function createShipCupola({ bridge, canopy, materials, mesh, box }) {
   for (const child of canopy.children) if (child.isMesh) child.visible = false;
   const body = new THREE.Group();

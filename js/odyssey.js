@@ -47,15 +47,16 @@ try {
       (Array.isArray(s.saved) ? s.saved : []).filter((id) => dossiers.some((a) => a.id === id))
     );
   }
-} catch {
-  /* Keep a fresh exploration log. */
-}
+} catch {}
 const escape = (value) =>
   String(value).replace(
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
   );
-const icon = `<svg viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle cx="22" cy="22" r="10"/><ellipse cx="22" cy="22" rx="21" ry="7" transform="rotate(-33 22 22)"/><circle cx="37" cy="10" r="2" fill="currentColor" stroke="none"/></svg>`;
+const icon = `<svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
+    <circle cx="22" cy="22" r="10"/>
+    <ellipse cx="22" cy="22" rx="21" ry="7" transform="rotate(-33 22 22)"/>
+    <circle cx="37" cy="10" r="2" fill="currentColor" stroke="none"/></svg>`;
 const arrow = '<span aria-hidden="true">↗</span>';
 const sunrisePage = new URL('../sunrise.html', import.meta.url).href;
 const sceneTitles = {
@@ -89,7 +90,14 @@ function command(action, extra = {}) {
 
 export function renderOdysseyHeader(s) {
   const audio = isSpaceAudioEnabled();
-  return `<header class="topbar od-topbar"><a class="brand od-brand" href="#universe" data-od-jump="od-hero" aria-label="太空加首页">${icon}<span><b>太空<sup>+</sup></b><small>SPACE PLUS</small></span></a><nav class="od-header-nav" aria-label="远航导航"><a href="#od-hero" data-od-jump="od-hero" class="active">宇宙序章</a><a href="#od-destinations" data-od-jump="od-destinations">航行星图</a><a href="#od-archive" data-od-jump="od-archive">档案终端</a><a href="#od-worlds" data-od-jump="od-worlds">探索篇章</a></nav><div class="od-header-actions"><span class="od-visit-counter"><i></i><b data-od-count>${visited.size}</b> / 08 已探索</span><button class="space-audio" data-space-audio aria-pressed="${audio}" aria-label="${audio ? '关闭' : '开启'}星际氛围音乐"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>${audio ? '声音已开启' : '开启声音'}</span></button><button class="circle-button od-menu-button" data-interface-menu aria-label="打开探索目录"><span class="interface-menu-glyph" aria-hidden="true"></span></button></div></header>`;
+  return `<header class="topbar od-topbar"><a class="brand od-brand" href="#universe" data-od-jump="od-hero" aria-label="太空加首页">${icon}<span><b>太空<sup>+</sup></b><small>SPACE PLUS</small></span></a><nav class="od-header-nav" aria-label="远航导航"><a href="#od-hero" data-od-jump="od-hero" class="active">宇宙序章</a><a href="#od-destinations" data-od-jump="od-destinations">航行星图</a><a href="#od-archive" data-od-jump="od-archive">档案终端</a><a href="#od-worlds" data-od-jump="od-worlds">探索篇章</a></nav>
+      <div class="od-header-actions"><span class="od-visit-counter"><i></i><b data-od-count>${visited.size}</b> / 08 已探索</span><button
+          class="space-audio"
+          data-space-audio
+          aria-pressed="${audio}"
+          aria-label="${audio ? '关闭' : '开启'}星际氛围音乐"
+        ><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>${audio ? '声音已开启' : '开启声音'}</span></button><button class="circle-button od-menu-button" data-interface-menu aria-label="打开探索目录"><span class="interface-menu-glyph" aria-hidden="true"></span></button></div>
+    </header>`;
 }
 
 function heroCopy(d) {
@@ -137,7 +145,9 @@ function archiveCards() {
       ? list
           .map(
             (a, i) =>
-              `<article class="od-archive-card od-file-row"><span class="od-file-number">${String(i + 1).padStart(2, '0')}</span><span class="interface-file-thumb" aria-hidden="true"><img src="${image(a.image)}" alt="" width="90" height="90" loading="lazy"></span><button class="od-archive-image od-file-title" data-od-article="${a.id}"><span>${a.category} / ${a.read}</span><h3>${a.title}</h3><p>${a.lead}</p></button><div class="od-card-foot"><button data-od-article="${a.id}">读取档案</button><button data-od-save="${a.id}" aria-pressed="${saved.has(a.id)}" aria-label="${saved.has(a.id) ? '取消收藏' : '收藏'}${a.title}">${saved.has(a.id) ? '已收藏' : '收藏'}</button></div></article>`
+              `<article class="od-archive-card od-file-row"><span class="od-file-number">${String(i + 1).padStart(2, '0')}</span><span class="interface-file-thumb" aria-hidden="true"><img src="${image(a.image)}" alt="" width="90" height="90" loading="lazy"></span><button class="od-archive-image od-file-title" data-od-article="${a.id}"><span>${a.category} / ${a.read}</span><h3>${a.title}</h3>
+                    <p>${a.lead}</p></button><div class="od-card-foot"><button data-od-article="${a.id}">读取档案</button><button data-od-save="${a.id}" aria-pressed="${saved.has(a.id)}" aria-label="${saved.has(a.id) ? '取消收藏' : '收藏'}${a.title}">${saved.has(a.id) ? '已收藏' : '收藏'}</button></div>
+                </article>`
           )
           .join('')
       : `<div class="od-empty"><span>SEARCH / 0 RESULTS</span><h3>没有找到匹配的档案。</h3><p>${category === '已收藏' ? '在档案右侧点击“收藏”，把想再读的内容留在这里。' : '换个关键词再试一次。'}</p><button data-od-clear-search>查看全部档案</button></div>`,
@@ -156,27 +166,84 @@ export function renderOdysseyHome(worlds) {
  <div class="od-hero-copy" data-od-copy data-station="${d.id}" style="--od-accent:${d.accent}">${document.body.dataset.odObservation === d.id ? renderObservation(d.id, observationMode) : heroCopy(d)}</div>
  <div class="od-orbital-tag" aria-hidden="true"><span class="od-crosshair"></span><span data-od-coordinates>${d.coordinates}</span><b data-od-object>${d.name}</b><small>EXPLORATION / ${d.number}</small></div>
  <aside class="od-facts" data-od-facts aria-label="当前目的地资料">${facts(d)}</aside>
- <div class="od-bottom-hud"><div class="od-navigation-controls"><button data-od-direction="-1" aria-label="上一站">←</button><span><b data-od-current>${d.number}</b> / 08</span><button data-od-direction="1" aria-label="下一站">→</button><i></i><button data-od-fullscreen aria-label="进入全屏">⛶</button><button data-action="pause" aria-label="${safetyPaused() ? '恢复' : '暂停'}动画" aria-pressed="${safetyPaused()}">${safetyPaused() ? '▷' : 'Ⅱ'}</button><label class="od-quality-label">画质<select data-od-quality aria-label="场景画质"><option value="auto">自动</option><option value="high">精细</option><option value="low">流畅</option></select></label></div><div class="od-current-label"><span data-od-kind>${d.kind}</span><button data-od-jump="od-destinations">向下探索 <span>↓</span></button></div></div>
+ <div class="od-bottom-hud">
+        <div class="od-navigation-controls"><button data-od-direction="-1" aria-label="上一站">←</button><span><b data-od-current>${d.number}</b> / 08</span><button data-od-direction="1" aria-label="下一站">→</button><i></i><button data-od-fullscreen aria-label="进入全屏">⛶</button><button data-action="pause" aria-label="${safetyPaused() ? '恢复' : '暂停'}动画" aria-pressed="${safetyPaused()}">${safetyPaused() ? '▷' : 'Ⅱ'}</button><label class="od-quality-label">画质<select data-od-quality aria-label="场景画质"><option value="auto">自动</option><option value="high">精细</option><option value="low">流畅</option></select></label></div>
+        <div class="od-current-label"><span data-od-kind>${d.kind}</span><button data-od-jump="od-destinations">向下探索 <span>↓</span></button></div>
+      </div>
  <nav class="od-station-rail" aria-label="八站航行路线">${destinations.map((s, i) => `<button data-od-station="${i}" aria-pressed="${i === selected}" class="${visited.has(s.id) ? 'is-visited' : ''}">${sphere(s.id)}<span class="od-station-no">${s.number}</span><i><b></b></i><span>${s.name}</span><small>${s.en}</small></button>`).join('')}</nav>
- <div class="od-transition" aria-hidden="true"><div class="od-transit-vortex">${Array.from({ length: 16 }, (_, i) => `<i style="--ray:${i}"></i>`).join('')}</div><div class="od-transit-destination"><small>航线切换 · TRANSIT</small><strong data-od-flight-target></strong></div><i></i></div>
+ <div class="od-transition" aria-hidden="true">
+        <div class="od-transit-vortex">${Array.from({ length: 16 }, (_, i) => `<i style="--ray:${i}"></i>`).join('')}</div>
+        <div class="od-transit-destination"><small>航线切换 · TRANSIT</small><strong data-od-flight-target></strong></div><i></i></div>
  <button class="od-clean-exit" data-od-clean>显示界面 <kbd>Esc</kbd></button>
  <p class="od-fallback" role="status">当前显示静态观赏场景，仍可切换八站与阅读完整档案。</p>
 </section>
 <div class="od-content">
  ${renderJourneyArrival()}
- <section id="od-destinations" class="od-section od-destinations"><header class="od-section-heading"><div><span class="od-eyebrow"><i></i> 01 / CHOOSE YOUR NEXT WONDER</span><h2>航行星图</h2></div><div><p>从熟悉的地球，走向遥远的光。<br>点选星体预览，选择下一段旅程。</p><span class="od-section-index">08 DESTINATIONS / ONE UNIVERSE</span></div></header>
+ <section id="od-destinations" class="od-section od-destinations">
+        <header class="od-section-heading">
+          <div><span class="od-eyebrow"><i></i> 01 / CHOOSE YOUR NEXT WONDER</span><h2>航行星图</h2>
+          </div>
+          <div>
+            <p>从熟悉的地球，走向遥远的光。<br>点选星体预览，选择下一段旅程。</p><span class="od-section-index">08 DESTINATIONS / ONE UNIVERSE</span></div>
+        </header>
   ${orbitalAtlas(destinations)}
  </section>
- <section id="od-worlds" class="od-section od-worlds"><header class="od-section-heading"><div><h2>宇宙的五个篇章</h2></div><p>五条导览路线 · ${lessonTotal} 篇科普专题</p></header>${renderWorldPortals(worlds)}</section>
+ <section id="od-worlds" class="od-section od-worlds">
+        <header class="od-section-heading">
+          <div>
+            <h2>宇宙的五个篇章</h2>
+          </div>
+          <p>五条导览路线 · ${lessonTotal} 篇科普专题</p>
+        </header>${renderWorldPortals(worlds)}</section>
  ${renderImageControls()}
- <section class="pbl-instrument od-distance-note" aria-labelledby="od-distance-title"><header><div><span class="instrument-kicker">EARTH → MOON</span><h2 id="od-distance-title">飞到月球之前</h2></div><p>把地球直径作为距离单位，感受地月之间的空旷。</p></header><div class="od-distance-track" role="img" aria-label="地月平均距离约为 30 个地球直径"><i></i><span></span><i></i></div><dl><div><dt>地月平均距离</dt><dd>约 38.4 万 km</dd></div><div><dt>按地球平均直径换算</dt><dd>约 30 个地球直径</dd></div><div><dt>光的单程时间</dt><dd>约 1.28 秒</dd></div></dl><footer>以平均地月中心距离计算。图中端点标记地球与月球的位置。 <a href="https://science.nasa.gov/moon/facts/" target="_blank" rel="noopener">NASA 月球资料 ↗</a></footer></section>
+ <section class="pbl-instrument od-distance-note" aria-labelledby="od-distance-title">
+        <header>
+          <div><span class="instrument-kicker">EARTH → MOON</span><h2 id="od-distance-title">飞到月球之前</h2>
+          </div>
+          <p>把地球直径作为距离单位，感受地月之间的空旷。</p>
+        </header>
+        <div class="od-distance-track" role="img" aria-label="地月平均距离约为 30 个地球直径"><i></i><span></span><i></i></div>
+        <dl>
+          <div>
+            <dt>地月平均距离</dt>
+            <dd>约 38.4 万 km</dd>
+          </div>
+          <div>
+            <dt>按地球平均直径换算</dt>
+            <dd>约 30 个地球直径</dd>
+          </div>
+          <div>
+            <dt>光的单程时间</dt>
+            <dd>约 1.28 秒</dd>
+          </div>
+        </dl>
+        <footer>以平均地月中心距离计算。图中端点标记地球与月球的位置。 <a href="https://science.nasa.gov/moon/facts/" target="_blank" rel="noopener">NASA 月球资料 ↗</a></footer>
+      </section>
  ${renderCosmicPanorama()}
  ${renderLightLab()}
  ${renderSignalDesk()}
- <section id="od-archive" class="od-section od-archive"><header class="od-section-heading"><div><span class="od-eyebrow"><i></i> 03 / BEYOND THE BEAUTIFUL</span><h2>档案终端</h2></div><div><p>不止于惊叹，更想知道为什么。<br>16 份航行档案，连接真实影像背后的科学。</p><button data-od-sources class="od-inline-source">资料核验 / NASA · ESA · ESO ↗</button></div></header>${renderArchiveFeature()}<div class="exp-curiosity"><span>从一个问题开始</span><button data-exp-query="引力透镜">光为什么会弯曲？ ↗</button><button data-exp-query="海洋">哪里还可能有海洋？ ↗</button><button data-exp-surprise>替我选一份档案 ＋</button></div><div class="od-archive-toolbar"><div class="od-archive-tabs" role="group" aria-label="筛选科学档案">${['全部', '行星', '观测', '宇宙', '探索', '已收藏'].map((c) => `<button data-od-category="${c}" aria-pressed="${c === category}">${c}</button>`).join('')}</div><label class="od-search"><span>⌕</span><input type="search" placeholder="寻找一个宇宙问题" value="${escape(query)}" aria-label="搜索深空档案"><kbd>/</kbd></label></div><div class="od-search-summary" role="status" aria-live="polite">找到 <b data-od-results>${cards.list.length}</b> 份档案 <span>YOUR CURIOSITY IS THE COMPASS.</span></div><div class="od-archive-grid" data-od-archives>${cards.html}</div></section>
+ <section id="od-archive" class="od-section od-archive">
+        <header class="od-section-heading">
+          <div><span class="od-eyebrow"><i></i> 03 / BEYOND THE BEAUTIFUL</span><h2>档案终端</h2>
+          </div>
+          <div>
+            <p>不止于惊叹，更想知道为什么。<br>16 份航行档案，连接真实影像背后的科学。</p><button data-od-sources class="od-inline-source">资料核验 / NASA · ESA · ESO ↗</button></div>
+        </header>${renderArchiveFeature()}<div class="exp-curiosity"><span>从一个问题开始</span><button data-exp-query="引力透镜">光为什么会弯曲？ ↗</button><button data-exp-query="海洋">哪里还可能有海洋？ ↗</button><button data-exp-surprise>替我选一份档案 ＋</button></div>
+        <div class="od-archive-toolbar">
+          <div class="od-archive-tabs" role="group" aria-label="筛选科学档案">${['全部', '行星', '观测', '宇宙', '探索', '已收藏'].map((c) => `<button data-od-category="${c}" aria-pressed="${c === category}">${c}</button>`).join('')}</div><label class="od-search"><span>⌕</span><input type="search" placeholder="寻找一个宇宙问题" value="${escape(query)}" aria-label="搜索深空档案"><kbd>/</kbd></label></div>
+        <div class="od-search-summary" role="status" aria-live="polite">找到 <b data-od-results>${cards.list.length}</b> 份档案 <span>YOUR CURIOSITY IS THE COMPASS.</span></div>
+        <div class="od-archive-grid" data-od-archives>${cards.html}</div>
+      </section>
  ${renderMissionTrail()}
- <section class="od-last-word"><div class="od-last-orbit" aria-hidden="true"></div><span class="od-eyebrow">SOMEWHERE, SOMETHING INCREDIBLE IS WAITING.</span><h2>宇宙没有为你停下。<br><em>但你可以，为它停留片刻。</em></h2><div><button class="od-primary" data-od-jump="od-hero">再出发一次 <span aria-hidden="true">↑</span></button><button class="od-text-button" data-od-article="pale-blue-dot">回望那颗蓝色的点 ↗</button></div><p>已探索 <b data-od-count>${visited.size}</b> / 8 个目的地 · 已收藏 <b data-od-saved-count>${saved.size}</b> 篇档案<br><small>${storageAvailable ? '发现记录保存在当前浏览器。' : '浏览器存储暂不可用，记录仅保留在本次访问。'}</small></p></section>
- <footer class="od-footer"><a class="od-footer-brand" href="#universe" data-od-jump="od-hero">${icon}<span>太空<sup>+</sup><small>SPACE PLUS / A JOURNEY BEYOND</small></span></a><p>让一份好奇心，拥有整个宇宙。<br><small>场景为艺术化科普展示，非真实比例、实时星历或航行模拟。</small></p><div><button data-od-sources>影像、科学资料与致谢 ↗</button><span>DESIGNED FOR THE EXPLORER IN YOU.</span></div></footer>
+ <section class="od-last-word">
+        <div class="od-last-orbit" aria-hidden="true">
+        </div><span class="od-eyebrow">SOMEWHERE, SOMETHING INCREDIBLE IS WAITING.</span><h2>宇宙没有为你停下。<br><em>但你可以，为它停留片刻。</em></h2>
+        <div><button class="od-primary" data-od-jump="od-hero">再出发一次 <span aria-hidden="true">↑</span></button><button class="od-text-button" data-od-article="pale-blue-dot">回望那颗蓝色的点 ↗</button></div>
+        <p>已探索 <b data-od-count>${visited.size}</b> / 8 个目的地 · 已收藏 <b data-od-saved-count>${saved.size}</b> 篇档案<br><small>${storageAvailable ? '发现记录保存在当前浏览器。' : '浏览器存储暂不可用，记录仅保留在本次访问。'}</small></p>
+      </section>
+ <footer class="od-footer"><a class="od-footer-brand" href="#universe" data-od-jump="od-hero">${icon}<span>太空<sup>+</sup><small>SPACE PLUS / A JOURNEY BEYOND</small></span></a><p>让一份好奇心，拥有整个宇宙。<br><small>场景为艺术化科普展示，非真实比例、实时星历或航行模拟。</small></p>
+        <div><button data-od-sources>影像、科学资料与致谢 ↗</button><span>DESIGNED FOR THE EXPLORER IN YOU.</span></div>
+      </footer>
 </div>`;
 }
 function safetyPaused() {
@@ -315,14 +382,46 @@ export function setupOdysseyExperience() {
     const credit = imageCredits[a.image];
     open(
       a.title,
-      `<div class="od-reader-image${a.alt ? ' od-reader-chart' : ''}"><img src="${image(a.image)}" alt="${a.alt || a.title + '配图'}">${a.alt ? '' : `<span>${a.en}</span>`}</div><div class="od-reader-body"><span class="od-eyebrow">${a.category} / ${a.read} / SCIENCE FIELD NOTES</span><h2 id="od-dialog-title">${a.title}</h2><p class="od-reader-lead">${a.lead}</p>${credit ? `<a class="od-image-credit" href="${credit[1]}" target="_blank" rel="noopener noreferrer">封面：${credit[0]} ↗</a>` : ''}<div class="od-reader-meta"><span>依据公开科学资料编写 · 2026.11 核验</span><button data-od-save="${a.id}" aria-pressed="${saved.has(a.id)}">${saved.has(a.id) ? '◆ 已收藏' : '◇ 收藏这份档案'}</button></div><nav class="cosmos-reader-toc" aria-label="本文目录">${a.sections.map(([t], i) => `<button data-cosmos-heading="${i}"><span>0${i + 1}</span>${t}</button>`).join('')}</nav><div class="od-reader-sections">${a.sections.map(([t, p], i) => `<section><span>0${i + 1}</span><h3 tabindex="-1">${t}</h3><p>${p}</p></section>`).join('')}</div><aside class="od-reader-question"><small>TAKE A QUESTION WITH YOU.</small><h3>带着一个问题，继续航行。</h3><p>${a.question}</p></aside><div class="od-reader-sources"><h3>资料与延伸阅读</h3>${refs.map((s) => `<a href="${s[2]}" target="_blank" rel="noopener noreferrer">${s[1]} ↗</a>`).join('')}<p>正文为资料整理后的中文科普解读。封面下方可查阅原始影像与署名；艺术场景不用于天体测量。</p></div><div class="od-reader-next"><button data-od-close>回到旅程 ←</button><button data-od-article="${dossiers[(dossiers.indexOf(a) + 1) % dossiers.length].id}">下一份档案 ↗</button></div></div>`,
+      `<div class="od-reader-image${a.alt ? ' od-reader-chart' : ''}"><img src="${image(a.image)}" alt="${a.alt || a.title + '配图'}">${a.alt ? '' : `<span>${a.en}</span>`}</div>
+        <div class="od-reader-body"><span class="od-eyebrow">${a.category} / ${a.read} / SCIENCE FIELD NOTES</span><h2 id="od-dialog-title">${a.title}</h2>
+          <p class="od-reader-lead">${a.lead}</p>${credit ? `<a class="od-image-credit" href="${credit[1]}" target="_blank" rel="noopener noreferrer">封面：${credit[0]} ↗</a>` : ''}<div class="od-reader-meta"><span>依据公开科学资料编写 · 2026.11 核验</span><button data-od-save="${a.id}" aria-pressed="${saved.has(a.id)}">${saved.has(a.id) ? '◆ 已收藏' : '◇ 收藏这份档案'}</button></div>
+          <nav class="cosmos-reader-toc" aria-label="本文目录">${a.sections.map(([t], i) => `<button data-cosmos-heading="${i}"><span>0${i + 1}</span>${t}</button>`).join('')}</nav>
+          <div class="od-reader-sections">${a.sections.map(([t, p], i) => `<section><span>0${i + 1}</span><h3 tabindex="-1">${t}</h3><p>${p}</p></section>`).join('')}</div>
+          <aside class="od-reader-question"><small>TAKE A QUESTION WITH YOU.</small><h3>带着一个问题，继续航行。</h3>
+            <p>${a.question}</p>
+          </aside>
+          <div class="od-reader-sources">
+            <h3>资料与延伸阅读</h3>${refs.map((s) => `<a href="${s[2]}" target="_blank" rel="noopener noreferrer">${s[1]} ↗</a>`).join('')}<p>正文为资料整理后的中文科普解读。封面下方可查阅原始影像与署名；艺术场景不用于天体测量。</p>
+          </div>
+          <div class="od-reader-next"><button data-od-close>回到旅程 ←</button><button data-od-article="${dossiers[(dossiers.indexOf(a) + 1) % dossiers.length].id}">下一份档案 ↗</button></div>
+        </div>`,
       id
     );
   }
   function sources() {
     open(
       '资料与致谢',
-      `<div class="od-source-body"><span class="od-eyebrow">THE SCIENCE BEHIND THE JOURNEY</span><h2 id="od-dialog-title">让每一次惊叹，<br>都有可以追溯的来处。</h2><p>本次拓展查阅 NASA、ESA/Webb、ESA 与 ESO 的 22 个科学及任务页面，并检索 NASA 影像档案。主体内容与影像保存在本地，下面的原始链接供进一步查证。</p><div class="od-source-list">${referenceSources.map((s, i) => `<a href="${s[2]}" target="_blank" rel="noopener noreferrer"><span>${String(i + 1).padStart(2, '0')}</span>${s[1]} ↗</a>`).join('')}</div><h3>影像与三维场景</h3><p>韦伯影像：NASA / ESA / CSA / STScI。NASA 图片的具体机构、任务与处理者见各条素材记录。新增地球、火星与木星纹理：<a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer">Solar System Scope</a>，<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>，经尺寸缩小和压缩；月球纹理：<a href="https://svs.gsfc.nasa.gov/4720/" target="_blank" rel="noopener noreferrer">NASA / Goddard / Scientific Visualization Studio，LRO / LROC</a>；其余纹理沿用原项目并保留原来源。Three.js：MIT 许可证。</p><p>地球、月球和行星使用天体纹理构图；星云与深场使用真实观测图像进行空间化展示，人工纵深不等于三维测量。黑洞的光带与透镜外观是物理启发的艺术表达，未进行完整相对论计算。所有场景的大小、距离、速度均经过视觉编排。</p><p>地球舰桥前景中的国际空间站使用 <a href="https://science.nasa.gov/resource/international-space-station-3d-model/" target="_blank" rel="noopener noreferrer">NASA 公开三维模型</a>，已压缩网格并缩小纹理以适配网页。镜头中的位置、尺度和运动为艺术编排；其余探索飞船、观察窗框为原创程序模型。</p><p>电影中的探测器、冰环近景与星系是程序化艺术构图，不是实拍或测量重建。</p><p>本地氛围音与电影配乐由 Web Audio 合成；点击播放电影会开启声音，可在播放器中关闭。首页首次默认静音；没有将科幻音效当作太空中真实传播的声音。</p><button class="od-outline" data-od-close>继续探索 ↗</button></div>`
+      `<div class="od-source-body"><span class="od-eyebrow">THE SCIENCE BEHIND THE JOURNEY</span><h2 id="od-dialog-title">让每一次惊叹，<br>都有可以追溯的来处。</h2>
+          <p>本次拓展查阅 NASA、ESA/Webb、ESA 与 ESO 的 22 个科学及任务页面，并检索 NASA 影像档案。主体内容与影像保存在本地，下面的原始链接供进一步查证。</p>
+          <div class="od-source-list">${referenceSources.map((s, i) => `<a href="${s[2]}" target="_blank" rel="noopener noreferrer"><span>${String(i + 1).padStart(2, '0')}</span>${s[1]} ↗</a>`).join('')}</div>
+          <h3>影像与三维场景</h3>
+          <p>韦伯影像：NASA / ESA / CSA / STScI。NASA 图片的具体机构、任务与处理者见各条素材记录。新增地球、火星与木星纹理：<a
+              href="https://www.solarsystemscope.com/textures/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Solar System Scope</a>，<a
+              href="https://creativecommons.org/licenses/by/4.0/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >CC BY 4.0</a>，经尺寸缩小和压缩；月球纹理：<a href="https://svs.gsfc.nasa.gov/4720/" target="_blank" rel="noopener noreferrer">NASA / Goddard / Scientific Visualization Studio，LRO / LROC</a>；其余纹理沿用原项目并保留原来源。Three.js：MIT 许可证。</p>
+          <p>地球、月球和行星使用天体纹理构图；星云与深场使用真实观测图像进行空间化展示，人工纵深不等于三维测量。黑洞的光带与透镜外观是物理启发的艺术表达，未进行完整相对论计算。所有场景的大小、距离、速度均经过视觉编排。</p>
+          <p>地球舰桥前景中的国际空间站使用 <a
+              href="https://science.nasa.gov/resource/international-space-station-3d-model/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >NASA 公开三维模型</a>，已压缩网格并缩小纹理以适配网页。镜头中的位置、尺度和运动为艺术编排；其余探索飞船、观察窗框为原创程序模型。</p>
+          <p>电影中的探测器、冰环近景与星系是程序化艺术构图，不是实拍或测量重建。</p>
+          <p>本地氛围音与电影配乐由 Web Audio 合成；点击播放电影会开启声音，可在播放器中关闭。首页首次默认静音；没有将科幻音效当作太空中真实传播的声音。</p><button class="od-outline" data-od-close>继续探索 ↗</button></div>`
     );
   }
   document.addEventListener('space-ship-read', (e) => article(e.detail.id));

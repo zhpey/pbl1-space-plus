@@ -3,15 +3,11 @@ import { worlds } from './worlds.js';
 import { planets } from './data.js';
 import { createCinemaDirector } from './cinema-scene.js';
 
-// The entrance shares the renderer and the real planet materials with the
-// learning scenes. DOM labels follow projected 3D coordinates, not a CSS grid.
 export function createPortalScene({ scene, camera, makePlanet, invalidate, onWorld }) {
   const group = new THREE.Group();
   group.name = 'portal-destinations';
   group.visible = false;
   scene.add(group);
-  // The sky belongs to the entire site. Destination meshes can disappear on
-  // navigation without taking the nebula and its three-dimensional stars away.
   const backdrop = new THREE.Group();
   backdrop.name = 'persistent-starfield';
   scene.add(backdrop);
@@ -40,8 +36,6 @@ export function createPortalScene({ scene, camera, makePlanet, invalidate, onWor
     bodies[0].userData.surface.rotation.y = 2.8;
   }
 
-  // A luminous, soft atmosphere and sparse orbit arcs give the landing scene
-  // depth without obscuring the real surface imagery.
   const orbitPaths = [];
   for (let i = 0; i < 2; i++) {
     const points = [];
@@ -66,7 +60,6 @@ export function createPortalScene({ scene, camera, makePlanet, invalidate, onWor
     group.add(line);
   }
 
-  // A continuous field of turbulent dust and gas, computed locally in a shader.
   const nebulaMaterial = new THREE.ShaderMaterial({
     depthWrite: false,
     depthTest: false,
@@ -103,8 +96,6 @@ export function createPortalScene({ scene, camera, makePlanet, invalidate, onWor
   nebula.renderOrder = -20;
   backdrop.add(nebula);
 
-  // Star sizes are in screen pixels. A soft core and faint diffraction spikes
-  // preserve detail without requiring a full-screen bloom pass on phones.
   const starPositions = [],
     starColors = [],
     starSizes = [],

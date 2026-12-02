@@ -1,4 +1,3 @@
-// Art-directed orbital compositions, not physical position or scale telemetry.
 export const shipOrbits = [
   { x: 16, y: -16, scale: 24, tilt: 0 },
   { x: 18, y: -13, scale: 23, tilt: 0.12 },

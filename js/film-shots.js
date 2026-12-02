@@ -1,5 +1,3 @@
-// Camera positions are in a composed cinematic scene, not astronomical units.
-// Three keyframes per shot create actual parallax and changing silhouettes.
 export const filmShots = [
   {
     id: 'silence',

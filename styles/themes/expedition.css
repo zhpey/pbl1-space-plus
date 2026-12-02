@@ -1,11 +1,9 @@
-/* EXPEDITION / balanced image, instrument and editorial space. */
 :root {
   --exp-ink: #070b14;
   --exp-line: #c1d4ec25;
   --exp-blue: #afcce0;
   --exp-copper: #d5b28c;
 }
-/* 03 / Give the planet, title and navigation their own breathing room. */
 body[data-route='universe'][data-flight-mode='scene'] .universe-map.od-hero {
   min-height: 760px;
 }
@@ -77,7 +75,6 @@ body[data-route='universe'][data-flight-mode='scene'] .universe-map.od-hero {
 .od-station-rail button > span:not(.od-sphere):not(.od-station-no) {
   font-size: 11px;
 }
-/* Keep the orbital readout's long value and description aligned in compact desktop cards. */
 @media (min-width: 901px) {
   body[data-route='universe'] .od-facts dl div {
     align-items: start;
@@ -232,7 +229,6 @@ body[data-route='universe'][data-flight-mode='scene'] .universe-map.od-hero {
 .od-content p {
   text-wrap: pretty;
 }
-/* 02 / Photographic light is a viewing preference, never an image data edit. */
 .exp-image-controls {
   position: relative;
   display: flex;
@@ -524,7 +520,6 @@ body[data-route='universe'][data-flight-mode='scene'] .universe-map.od-hero {
   }
 }
 
-/* 05 / A small instrument instead of another image wall. */
 .exp-lab-layout {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
@@ -637,7 +632,6 @@ body[data-route='universe'][data-flight-mode='scene'] .universe-map.od-hero {
   }
 }
 
-/* 06 / A timeline that changes the selected mission and its outward path. */
 .exp-year-rail {
   display: flex;
   border-bottom: 1px solid var(--exp-line);
@@ -743,7 +737,6 @@ body[data-route='universe'][data-flight-mode='scene'] .universe-map.od-hero {
   }
 }
 
-/* 07 / Quantitative light-time, expressed through one quiet signal instrument. */
 .exp-signal {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -861,7 +854,6 @@ body[data-route='universe'][data-flight-mode='scene'] .universe-map.od-hero {
   }
 }
 
-/* 08 / Questions invite a discovery; files remain compact and searchable. */
 .exp-curiosity {
   display: flex;
   align-items: center;
@@ -951,7 +943,6 @@ body[data-route='universe'][data-flight-mode='scene'] .universe-map.od-hero {
   }
 }
 
-/* 09 / The six chapters share a field guide and a quieter reading room. */
 .exp-field-guide {
   margin: 40px 6% 35px 165px;
   padding: 32px 0;
@@ -1084,7 +1075,6 @@ body[data-route='universe'][data-flight-mode='scene'] .universe-map.od-hero {
   }
 }
 
-/* 10–12 / Mission cockpit: fixed flight geometry and direct manual controls. */
 body[data-piloting='true'] .ship-heading,
 body[data-piloting='true'] .ship-orbit-label,
 body[data-piloting='true'] .ship-system-menu,

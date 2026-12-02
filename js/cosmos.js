@@ -56,7 +56,28 @@ export function renderNextChapter(route) {
 }
 
 export function renderCosmicPanorama() {
-  return `<section id="cosmos-nebula" class="cosmos-panorama" aria-labelledby="cosmos-nebula-title"><div class="cosmos-panorama-image"><img src="${odysseyAsset('cosmic-cliffs.jpg')}" alt="韦伯近红外影像中，NGC 3324 恒星形成区的气体与尘埃边缘" loading="lazy" width="1800" height="1042"></div><div class="cosmos-panorama-shade" aria-hidden="true"></div><span class="cosmos-panorama-coordinate">NGC 3324<br>CARINA / 7,600 LY</span><div class="cosmos-panorama-copy"><span class="od-eyebrow">INTERLUDE / THE STELLAR NURSERY</span><h2 id="cosmos-nebula-title">在星尘里，<br>看见诞生。</h2><p>这不是群山，而是星光雕刻的气体与尘埃。<br>约 7,600 光年之外，新的恒星正在醒来。</p><button class="od-outline" data-od-station="5" data-od-return-top>漫游恒星摇篮 <span aria-hidden="true">↗</span></button></div><div class="cosmos-observation-points" inert><button data-od-article="stellar-nursery" style="--point-x:30%;--point-y:40%"><i></i><span>被星光侵蚀的边缘<small>打开观测笔记 ↗</small></span></button><button data-od-article="pillars-of-dust" style="--point-x:64%;--point-y:69%"><i></i><span>尘埃中的恒星<small>阅读更多恒星形成影像 ↗</small></span></button></div><footer><a href="https://esawebb.org/images/weic2205a/" target="_blank" rel="noopener noreferrer">NASA / ESA / CSA / STScI · NIRCam 近红外影像 ↗</a><button data-cosmos-observe aria-pressed="false">展开影像细节 ＋</button></footer></section>`;
+  return `<section
+      id="cosmos-nebula"
+      class="cosmos-panorama"
+      aria-labelledby="cosmos-nebula-title"
+    >
+      <div class="cosmos-panorama-image"><img
+          src="${odysseyAsset('cosmic-cliffs.jpg')}"
+          alt="韦伯近红外影像中，NGC 3324 恒星形成区的气体与尘埃边缘"
+          loading="lazy"
+          width="1800"
+          height="1042"
+        ></div>
+      <div class="cosmos-panorama-shade" aria-hidden="true">
+      </div><span class="cosmos-panorama-coordinate">NGC 3324<br>CARINA / 7,600 LY</span><div class="cosmos-panorama-copy"><span class="od-eyebrow">INTERLUDE / THE STELLAR NURSERY</span><h2 id="cosmos-nebula-title">在星尘里，<br>看见诞生。</h2>
+        <p>这不是群山，而是星光雕刻的气体与尘埃。<br>约 7,600 光年之外，新的恒星正在醒来。</p><button class="od-outline" data-od-station="5" data-od-return-top>漫游恒星摇篮 <span aria-hidden="true">↗</span></button></div>
+      <div class="cosmos-observation-points" inert><button data-od-article="stellar-nursery" style="--point-x:30%;--point-y:40%"><i></i><span>被星光侵蚀的边缘<small>打开观测笔记 ↗</small></span></button><button data-od-article="pillars-of-dust" style="--point-x:64%;--point-y:69%"><i></i><span>尘埃中的恒星<small>阅读更多恒星形成影像 ↗</small></span></button></div>
+      <footer><a
+          href="https://esawebb.org/images/weic2205a/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >NASA / ESA / CSA / STScI · NIRCam 近红外影像 ↗</a><button data-cosmos-observe aria-pressed="false">展开影像细节 ＋</button></footer>
+    </section>`;
 }
 export const cosmosMark =
   '<svg class="cosmos-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="12"/><ellipse cx="24" cy="24" rx="24" ry="8" transform="rotate(-38 24 24)"/><path d="M24 5v5m0 28v5M5 24h5m28 0h5"/><circle cx="41" cy="10" r="2" fill="currentColor" stroke="none"/></svg>';
@@ -183,5 +204,12 @@ export function setupCosmos() {
 }
 
 export function renderArchiveFeature() {
-  return `<article class="cosmos-archive-feature"><img src="${odysseyAsset('deepfield.jpg')}" alt="韦伯望远镜拍摄的 SMACS 0723 深场，星系与引力透镜弧组成的遥远宇宙" loading="lazy" width="1200" height="1225"><div><span class="od-eyebrow">FEATURED FIELD NOTE / DEEP TIME</span><h3>你看见的光，<br>出发于哪个时代？</h3><p>望向远方，也是在回望时间。<br>在这片微小的天空里，读一封来自过去的信。</p><button class="od-outline" data-od-article="deep-time">打开深空档案 <span aria-hidden="true">↗</span></button></div><span class="cosmos-feature-credit">NASA / ESA / CSA / STScI<br>SMACS 0723 · NIRCam</span></article>`;
+  return `<article class="cosmos-archive-feature"><img
+        src="${odysseyAsset('deepfield.jpg')}"
+        alt="韦伯望远镜拍摄的 SMACS 0723 深场，星系与引力透镜弧组成的遥远宇宙"
+        loading="lazy"
+        width="1200"
+        height="1225"
+      ><div><span class="od-eyebrow">FEATURED FIELD NOTE / DEEP TIME</span><h3>你看见的光，<br>出发于哪个时代？</h3>
+        <p>望向远方，也是在回望时间。<br>在这片微小的天空里，读一封来自过去的信。</p><button class="od-outline" data-od-article="deep-time">打开深空档案 <span aria-hidden="true">↗</span></button></div><span class="cosmos-feature-credit">NASA / ESA / CSA / STScI<br>SMACS 0723 · NIRCam</span></article>`;
 }

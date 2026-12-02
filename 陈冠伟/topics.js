@@ -1,4 +1,3 @@
-// 本星球的跨学科长文；imageFrom 复用本文件夹已有图片及其原始署名。
 export const topics = [
   {
     id: 'planet-habitable',

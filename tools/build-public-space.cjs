@@ -16,7 +16,6 @@ const cssTargets = {
   safari: (16 << 16) | (2 << 8),
   ios_saf: (16 << 16) | (2 << 8),
 };
-// Keep this list in cascade order: do not derive it from directory or filename order.
 const cssFiles = [
   'styles/base/style.css',
   'styles/components/reading.css',
@@ -158,16 +157,23 @@ async function collectContentFiles(directory) {
 }
 function launchMarkup(base, title, intro) {
   const names = ['行星漫游', '太阳系', '星座图谱', '宇宙理论', '影像与故事'];
+  const links = pages.slice(1).map(
+    ([dir], i) => `<a href="${base}${dir}/">${names[i]} <span aria-hidden="true">↗</span></a>`
+  );
+  if (base === './') {
+    links.unshift(`<a href="${base}sunrise.html">轨道日出 <span aria-hidden="true">↗</span></a>`);
+  }
+
   return `<main id="launch-preview" class="launch-preview">
-    <a class="launch-brand" href="${base}">太空<sup>+</sup> <span>SPACE PLUS</span></a>
-    <section class="launch-intro"><h1>${title}</h1><p>${intro}</p></section>
-    <nav aria-label="探索入口">${base === './' ? `<a href="${base}sunrise.html">轨道日出 <span aria-hidden="true">↗</span></a>` : ''}${pages
-      .slice(1)
-      .map(
-        ([dir], i) => `<a href="${base}${dir}/">${names[i]} <span aria-hidden="true">↗</span></a>`
-      )
-      .join('')}</nav>
-  </main>`;
+      <a class="launch-brand" href="${base}">太空<sup>+</sup> <span>SPACE PLUS</span></a>
+      <section class="launch-intro">
+        <h1>${title}</h1>
+        <p>${intro}</p>
+      </section>
+      <nav aria-label="探索入口">
+        ${links.join('\n        ')}
+      </nav>
+    </main>`;
 }
 function escapeHtml(value) {
   return String(value).replace(
@@ -242,7 +248,6 @@ async function run() {
             css: [{ raw: css }],
             dynamicAttributes: [/^data-/, /^aria-/],
             rejected: true,
-            // Preserve classes assembled from runtime data in the template renderers.
             safelist: { greedy: [/^od-sphere-/, /^cosmos-world-/, /^lesson-room--/] },
           })
         )[0]
@@ -264,9 +269,13 @@ async function run() {
   const previewStyle = transformCss({
     filename: path.join(root, 'styles/pages/launch-preview.css'),
     code: Buffer.from(previewSource),
-    minify: mode === 'prod',
     targets: cssTargets,
-  }).code.toString('utf8');
+  }).code
+    .toString('utf8')
+    .trim()
+    .split('\n')
+    .map((line) => (line ? '      ' + line : ''))
+    .join('\n');
   const template = await fs.readFile(path.join(root, 'templates/entry-page.html'), 'utf8');
   const absoluteUrl = (relativePath) => new URL(relativePath, siteUrl).toString();
   const seoMarkup = ({ title, description, url }) => {
@@ -330,13 +339,11 @@ async function run() {
     description: '从轨道看地球日出。拖动滑杆，观察晨昏线两侧的城市灯光与云层。',
     url: absoluteUrl('sunrise.html'),
   });
-  const sunriseSeoMarkers = /<!-- SITE_SEO_START -->[\s\S]*?<!-- SITE_SEO_END -->/;
-  if (!sunriseSeoMarkers.test(sunriseHtml))
-    throw new Error('sunrise.html is missing its SEO marker block.');
-  const updatedSunrise = sunriseHtml.replace(
-    sunriseSeoMarkers,
-    `<!-- SITE_SEO_START -->\n  ${sunriseSeo}\n  <!-- SITE_SEO_END -->`
-  );
+  const sunriseSeoBlock =
+    /<link rel="canonical"[^>]*>[\s\S]*?<script type="application\/ld\+json">[\s\S]*?<\/script>/;
+  if (!sunriseSeoBlock.test(sunriseHtml))
+    throw new Error('sunrise.html is missing its generated SEO metadata.');
+  const updatedSunrise = sunriseHtml.replace(sunriseSeoBlock, sunriseSeo);
   await fs.writeFile(sunrisePath, updatedSunrise);
 
   const sitemapUrls = [

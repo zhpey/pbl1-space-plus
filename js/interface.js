@@ -27,7 +27,11 @@ const worlds = [
 ];
 
 export function renderJourneyArrival() {
-  return `<section class="interface-arrival" aria-label="宇宙探索路线"><header><span>沿着航线继续探索</span><p>按顺序漫游，也可以直接跳到感兴趣的章节。</p></header><nav aria-label="首页章节路线">${journeyStops.map(([id, title, description], index) => `<a href="#${id}" data-od-jump="${id}" data-journey-stop="${id}" ${index === 0 ? 'aria-current="step"' : ''}><span>0${index + 1}</span><b>${title}</b><small>${description}</small></a>`).join('')}</nav></section>`;
+  return `<section class="interface-arrival" aria-label="宇宙探索路线">
+      <header><span>沿着航线继续探索</span><p>按顺序漫游，也可以直接跳到感兴趣的章节。</p>
+      </header>
+      <nav aria-label="首页章节路线">${journeyStops.map(([id, title, description], index) => `<a href="#${id}" data-od-jump="${id}" data-journey-stop="${id}" ${index === 0 ? 'aria-current="step"' : ''}><span>0${index + 1}</span><b>${title}</b><small>${description}</small></a>`).join('')}</nav>
+    </section>`;
 }
 
 export function setupInterface() {
@@ -186,7 +190,14 @@ export function setupInterface() {
   function open() {
     updateJourney();
     opener = document.activeElement;
-    menu.innerHTML = `<header><div><span class="od-eyebrow">SPACE PLUS / JOURNEY DIRECTORY</span><h2 id="interface-menu-title">下一段星空</h2></div><button data-interface-close aria-label="关闭探索目录">×</button></header><div class="interface-directory-columns"><nav aria-label="首页探索章节">${sections.map(([id, label, description], i) => `<button data-interface-section="${id}" ${document.body.dataset.route === 'universe' && id === activeSection ? 'aria-current="location"' : ''}><span>0${i + 1}</span><b>${label}</b><small>${description}</small><i aria-hidden="true">↗</i></button>`).join('')}</nav><div class="interface-directory-worlds"><span class="od-eyebrow">深入一个世界</span>${worlds.map(([route, label]) => `<a href="#${route}" data-interface-route ${document.body.dataset.route === route ? 'aria-current="page"' : ''}>${label}<span aria-hidden="true">↗</span></a>`).join('')}<p>八个目的地 · 16 份科学档案<br>${lessonTotal} 篇专题 · 一段属于你的旅程</p></div></div>`;
+    menu.innerHTML = `<header>
+        <div><span class="od-eyebrow">SPACE PLUS / JOURNEY DIRECTORY</span><h2 id="interface-menu-title">下一段星空</h2>
+        </div><button data-interface-close aria-label="关闭探索目录">×</button></header>
+      <div class="interface-directory-columns">
+        <nav aria-label="首页探索章节">${sections.map(([id, label, description], i) => `<button data-interface-section="${id}" ${document.body.dataset.route === 'universe' && id === activeSection ? 'aria-current="location"' : ''}><span>0${i + 1}</span><b>${label}</b><small>${description}</small><i aria-hidden="true">↗</i></button>`).join('')}</nav>
+        <div class="interface-directory-worlds"><span class="od-eyebrow">深入一个世界</span>${worlds.map(([route, label]) => `<a href="#${route}" data-interface-route ${document.body.dataset.route === route ? 'aria-current="page"' : ''}>${label}<span aria-hidden="true">↗</span></a>`).join('')}<p>八个目的地 · 16 份科学档案<br>${lessonTotal} 篇专题 · 一段属于你的旅程</p>
+        </div>
+      </div>`;
     menu.showModal();
     opener?.setAttribute('aria-expanded', 'true');
     document.dispatchEvent(

@@ -1,5 +1,3 @@
-// Curated institutional sources, checked 2026-10-17. Dates describe observations,
-// not a live mission feed. Full asset provenance is in assets/research/manifest.json.
 export const waveBands = [
   {
     id: 'infrared',
@@ -124,8 +122,6 @@ export const dayLengths = {
     note: '火星的一个太阳日称为 sol，比地球的一天稍长。任务团队用它安排火星车的工作。',
   },
 };
-// These are chosen Earth–spacecraft separations for a teaching experiment,
-// not heliocentric distances or an ephemeris.
 export const communicationDefaults = [0.01, 1, 9, 29];
 export const constellationCodes = {
   orion: 'ORI',

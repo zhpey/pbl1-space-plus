@@ -1,4 +1,3 @@
-/* Deep black, warm light, and room for the universe to breathe. */
 body[data-route='universe'] {
   background: #05080c;
   color: #eeeae2;
@@ -1460,7 +1459,6 @@ body[data-odyssey-clean='true'][data-route='universe'] #stage .stage-shade {
   letter-spacing: 1px;
   color: #516c7b;
 }
-/* Native dialog keeps reading, keyboard focus, and scene state together. */
 body:has(.od-dialog[open]) {
   overflow: hidden !important;
 }
@@ -1683,7 +1681,6 @@ body:has(.od-dialog[open]) {
 .od-source-body .od-outline {
   margin-top: 20px;
 }
-/* The whole archive remains useful without a GPU. */
 body[data-route='universe'][data-portal-renderer='fallback'] .od-hero {
   background-image:
     linear-gradient(90deg, #03070df0, #03070d55 65%), url('../../assets/odyssey/earth.jpg');
@@ -2712,7 +2709,6 @@ body[data-portal-renderer='fallback'] .fallback-note {
   }
 }
 
-/* The film has its own pacing, framing, typography and transport controls. */
 .od-film-launch small {
   font: 8px var(--sans);
   letter-spacing: 0.4px;

@@ -1,7 +1,6 @@
 import { renderOdysseyHome } from './odyssey.js';
 import { localArticles } from './library.js';
 
-// Five destinations correspond to the five peer member folders.
 import { world as world1 } from '../陈冠伟/world.js';
 import { world as world2 } from '../邹海鹏/world.js';
 import { world as world3 } from '../朱雷/world.js';

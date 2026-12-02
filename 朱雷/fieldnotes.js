@@ -1,4 +1,3 @@
-// 原有四篇专题的延伸阅读，由本成员维护。
 export const fieldnotes = {
   'atlas-find-north': [
     {

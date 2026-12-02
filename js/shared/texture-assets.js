@@ -1,8 +1,5 @@
 import { responsiveImageManifest } from './image-manifest.generated.js';
 
-// Three.js textures bypass <picture>, so route them through the same generated
-// responsive-image manifest used by editorial images. The original NASA/JPL
-// maps remain untouched as the archival and high-resolution source files.
 const siteRoot = new URL('../', import.meta.url);
 const webpSupported = (() => {
   if (typeof document === 'undefined') return false;

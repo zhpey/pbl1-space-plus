@@ -1,4 +1,3 @@
-/* Cosmic theories layout and responsive rules. */
 body[data-route='unknown'] .stage-shade {
   background:
     linear-gradient(90deg, #090c0f88, transparent 25%, #090c0f22 50%, #090c0ff5 68%),

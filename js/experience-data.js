@@ -1,4 +1,3 @@
-// Authored exhibition text; the five planets are chapter emblems, not a scale model.
 export const voyageChapters = [
   {
     id: 'home',

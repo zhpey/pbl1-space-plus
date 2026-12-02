@@ -1,4 +1,3 @@
-/* Reading and scene feedback, shared by the native and Vue editions. */
 .reading-entry {
   pointer-events: auto;
   display: flex;

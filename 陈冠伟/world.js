@@ -1,4 +1,3 @@
-// 本成员负责的星空入口信息，可在自己的目录内修改。
 export const world = {
   id: 'explore',
   route: 'explore/earth',

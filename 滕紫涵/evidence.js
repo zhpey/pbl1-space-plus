@@ -68,7 +68,8 @@ const sources = [
       <img src="${odysseyAsset('m87-eht.jpg')}" width="720" height="420" alt="M87* 的射电重建图，橙色亮环围绕中央暗影，环的下部更亮" decoding="async">
       <svg viewBox="0 0 360 210" aria-hidden="true">
         <path class="evidence-axis" d="M175 91L121 54H62M192 122L229 153H268"/>
-        <circle class="evidence-bright" cx="175" cy="91" r="2.5"/><circle class="evidence-bright" cx="192" cy="122" r="2.5"/>
+        <circle class="evidence-bright" cx="175" cy="91" r="2.5"/>
+        <circle class="evidence-bright" cx="192" cy="122" r="2.5"/>
         <text x="18" y="59">暗影</text><text x="275" y="158">亮环</text>
       </svg>
     </div>`,

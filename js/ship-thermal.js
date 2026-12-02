@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 
-// Original thermal blanket and radiator treatment; no external game textures.
 export function createShipThermal({ modules, materials, mesh, box, canvasTexture, random }) {
   const foil = canvasTexture(512, 512, (c, w, h) => {
     c.fillStyle = '#796c46';

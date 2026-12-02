@@ -36,7 +36,27 @@ export function renderModuleLibrary(module, s = {}) {
   const articles = collections[module],
     query = s.libraryQueries?.[module] || '',
     count = articles.filter((a) => matches(a, query)).length;
-  return `<section id="world-library" class="module-library" data-library="${module}" tabindex="-1" aria-label="${labels[module]}"><header class="library-heading"><div><span class="eyebrow">READ — LOOK — UNDERSTAND</span><h2>${labels[module]}</h2><p>从一个问题出发，读懂背后的科学。</p></div><span class="library-count">${String(articles.length).padStart(2, '0')} 篇专题</span></header><div class="library-tools"><label><span class="visually-hidden">搜索本星球的专题标题、主题和正文</span><input type="search" data-library-search="${module}" placeholder="搜索专题、主题或关键词…" value="${escape(query)}" autocomplete="off"></label><span class="library-result" role="status" aria-live="polite">显示 ${count} / ${articles.length} 篇</span></div><p class="library-empty" ${count ? 'hidden' : ''}>没有找到相关专题，试试更短的关键词。</p><div class="reading-card-grid">${articles.map((a, i) => renderReadingCard(a, i, query)).join('')}</div></section>`;
+  return `<section
+      id="world-library"
+      class="module-library"
+      data-library="${module}"
+      tabindex="-1"
+      aria-label="${labels[module]}"
+    >
+      <header class="library-heading">
+        <div><span class="eyebrow">READ — LOOK — UNDERSTAND</span><h2>${labels[module]}</h2>
+          <p>从一个问题出发，读懂背后的科学。</p>
+        </div><span class="library-count">${String(articles.length).padStart(2, '0')} 篇专题</span></header>
+      <div class="library-tools"><label><span class="visually-hidden">搜索本星球的专题标题、主题和正文</span><input
+            type="search"
+            data-library-search="${module}"
+            placeholder="搜索专题、主题或关键词…"
+            value="${escape(query)}"
+            autocomplete="off"
+          ></label><span class="library-result" role="status" aria-live="polite">显示 ${count} / ${articles.length} 篇</span></div>
+      <p class="library-empty" ${count ? 'hidden' : ''}>没有找到相关专题，试试更短的关键词。</p>
+      <div class="reading-card-grid">${articles.map((a, i) => renderReadingCard(a, i, query)).join('')}</div>
+    </section>`;
 }
 
 export function applyLibrarySearch(input) {
@@ -67,7 +87,8 @@ export function renderArticle(a) {
           .map((p) => `<p>${p}</p>`)
           .join(
             ''
-          )}</section>${a.diagram && i === 2 ? `<figure class="article-figure concept-figure"><img src="${a.diagram}" alt="${a.title}：概念关系示意图" loading="lazy"><figcaption>原创概念图 · 用于梳理阅读线索，不代表天体比例、实际观测或工程图纸。<span>Credit: SPACE PLUS / 成员专题制作</span></figcaption></figure>` : ''}`
+          )}</section>${a.diagram && i === 2 ? `<figure class="article-figure concept-figure"><img src="${a.diagram}" alt="${a.title}：概念关系示意图" loading="lazy"><figcaption>原创概念图 · 用于梳理阅读线索，不代表天体比例、实际观测或工程图纸。<span>Credit: SPACE PLUS / 成员专题制作</span></figcaption>
+            </figure>` : ''}`
     )
     .join(
       ''

@@ -3,7 +3,9 @@ import { telescopes } from '../learning-data.js';
 import { heading, cards } from './shared.js';
 import { renderWaveComparison, renderMissionArchives, renderCommunication } from '../fieldwork.js';
 export function observatoryReading(s) {
-  return `${renderWaveComparison(s)}${renderMissionArchives(s)}<section>${heading('THE EYES BEHIND THE IMAGES', '谁在替我们，看向宇宙？', '不同望远镜观察不同波段。把它们的结果放在一起，才能得到更完整的图景。')}<div class="telescope-grid">${telescopes.map((t) => `<article class="telescope-card"><span class="eyebrow">${t.en}</span><h3>${t.name}</h3><dl><div><dt>出发时间</dt><dd>${t.year}</dd></div><div><dt>光学尺度</dt><dd>${t.mirror}</dd></div><div><dt>工作位置</dt><dd>${t.where}</dd></div><div><dt>主要波段</dt><dd>${t.band}</dd></div></dl><p>${t.body}</p><a href="${t.url}" target="_blank" rel="noopener noreferrer">查看任务资料 ↗</a></article>`).join('')}</div></section><section>${heading('HOW TO READ A SPACE IMAGE', '一张宇宙照片，怎样读？')}${cards(
+  return `${renderWaveComparison(s)}${renderMissionArchives(s)}<section>${heading('THE EYES BEHIND THE IMAGES', '谁在替我们，看向宇宙？', '不同望远镜观察不同波段。把它们的结果放在一起，才能得到更完整的图景。')}<div class="telescope-grid">${telescopes.map((t) => `<article class="telescope-card"><span class="eyebrow">${t.en}</span><h3>${t.name}</h3><dl><div><dt>出发时间</dt><dd>${t.year}</dd></div><div><dt>光学尺度</dt><dd>${t.mirror}</dd></div><div><dt>工作位置</dt><dd>${t.where}</dd></div><div><dt>主要波段</dt><dd>${t.band}</dd></div></dl><p>${t.body}</p><a href="${t.url}" target="_blank" rel="noopener noreferrer">查看任务资料 ↗</a></article>`).join('')}</div>
+    </section>
+    <section>${heading('HOW TO READ A SPACE IMAGE', '一张宇宙照片，怎样读？')}${cards(
     [
       [
         '先看设备和波段',
@@ -18,7 +20,10 @@ export function observatoryReading(s) {
         '图中不同天体可能有不同距离。长时间曝光累积微弱光信号，看到的也都是光离开天体时的过去。',
       ],
     ]
-  )}<div class="reading-callout"><h3>哈勃极深场：在一小片天空里，看见许多星系</h3><p>深场影像使用长时间、多次观测叠加来显示暗弱目标。一个不起眼的光斑可能是一整个星系，因此不能仅凭图片里点的大小判断天体的真实体积。</p><button class="text-button" data-action="photo" data-value="deepfield">打开极深场档案 ↗</button></div></section>`;
+  )}<div class="reading-callout">
+        <h3>哈勃极深场：在一小片天空里，看见许多星系</h3>
+        <p>深场影像使用长时间、多次观测叠加来显示暗弱目标。一个不起眼的光斑可能是一整个星系，因此不能仅凭图片里点的大小判断天体的真实体积。</p><button class="text-button" data-action="photo" data-value="deepfield">打开极深场档案 ↗</button></div>
+    </section>`;
 }
 export function storyReading(s) {
   const chapter = chapters[s.chapter];

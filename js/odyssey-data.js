@@ -1,7 +1,5 @@
 import { textureAssetUrl } from './shared/texture-assets.js';
 
-// Keep original-size URLs for <img> so the responsive <picture> upgrader can
-// select a format and width; use this smaller variant for WebGL texture maps.
 export const odysseyAsset = (name) => new URL('../assets/odyssey/' + name, import.meta.url).href;
 export const odysseyTextureAsset = (name, preferredWidth) =>
   textureAssetUrl(`odyssey/${name}`, preferredWidth);

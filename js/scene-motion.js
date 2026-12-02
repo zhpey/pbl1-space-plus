@@ -1,8 +1,6 @@
 import * as THREE from 'three';
 import { planets } from './data.js';
 
-// Scroll is always native. This group only reads document positions and shares
-// the existing renderer, camera, texture cache, and surface geometry.
 export function createVoyageScene({ scene, camera, makePlanet }) {
   const group = new THREE.Group();
   group.name = 'voyage-showcase';
@@ -80,8 +78,6 @@ export function createVoyageScene({ scene, camera, makePlanet }) {
       const bounds = root.getBoundingClientRect(),
         anchor = innerHeight * 0.52;
       if (bounds.top < innerHeight && bounds.bottom > 0) {
-        // These five high-resolution planet surfaces are not needed on the
-        // landing screen; create them only as the reader approaches this tour.
         prepareBodies();
         targetIntensity =
           smooth((innerHeight * 0.9 - bounds.top) / (innerHeight * 0.68)) *

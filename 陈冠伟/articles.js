@@ -1,6 +1,5 @@
 import { fieldnotes } from './fieldnotes.js';
 import { topics } from './topics.js';
-// Original educational summaries. Images and article text are stored locally.
 const foundationalArticles = [
   {
     id: 'planet-earth',

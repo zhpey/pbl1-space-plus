@@ -227,5 +227,4 @@ async function loadScene() {
   filmPlayer.afterRender(controller.state);
   shipboard.afterRender();
 }
-// Allow the interactive content to paint before downloading the 3D module.
 if (!fastPreview) requestAnimationFrame(() => requestAnimationFrame(loadScene));

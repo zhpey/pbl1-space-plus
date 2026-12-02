@@ -24,7 +24,12 @@ function stampButton(c) {
   return `<button class="voyage-discovery-button ${done ? 'is-stamped' : ''}" data-expedition="stamp" data-stamp="${c.id}" aria-pressed="${done}">${done ? '✓ 已记录发现' : '＋ 记录这一站'}</button>`;
 }
 function passport() {
-  return `<div class="passport-summary"><span class="eyebrow">YOUR DISCOVERY LOG</span><h3>把好奇，留在旅途里。</h3><p>展开每一站的提问，记下一次发现。${storageAvailable ? '记录仅保存在当前浏览器。' : '当前无法写入浏览器存储，记录仅保留在本次访问中。'}</p><div class="passport-count"><strong>${stamps.size}<small> / 5</small></strong><span>站发现已记录</span></div><ol>${voyageChapters.map((c) => `<li class="${stamps.has(c.id) ? 'is-stamped' : ''}"><button data-expedition="jump" data-target="chapter-${c.id}" aria-label="前往第${c.no}站：${c.world}"><span>${stamps.has(c.id) ? '✓' : c.no}</span>${c.world}</button></li>`).join('')}</ol><p class="passport-status" role="status">${!storageAvailable ? '本次发现已记录；关闭页面后可能无法保留。' : stamps.size === 5 ? '五站相遇完成，接下来选择一条阅读路线继续出发。' : '不必一次走完，下一次回来，记录还在。'}</p></div>`;
+  return `<div class="passport-summary"><span class="eyebrow">YOUR DISCOVERY LOG</span><h3>把好奇，留在旅途里。</h3>
+      <p>展开每一站的提问，记下一次发现。${storageAvailable ? '记录仅保存在当前浏览器。' : '当前无法写入浏览器存储，记录仅保留在本次访问中。'}</p>
+      <div class="passport-count"><strong>${stamps.size}<small> / 5</small></strong><span>站发现已记录</span></div>
+      <ol>${voyageChapters.map((c) => `<li class="${stamps.has(c.id) ? 'is-stamped' : ''}"><button data-expedition="jump" data-target="chapter-${c.id}" aria-label="前往第${c.no}站：${c.world}"><span>${stamps.has(c.id) ? '✓' : c.no}</span>${c.world}</button></li>`).join('')}</ol>
+      <p class="passport-status" role="status">${!storageAvailable ? '本次发现已记录；关闭页面后可能无法保留。' : stamps.size === 5 ? '五站相遇完成，接下来选择一条阅读路线继续出发。' : '不必一次走完，下一次回来，记录还在。'}</p>
+    </div>`;
 }
 function lightTime(km) {
   const seconds = km / 299792.458;
@@ -49,15 +54,86 @@ function bandView() {
 
 export function renderSpaceExperience() {
   return `
-  <section id="voyage" class="voyage-story" data-voyage tabindex="-1" aria-labelledby="voyage-title">
-    <header class="experience-heading"><div><span class="eyebrow">A JOURNEY IN FIVE QUESTIONS</span><h2 id="voyage-title">五站之间，重新认识宇宙。</h2></div><p>向下滚动，让星球带路。<br>从生命的家园，到光里的秘密。</p></header>
-    <div class="voyage-layout"><aside class="voyage-visual" aria-hidden="true"><div class="voyage-viewport" data-voyage-visual><div class="voyage-crosshair crosshair-a"></div><div class="voyage-crosshair crosshair-b"></div><div class="voyage-orbit"></div><span class="voyage-coordinates">SPACE +<br>FIELD NOTES / 01—05</span><div class="voyage-planet-captions">${voyageChapters.map((c, i) => `<span data-planet-caption="${i}">${c.planet}<small>CHAPTER ${c.no} / ${c.world}</small></span>`).join('')}</div><span class="voyage-art-note">主题星球 · 非等比例模型</span></div><div class="voyage-track"><i></i></div></aside>
-    <div class="voyage-steps">${voyageChapters.map((c, i) => `<article id="chapter-${c.id}" class="chapter-step ${i === 0 ? 'is-current' : ''}" data-chapter="${i}" style="--chapter-color:${c.color}"><div class="chapter-copy"><span class="chapter-index">${c.no}<i></i><span>${c.en}</span></span><h3>${c.title}</h3><p class="chapter-lead">${c.lead}</p><p>${c.body}</p><dl>${c.facts.map(([n, label]) => `<div><dt>${n}</dt><dd>${label}</dd></div>`).join('')}</dl><details data-experience-question="chapter-${c.id}" ${openedQuestions.has(`chapter-${c.id}`) ? 'open' : ''}><summary>${c.question}<span aria-hidden="true">＋</span></summary><p>${c.answer}</p></details><p class="chapter-prompt">${c.prompt}</p><div class="chapter-actions">${articleButton(c.article, c.reading)}${stampButton(c)}</div><a class="chapter-world-link" href="#${c.route}">进入${c.world}世界 <span aria-hidden="true">↗</span></a></div></article>`).join('')}</div></div>
+  <section
+      id="voyage"
+      class="voyage-story"
+      data-voyage
+      tabindex="-1"
+      aria-labelledby="voyage-title"
+    >
+    <header class="experience-heading">
+        <div><span class="eyebrow">A JOURNEY IN FIVE QUESTIONS</span><h2 id="voyage-title">五站之间，重新认识宇宙。</h2>
+        </div>
+        <p>向下滚动，让星球带路。<br>从生命的家园，到光里的秘密。</p>
+      </header>
+    <div class="voyage-layout">
+        <aside class="voyage-visual" aria-hidden="true">
+          <div class="voyage-viewport" data-voyage-visual>
+            <div class="voyage-crosshair crosshair-a">
+            </div>
+            <div class="voyage-crosshair crosshair-b">
+            </div>
+            <div class="voyage-orbit">
+            </div><span class="voyage-coordinates">SPACE +<br>FIELD NOTES / 01—05</span><div class="voyage-planet-captions">${voyageChapters.map((c, i) => `<span data-planet-caption="${i}">${c.planet}<small>CHAPTER ${c.no} / ${c.world}</small></span>`).join('')}</div><span class="voyage-art-note">主题星球 · 非等比例模型</span></div>
+          <div class="voyage-track"><i></i></div>
+        </aside>
+    <div class="voyage-steps">${voyageChapters.map((c, i) => `<article id="chapter-${c.id}" class="chapter-step ${i === 0 ? 'is-current' : ''}" data-chapter="${i}" style="--chapter-color:${c.color}"><div class="chapter-copy"><span class="chapter-index">${c.no}<i></i><span>${c.en}</span></span><h3>${c.title}</h3><p class="chapter-lead">${c.lead}</p><p>${c.body}</p><dl>${c.facts.map(([n, label]) => `<div><dt>${n}</dt><dd>${label}</dd></div>`).join('')}</dl><details data-experience-question="chapter-${c.id}" ${openedQuestions.has(`chapter-${c.id}`) ? 'open' : ''}><summary>${c.question}<span aria-hidden="true">＋</span></summary><p>${c.answer}</p></details><p class="chapter-prompt">${c.prompt}</p><div class="chapter-actions">${articleButton(c.article, c.reading)}${stampButton(c)}</div><a class="chapter-world-link" href="#${c.route}">进入${c.world}世界 <span aria-hidden="true">↗</span></a></div></article>`).join('')}</div>
+      </div>
   </section>
-  <section id="scale-lab" class="scale-lab experience-section" aria-labelledby="scale-title"><header class="experience-heading"><div><span class="eyebrow">01 / THE SCALE OF EVERYTHING</span><h2 id="scale-title">把“很远”，变成可以理解的距离。</h2></div><p>拖动刻度，走过六种尺度。<br>每一格，都是一次视野的展开。</p></header><div class="scale-layout"><div class="scale-instrument"><div class="scale-rings" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="scale-sun"></span><span class="scale-orbit-dot"></span></div><div class="scale-exponent" aria-hidden="true">10<sup data-scale-power>${Math.log10(scaleStops[selectedScale].km).toFixed(1)}</sup><small>千米量级</small></div><div class="scale-controls"><label for="cosmic-scale">选择一个距离尺度</label><input id="cosmic-scale" type="range" min="0" max="5" step="1" value="${selectedScale}" aria-valuetext="${scaleStops[selectedScale].name}"><div class="scale-stop-labels">${scaleStops.map((s, i) => `<button data-expedition="scale" data-index="${i}" aria-pressed="${selectedScale === i}">${s.name.split(' → ').pop()}</button>`).join('')}</div></div></div><div class="scale-result" data-scale-result aria-live="polite">${scaleResult()}</div></div><p class="experience-footnote">刻度位置按六个知识节点排列；中央数量级按千米的十进对数计算。光行时 = 长度 ÷ 299,792.458 km/s。数值为教学近似，并非实时天体位置。</p></section>
-  <section class="mission-archive experience-section" aria-labelledby="archive-title"><header class="experience-heading"><div><span class="eyebrow">02 / MESSAGES FROM AFAR</span><h2 id="archive-title">远方，已经寄来回信。</h2></div><p>三次任务，三种看见世界的方法。<br>从原始发布中，寻找照片背后的工程。</p></header><div class="experience-tabs" role="group" aria-label="选择任务档案">${missionArchives.map((m) => `<button data-expedition="archive" data-id="${m.id}" aria-pressed="${m.id === selectedArchive}"><span>${m.number}</span>${m.name}<small>${m.date.slice(0, 4)}</small></button>`).join('')}</div><div class="archive-view" data-archive-view>${archiveView()}</div><p class="experience-footnote">历史任务影像档案；日期对应拍摄或发布时点，页面不展示实时遥测。</p></section>
-  <section class="light-gallery experience-section" aria-labelledby="light-title"><header class="experience-heading"><div><span class="eyebrow">03 / ONE NEBULA, DIFFERENT STORIES</span><h2 id="light-title">同一片星云，不止一种看见。</h2></div><p>切换观测，让熟悉的轮廓重新显现。<br>图像里的颜色，是信息的另一种语言。</p></header><div class="experience-tabs" role="group" aria-label="选择创生之柱观测影像">${waveBands.map((b) => `<button data-expedition="band" data-id="${b.id}" aria-pressed="${b.id === selectedBand}">${b.name}<small>${b.instrument}</small></button>`).join('')}</div><div class="band-view" data-band-view>${bandView()}</div><p class="experience-footnote">两幅影像来自不同仪器、波段和观测日期，视野与分辨率不同，不作为严格配准的前后对照。</p></section>
-  <section class="voyage-passport experience-section" aria-labelledby="trails-title"><div data-passport>${passport()}</div><div class="reading-trails"><span class="eyebrow">KEEP YOUR CURIOSITY ALIVE</span><h2 id="trails-title">接下来，让好奇心选路。</h2><p>不用先懂天文学。选一个问题，从一篇文章开始。</p>${readingTrails.map((trail, i) => `<article><span class="trail-no">0${i + 1}</span><div><small>${trail.tag}</small><h3>${trail.name}</h3><p>${trail.intro}</p><ol>${trail.articles.map(([id, title]) => `<li>${articleButton(id, title)}</li>`).join('')}</ol></div></article>`).join('')}</div></section>`;
+  <section
+      id="scale-lab"
+      class="scale-lab experience-section"
+      aria-labelledby="scale-title"
+    >
+      <header class="experience-heading">
+        <div><span class="eyebrow">01 / THE SCALE OF EVERYTHING</span><h2 id="scale-title">把“很远”，变成可以理解的距离。</h2>
+        </div>
+        <p>拖动刻度，走过六种尺度。<br>每一格，都是一次视野的展开。</p>
+      </header>
+      <div class="scale-layout">
+        <div class="scale-instrument">
+          <div class="scale-rings" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="scale-sun"></span><span class="scale-orbit-dot"></span></div>
+          <div class="scale-exponent" aria-hidden="true">10<sup data-scale-power>${Math.log10(scaleStops[selectedScale].km).toFixed(1)}</sup><small>千米量级</small></div>
+          <div class="scale-controls"><label for="cosmic-scale">选择一个距离尺度</label><input
+              id="cosmic-scale"
+              type="range"
+              min="0"
+              max="5"
+              step="1"
+              value="${selectedScale}"
+              aria-valuetext="${scaleStops[selectedScale].name}"
+            ><div class="scale-stop-labels">${scaleStops.map((s, i) => `<button data-expedition="scale" data-index="${i}" aria-pressed="${selectedScale === i}">${s.name.split(' → ').pop()}</button>`).join('')}</div>
+          </div>
+        </div>
+        <div class="scale-result" data-scale-result aria-live="polite">${scaleResult()}</div>
+      </div>
+      <p class="experience-footnote">刻度位置按六个知识节点排列；中央数量级按千米的十进对数计算。光行时 = 长度 ÷ 299,792.458 km/s。数值为教学近似，并非实时天体位置。</p>
+    </section>
+  <section class="mission-archive experience-section" aria-labelledby="archive-title">
+      <header class="experience-heading">
+        <div><span class="eyebrow">02 / MESSAGES FROM AFAR</span><h2 id="archive-title">远方，已经寄来回信。</h2>
+        </div>
+        <p>三次任务，三种看见世界的方法。<br>从原始发布中，寻找照片背后的工程。</p>
+      </header>
+      <div class="experience-tabs" role="group" aria-label="选择任务档案">${missionArchives.map((m) => `<button data-expedition="archive" data-id="${m.id}" aria-pressed="${m.id === selectedArchive}"><span>${m.number}</span>${m.name}<small>${m.date.slice(0, 4)}</small></button>`).join('')}</div>
+      <div class="archive-view" data-archive-view>${archiveView()}</div>
+      <p class="experience-footnote">历史任务影像档案；日期对应拍摄或发布时点，页面不展示实时遥测。</p>
+    </section>
+  <section class="light-gallery experience-section" aria-labelledby="light-title">
+      <header class="experience-heading">
+        <div><span class="eyebrow">03 / ONE NEBULA, DIFFERENT STORIES</span><h2 id="light-title">同一片星云，不止一种看见。</h2>
+        </div>
+        <p>切换观测，让熟悉的轮廓重新显现。<br>图像里的颜色，是信息的另一种语言。</p>
+      </header>
+      <div class="experience-tabs" role="group" aria-label="选择创生之柱观测影像">${waveBands.map((b) => `<button data-expedition="band" data-id="${b.id}" aria-pressed="${b.id === selectedBand}">${b.name}<small>${b.instrument}</small></button>`).join('')}</div>
+      <div class="band-view" data-band-view>${bandView()}</div>
+      <p class="experience-footnote">两幅影像来自不同仪器、波段和观测日期，视野与分辨率不同，不作为严格配准的前后对照。</p>
+    </section>
+  <section class="voyage-passport experience-section" aria-labelledby="trails-title">
+      <div data-passport>${passport()}</div>
+      <div class="reading-trails"><span class="eyebrow">KEEP YOUR CURIOSITY ALIVE</span><h2 id="trails-title">接下来，让好奇心选路。</h2>
+        <p>不用先懂天文学。选一个问题，从一篇文章开始。</p>${readingTrails.map((trail, i) => `<article><span class="trail-no">0${i + 1}</span><div><small>${trail.tag}</small><h3>${trail.name}</h3><p>${trail.intro}</p><ol>${trail.articles.map(([id, title]) => `<li>${articleButton(id, title)}</li>`).join('')}</ol></div></article>`).join('')}</div>
+    </section>`;
 }
 
 export function setupSpaceExperience() {

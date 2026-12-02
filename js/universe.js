@@ -140,7 +140,6 @@ function createUniverseFallback(
   };
 }
 
-// Separate scene module: both the native and Vue apps call this same renderer.
 export function createUniverse(canvas, callbacks = {}) {
   let renderer;
   try {
@@ -382,7 +381,6 @@ export function createUniverse(canvas, callbacks = {}) {
   }
   let current = null;
 
-  // A far star field with varied natural star colours, no billboard image.
   const starsGeo = new THREE.BufferGeometry(),
     positions = [],
     colors = [];
@@ -522,7 +520,22 @@ export function createUniverse(canvas, callbacks = {}) {
     blending: THREE.AdditiveBlending,
     uniforms: { uTime: { value: 0 }, uWhite: { value: 0 } },
     vertexShader: `varying vec2 vP;void main(){vP=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-    fragmentShader: `varying vec2 vP;uniform float uTime;uniform float uWhite;void main(){float r=length(vP);float a=atan(vP.y,vP.x);float sw=sin(r*38.-a*5.+uTime*1.8)*.16+sin(r*91.+a*8.-uTime*2.)*.09;float bright=exp(-(r-.82)*1.05)*(.74+sw);float inner=smoothstep(.76,.88,r);float outer=1.-smoothstep(2.6,3.2,r);vec3 warm=mix(vec3(.62,.16,.025),vec3(1.,.74,.36),min(1.,bright));vec3 cool=mix(vec3(.1,.4,.8),vec3(.8,.93,1.),min(1.,bright));gl_FragColor=vec4(mix(warm,cool,uWhite)*bright*1.4,inner*outer*.85);}`,
+    fragmentShader: `
+      varying vec2 vP;
+      uniform float uTime;
+      uniform float uWhite;
+      void main() {
+        float r=length(vP);
+        float a=atan(vP.y,vP.x);
+        float sw=sin(r*38.-a*5.+uTime*1.8)*.16+sin(r*91.+a*8.-uTime*2.)*.09;
+        float bright=exp(-(r-.82)*1.05)*(.74+sw);
+        float inner=smoothstep(.76,.88,r);
+        float outer=1.-smoothstep(2.6,3.2,r);
+        vec3 warm=mix(vec3(.62,.16,.025),vec3(1.,.74,.36),min(1.,bright));
+        vec3 cool=mix(vec3(.1,.4,.8),vec3(.8,.93,1.),min(1.,bright));
+        gl_FragColor=vec4(mix(warm,cool,uWhite)*bright*1.4,inner*outer*.85);
+      }
+    `,
   });
   const disk = new THREE.Mesh(new THREE.RingGeometry(0.78, 3.2, 180, 40), diskMaterial);
   disk.rotation.x = 1.28;
@@ -866,7 +879,6 @@ export function createUniverse(canvas, callbacks = {}) {
     const worldHeight = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
     const x = mobile ? 0 : worldHeight * camera.aspect * 0.205;
     const y = mobile ? worldHeight * (0.5 - 275 / innerHeight) : 0.1;
-    // Each page reserves its own visual area; measure after the UI has rendered.
     if (layoutDirty) {
       const selector = {
         solar: '.orbital-viewport',

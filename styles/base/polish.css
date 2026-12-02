@@ -1,4 +1,3 @@
-/* A continuous sky with readable type and a consistent hierarchy of surfaces. */
 :root {
   --bg: #050a15;
   --text: #e4eaf3;
@@ -67,7 +66,6 @@ body[data-route='universe'][data-route] .stage-shade {
   color: #7c8ca7;
   opacity: 0.65;
 }
-/* Keep all seven destinations inside the visible desktop rail. */
 @media (min-width: 761px) {
   .side-nav {
     top: 108px;
@@ -289,7 +287,6 @@ body[data-route='universe'][data-route] .stage-shade {
   font-size: 22px;
 }
 
-/* Homepage: let the planets occupy the scene and keep copy compact. */
 body[data-route='universe'][data-route] .topbar {
   height: 80px;
   background: linear-gradient(#03061465, transparent);
@@ -387,7 +384,6 @@ body[data-route='universe'][data-route] .controls {
   bottom: 127px;
 }
 
-/* Section backgrounds no longer replace the sky when the page is scrolled. */
 body[data-route='universe'][data-route] .beyond-space {
   background: linear-gradient(#050c1b26, #050c1b65);
   border-color: #a7bddc24;
@@ -599,7 +595,6 @@ body[data-route][data-space-foreground='hidden'] .controls {
   display: none;
 }
 
-/* The sky is also visible around reading dialogs. */
 .dialog-host {
   background: #0307136b;
   backdrop-filter: blur(3px);

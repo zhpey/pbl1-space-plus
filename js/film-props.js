@@ -1,7 +1,5 @@
 import * as THREE from 'three';
 
-// Original procedural props. The probe is fictional; no spacecraft telemetry
-// or measured three-dimensional structure is implied by the composition.
 export function createFilmProps() {
   let seed = 71831;
   const random = () => {

@@ -1,4 +1,3 @@
-/* The document moves naturally; the sky and the shared 3D scene stay behind it. */
 .experience-section,
 .voyage-story {
   width: 100%;
@@ -839,7 +838,6 @@ body[data-voyage-chapter='4'] [data-planet-caption='4'] {
   line-height: 1.8;
   text-align: left;
 }
-/* No WebGL still has a legible visual destination for every chapter. */
 body[data-portal-renderer='fallback'] .voyage-orbit {
   background: radial-gradient(circle at 35% 25%, #aecdeab5, #233e6680 35%, #030b1780 66%);
   box-shadow: 0 0 50px #a2c7f520;

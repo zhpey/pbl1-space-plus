@@ -2,7 +2,6 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
-// Original expedition ship/deck, plus NASA's ISS model; see assets/models/SOURCES.md.
 export function createBridgeScene({ scene, camera, invalidate }) {
   const world = new THREE.Group();
   world.name = 'expedition-flight';
@@ -355,7 +354,24 @@ export function createBridgeScene({ scene, camera, invalidate }) {
     blending: THREE.AdditiveBlending,
     vertexShader:
       'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: `varying vec2 vUv;float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}void main(){vec2 p=vUv*12.;float f=noise(p)*.5+noise(p*2.1)*.25+noise(p*4.3)*.125+noise(p*8.7)*.0625;float band=exp(-pow((vUv.y-.24-vUv.x*.4+(f-.5)*.15)*8.,2.));vec3 color=mix(vec3(.009,.014,.023),vec3(.017,.015,.012),smoothstep(.2,.8,f))*band*f;gl_FragColor=vec4(color,1.);}`,
+    fragmentShader: `
+      varying vec2 vUv;
+      float hash(vec2 p) {
+        return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);
+      }
+      float noise(vec2 p) {
+        vec2 i=floor(p),f=fract(p);
+        f=f*f*(3.-2.*f);
+        return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);
+      }
+      void main() {
+        vec2 p=vUv*12.;
+        float f=noise(p)*.5+noise(p*2.1)*.25+noise(p*4.3)*.125+noise(p*8.7)*.0625;
+        float band=exp(-pow((vUv.y-.24-vUv.x*.4+(f-.5)*.15)*8.,2.));
+        vec3 color=mix(vec3(.009,.014,.023),vec3(.017,.015,.012),smoothstep(.2,.8,f))*band*f;
+        gl_FragColor=vec4(color,1.);
+      }
+    `,
   });
   const haze = mesh(world, new THREE.PlaneGeometry(135, 95), hazeMat, [0, 0, -52]);
   haze.renderOrder = -3;
@@ -372,7 +388,6 @@ export function createBridgeScene({ scene, camera, invalidate }) {
   sun.position.set(-2.5, 4.8, -12);
   sun.scale.set(5, 5, 1);
   world.add(sun);
-  // Geometry at the camera gives the observation window an actual foreground.
   const frameMat = new THREE.MeshStandardMaterial({
     color: 0x0d141e,
     metalness: 0.55,
@@ -444,7 +459,6 @@ export function createBridgeScene({ scene, camera, invalidate }) {
       ship.visible = bridge && !showStation;
       escort.visible = bridge && !portrait && quality !== 'low';
       sun.visible = index !== 5 && index !== 7;
-      // Keep the entire station in front of the globe, including its rear solar arrays.
       if (station) {
         station.visible = showStation;
         station.position.set(

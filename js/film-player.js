@@ -8,15 +8,37 @@ export function setupFilmPlayer() {
   layer.setAttribute('role', 'dialog');
   layer.setAttribute('aria-modal', 'true');
   layer.setAttribute('aria-label', '彼岸 · 星际电影播放器');
-  layer.innerHTML = `<div class="film-matte film-matte-top"></div><div class="film-matte film-matte-bottom"></div>
+  layer.innerHTML = `<div class="film-matte film-matte-top">
+    </div>
+    <div class="film-matte film-matte-bottom">
+    </div>
   <div class="film-top film-interactive"><span><b>太空<sup>+</sup></b><i></i> ORIGINAL CINEMATIC EXPERIENCE</span><button data-film-exit>回到自由探索 <kbd>Esc</kbd></button></div>
   <div class="film-shot-label"><span data-film-shot-en></span><b data-film-shot-name></b><i></i></div>
-  <div class="film-opening"><span>A SPACE PLUS ORIGINAL</span><h2>彼<span>岸</span></h2><p>BEYOND THE FAMILIAR</p><small>一段关于远方，也关于家园的旅程。</small></div>
-  <div class="film-caption" aria-live="off"><p data-film-caption></p><small data-film-caption-en></small></div>
-  <div class="film-end"><span>THE JOURNEY DOES NOT END HERE.</span><h2>彼岸。<br><em>也在此岸。</em></h2><p>带着一点不同的目光，回到我们的世界。</p><div class="film-interactive"><button data-film-exit>继续自由探索 ↗</button><button data-film-replay>再看一次 ↺</button></div></div>
+  <div class="film-opening"><span>A SPACE PLUS ORIGINAL</span><h2>彼<span>岸</span></h2>
+      <p>BEYOND THE FAMILIAR</p><small>一段关于远方，也关于家园的旅程。</small></div>
+  <div class="film-caption" aria-live="off">
+      <p data-film-caption>
+      </p><small data-film-caption-en></small></div>
+  <div class="film-end"><span>THE JOURNEY DOES NOT END HERE.</span><h2>彼岸。<br><em>也在此岸。</em></h2>
+      <p>带着一点不同的目光，回到我们的世界。</p>
+      <div class="film-interactive"><button data-film-exit>继续自由探索 ↗</button><button data-film-replay>再看一次 ↺</button></div>
+    </div>
   <button class="film-paused film-interactive" data-film-pause aria-label="继续放映"><span>▶</span><small>继续这段旅程</small></button>
-  <div class="film-transport film-interactive"><div class="film-timeline"><input type="range" min="0" max="${filmDuration}" step=".1" value="0" aria-label="电影播放位置" data-film-seek><div class="film-chapters">${filmShots.map((s, i) => `<button data-film-shot="${i}" style="left:${(s.start / filmDuration) * 100}%" title="${filmTime(s.start)} · ${s.name}" aria-label="跳到${s.name}"><i></i><span>${s.name}</span></button>`).join('')}</div></div>
-   <div class="film-controls"><div><button class="film-play-button" data-film-pause aria-label="暂停电影">Ⅱ</button><span class="film-clock" data-film-time>00:00 <i>/ ${filmTime(filmDuration)}</i></span><i class="film-controls-divider"></i><span class="film-current-chapter" data-film-current>序幕</span></div><div><label class="film-quality">画质<select data-film-quality aria-label="电影画质"><option value="auto">自动</option><option value="high">精细</option><option value="low">流畅</option></select></label><button class="film-sound" data-space-audio aria-pressed="${isSpaceAudioEnabled()}">♫ <span>${isSpaceAudioEnabled() ? '声音已开启' : '开启声音'}</span></button><button data-film-captions aria-pressed="true">字幕</button><button data-film-fullscreen aria-label="进入全屏">⛶</button></div></div>
+  <div class="film-transport film-interactive">
+      <div class="film-timeline"><input
+          type="range"
+          min="0"
+          max="${filmDuration}"
+          step=".1"
+          value="0"
+          aria-label="电影播放位置"
+          data-film-seek
+        ><div class="film-chapters">${filmShots.map((s, i) => `<button data-film-shot="${i}" style="left:${(s.start / filmDuration) * 100}%" title="${filmTime(s.start)} · ${s.name}" aria-label="跳到${s.name}"><i></i><span>${s.name}</span></button>`).join('')}</div>
+      </div>
+   <div class="film-controls">
+        <div><button class="film-play-button" data-film-pause aria-label="暂停电影">Ⅱ</button><span class="film-clock" data-film-time>00:00 <i>/ ${filmTime(filmDuration)}</i></span><i class="film-controls-divider"></i><span class="film-current-chapter" data-film-current>序幕</span></div>
+        <div><label class="film-quality">画质<select data-film-quality aria-label="电影画质"><option value="auto">自动</option><option value="high">精细</option><option value="low">流畅</option></select></label><button class="film-sound" data-space-audio aria-pressed="${isSpaceAudioEnabled()}">♫ <span>${isSpaceAudioEnabled() ? '声音已开启' : '开启声音'}</span></button><button data-film-captions aria-pressed="true">字幕</button><button data-film-fullscreen aria-label="进入全屏">⛶</button></div>
+      </div>
   </div><span class="sr-only" role="status" aria-live="polite" data-film-announcement></span>`;
   document.body.append(layer);
   let state = { active: false, paused: false, ended: false, time: 0, shotIndex: 0 },

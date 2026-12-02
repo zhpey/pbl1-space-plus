@@ -2,8 +2,6 @@ import * as THREE from 'three';
 import { destinations } from './odyssey-data.js';
 import { createFlightState, crossedFlightGate } from './flight-physics.js';
 
-// The three rings change bearing along with the destination. Coordinates are
-// in the same world units as the flight model, with negative Z forward.
 const routes = {
   earth: {
     gates: [

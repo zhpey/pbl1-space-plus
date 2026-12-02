@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 
-// Original modular structure: pressure vessels, load paths and service housings.
 export function createShipDetail({
   vessel,
   modules,
@@ -29,7 +28,6 @@ export function createShipDetail({
     o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction.normalize());
     return o;
   }
-  // A raised service spine gives the deck a stepped silhouette and a visible power unit.
   shell(
     power,
     [
@@ -82,7 +80,6 @@ export function createShipDetail({
     tube(body, 0.18, 0.18, 2.7, materials.silver, [side * 0.4, -0.56, -0.4]);
     for (const z of [-1.48, -0.35, 0.65])
       ring(body, 0.19, 0.025, materials.dark, [side * 0.4, -0.56, z]);
-    // External diagonal beams visibly carry each engine instead of floating pods.
     for (const z of [-0.25, 1.3]) {
       brace(engine, [side * 0.72, -0.14, z], [side * 1.38, 0.16, z + 0.25], 0.055);
       brace(engine, [side * 0.72, -0.38, z + 0.3], [side * 1.38, -0.13, z + 0.25], 0.035);
@@ -102,7 +99,6 @@ export function createShipDetail({
     box(engine, 0.31, 0.1, 0.55, materials.hull, [side * 1.71, 0.65, 0.28], [0.1, 0, side * 0.08]);
     for (let j = 0; j < 4; j++)
       box(engine, 0.23, 0.012, 0.035, materials.orange, [side * 1.71, 0.712, 0.07 + j * 0.11]);
-    // Forward sensor recesses and a chamfered fairing around the flight deck.
     tube(bridge, 0.075, 0.11, 0.15, materials.dark, [side * 0.3, -0.03, -1.25]);
     mesh(
       bridge,

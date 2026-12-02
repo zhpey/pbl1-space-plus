@@ -1,4 +1,3 @@
-/* A restrained photographic frame, without changing the reading typography. */
 body[data-route='universe'] #stage::after {
   content: '';
   position: absolute;

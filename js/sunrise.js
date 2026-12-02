@@ -60,7 +60,6 @@
     });
   }
 
-  // Cache geography and surface normals. Moving the light only changes shading.
   function mapEarth(size) {
     earth.width = earth.height = size;
     pixels = surface.createImageData(size, size);
@@ -130,7 +129,6 @@
     surface.putImageData(pixels, 0, 0);
   }
 
-  // A seeded sky avoids flicker while the light moves.
   let seed = 5047;
   function random() {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;

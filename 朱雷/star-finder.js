@@ -73,7 +73,22 @@ function feedback(id) {
 
 export function renderFinder(id) {
   const target = targets[id];
-  return `<section class="pbl-instrument star-finder" data-finder="${id}" aria-labelledby="finder-title"><header><div><span class="instrument-kicker">FIND A STAR</span><h2 id="finder-title">试着从星图认一次路</h2></div></header><p>${target.prompt}</p><div class="finder-options" role="group" aria-label="选择答案">${target.options.map((option, index) => `<button data-finder-option="${index}" aria-pressed="${attempts.get(id) === index}">${option}</button>`).join('')}<button data-finder-reset ${attempts.has(id) ? '' : 'disabled'}>重做</button><button data-finder-map>返回星图</button></div><p data-finder-result data-correct="${attempts.get(id) === target.answer}" role="status">${feedback(id)}</p></section>`;
+  return `<section class="pbl-instrument star-finder" data-finder="${id}" aria-labelledby="finder-title">
+    <header>
+      <div>
+        <span class="instrument-kicker">FIND A STAR</span>
+        <h2 id="finder-title">试着从星图认一次路</h2>
+      </div>
+    </header>
+    <p>${target.prompt}</p>
+    <div class="finder-options" role="group" aria-label="选择答案">${
+      target.options.map((option, index) =>
+        `<button data-finder-option="${index}"
+          aria-pressed="${attempts.get(id) === index}">${option}</button>`
+      ).join('')}<button data-finder-reset ${attempts.has(id) ? '' : 'disabled'}>重做</button><button data-finder-map>返回星图</button>
+    </div>
+    <p data-finder-result data-correct="${attempts.get(id) === target.answer}" role="status">${feedback(id)}</p>
+  </section>`;
 }
 
 export function bindFinder() {

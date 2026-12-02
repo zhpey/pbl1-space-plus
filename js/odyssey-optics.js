@@ -61,7 +61,6 @@ export function createEuropa() {
   return new THREE.Mesh(new THREE.IcosahedronGeometry(1, 4), material);
 }
 
-// One directional-light umbra. Positions and radii use the same scene units.
 export function configureJupiter(planet, light) {
   const uniforms = {
     uMoon: { value: new THREE.Vector3() },

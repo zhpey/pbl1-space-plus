@@ -147,8 +147,18 @@ export function renderLessonCollection(route) {
   const lesson = collection.entries.find((entry) => entry.id === view.id);
   const groups = [...new Set(collection.entries.map((entry) => entry.group))];
   const featured = collection.entries.find((entry) => entry.id === collection.featured);
-  return `<section id="science-lessons" class="lesson-room lesson-room--${route}" data-lesson-collection="${route}" style="--lesson-accent:${collection.accent}" aria-labelledby="lessons-heading">
-    <header class="lesson-heading"><div><span>${collection.name} · ${collection.entries.length} 篇专题</span><h2 id="lessons-heading" tabindex="-1">${collection.title}</h2></div><p>${collection.summary}</p></header>
+  return `<section
+      id="science-lessons"
+      class="lesson-room lesson-room--${route}"
+      data-lesson-collection="${route}"
+      style="--lesson-accent:${collection.accent}"
+      aria-labelledby="lessons-heading"
+    >
+    <header class="lesson-heading">
+        <div><span>${collection.name} · ${collection.entries.length} 篇专题</span><h2 id="lessons-heading" tabindex="-1">${collection.title}</h2>
+        </div>
+        <p>${collection.summary}</p>
+      </header>
     <nav class="lesson-guide" aria-label="${collection.name}导览">
       <h3>三篇导览</h3>
       <ol>${collection.guide.map(([id, title]) => `<li><button type="button" data-open-lesson="${id}">${escape(title)}<span aria-hidden="true">↗</span></button></li>`).join('')}</ol>
@@ -157,8 +167,11 @@ export function renderLessonCollection(route) {
     <div class="lesson-layout">
       <div class="lesson-index"><label class="lesson-search">搜索专题<input type="search" data-lesson-search placeholder="关键词或主题" value="${escape(view.query)}"></label>
         <label class="lesson-filter">主题<select data-lesson-filter><option value="">全部主题</option>${groups.map((group) => `<option${group === view.group ? ' selected' : ''}>${escape(group)}</option>`).join('')}</select></label>
-        <p class="lesson-count" data-lesson-count role="status"></p>
-        <nav aria-label="${collection.title}目录"><ul>${collection.entries.map((entry, index) => `<li data-lesson-row="${index}"><button type="button" data-open-lesson="${entry.id}">${escape(entry.title)}</button></li>`).join('')}</ul></nav>
+        <p class="lesson-count" data-lesson-count role="status">
+          </p>
+        <nav aria-label="${collection.title}目录">
+            <ul>${collection.entries.map((entry, index) => `<li data-lesson-row="${index}"><button type="button" data-open-lesson="${entry.id}">${escape(entry.title)}</button></li>`).join('')}</ul>
+          </nav>
       </div>
       <div data-lesson-reader>${renderArticle(route, lesson)}</div>
     </div>
@@ -192,7 +205,6 @@ export function setupLessonReader(app) {
 
   function emphasizeInstrumentResult(instrument, resultSelector) {
     if (motion.matches) return;
-    // Instrument handlers are delegated to document. Read the updated panel on the next frame.
     if (pendingFeedback.has(instrument)) cancelAnimationFrame(pendingFeedback.get(instrument));
     const frame = requestAnimationFrame(() => {
       pendingFeedback.delete(instrument);
@@ -200,10 +212,10 @@ export function setupLessonReader(app) {
       const result = instrument.querySelector(resultSelector);
       if (!result || typeof result.animate !== 'function') return;
       activeFeedback.get(result)?.cancel();
-      const animation = result.animate(
-        [{ opacity: 0.78 }, { opacity: 1 }],
-        { duration: 200, easing: 'ease-out' }
-      );
+      const animation = result.animate([{ opacity: 0.78 }, { opacity: 1 }], {
+        duration: 200,
+        easing: 'ease-out',
+      });
       activeFeedback.set(result, animation);
       const clear = () => {
         if (activeFeedback.get(result) === animation) activeFeedback.delete(result);

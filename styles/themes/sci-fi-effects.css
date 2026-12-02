@@ -1,5 +1,3 @@
-/* Subtle sci-fi telemetry polish for the GitHub Pages home experience.
-   Decorative layers use existing artwork only; no external or replacement images. */
 body[data-route='universe'] .od-hero-art::before {
   content: '';
   position: absolute;
@@ -236,7 +234,6 @@ body[data-route='universe'] .od-topbar :is(button, a):focus-visible {
   }
 }
 
-/* Route-specific ambient light keeps the shared 3D stage from feeling like one template. */
 body[data-route='explore'] #stage .stage-shade {
   background:
     radial-gradient(ellipse at 67% 52%, #42b99924, transparent 48%),
@@ -268,7 +265,6 @@ body[data-route='observatory'] #stage .stage-shade {
     linear-gradient(0deg, #07101a 0%, transparent 28%, transparent 82%, #07101a77);
 }
 
-/* Member signature systems: each page gets its own visual language. */
 body[data-route='explore'] {
   --cosmos-route: #91dfbf;
 }
@@ -285,7 +281,6 @@ body[data-route='observatory'] {
   --cosmos-route: #9dcaff;
 }
 
-/* 01 ? Planet fieldwork ? topographic contour lines and a calm survey sweep. */
 body[data-route='explore'] .hero-page::before {
   content: '';
   position: absolute;
@@ -320,8 +315,6 @@ body[data-route='explore'] .hero-page .hero-stats strong {
   text-shadow: 0 0 18px #91e2d033;
 }
 
-/* Keep the tablet reading column wide enough for the heading while the
-   planet labels stay in their own absolute HUD layer. */
 @media (min-width: 760px) and (max-width: 1100px) {
   body[data-route='explore'] .hero-page .hero-copy {
     width: min(500px, 50vw);
@@ -356,14 +349,12 @@ body[data-route='explore'] .hero-page .hero-stats strong {
   }
 }
 
-/* Preserve the intended two-line planet headline on extra-wide screens. */
 @media (min-width: 1500px) {
   body[data-route='explore'] .hero-page .hero-copy {
     width: min(520px, 40vw);
   }
 }
 
-/* 02 ? Solar system ? warm, slow precession around the orbital instrument. */
 body[data-route='solar'] .orbital-viewport::before {
   content: '';
   position: absolute;
@@ -398,7 +389,6 @@ body[data-route='solar'] .solar-emblem {
   animation: spfx-solar-corona 5s ease-in-out infinite;
 }
 
-/* 03 ? Star atlas ? a cool coordinate reticle and occasional chart sweep. */
 body[data-route='atlas'] .sky-workbench .star-map::before,
 body[data-route='atlas'] .sky-workbench .star-map::after {
   content: '';
@@ -445,7 +435,6 @@ body[data-route='atlas'] .sky-workbench .star-map circle.finder-highlight {
   animation: spfx-atlas-star 3.6s ease-in-out infinite;
 }
 
-/* 04 ? Cosmic theory ? a violet gravitational lens, explicitly illustrative. */
 body[data-route='unknown'] .theory-visual::before,
 body[data-route='unknown'] .theory-visual::after {
   content: '';
@@ -495,7 +484,6 @@ body[data-route='unknown'] .theory-visual figcaption {
   background: linear-gradient(90deg, #090c0fe8, #090c0f88);
 }
 
-/* 05 ? Observatory ? image-exhibition viewfinder and slow wavelength scan. */
 body[data-route='observatory'] .image-exhibition .photo-wrap::before,
 body[data-route='observatory'] .image-exhibition .photo-wrap::after {
   content: '';
@@ -697,7 +685,6 @@ body[data-paused='true'] .image-exhibition .photo-wrap::after {
   }
 }
 
-/* Keep the planet headline and stat units intact on the narrowest phones. */
 @media (max-width: 359px) {
   body[data-route='explore'] .hero-page .hero-copy h1 {
     font-size: 32px;
@@ -733,9 +720,6 @@ body[data-paused='true'] .image-exhibition .photo-wrap::after {
   }
 }
 
-/* Ten small, route-specific HUD passes; each stays clear of the reading layer. */
-
-/* Round 01 - survey beacon on the planet identity readout. */
 body[data-route='explore'] .planet-identity .sequence {
   display: inline-flex;
   align-items: center;
@@ -754,14 +738,12 @@ body[data-route='explore'] .planet-identity .sequence::before {
     0 0 12px #91dfbf8c;
 }
 
-/* Round 02 - locator halo on the selected planet. */
 body[data-route='explore'] .planet-quick-pick .tab[aria-pressed='true'] {
   box-shadow:
     0 0 0 3px #91dfbf17,
     inset 0 0 14px #91dfbf0d;
 }
 
-/* Round 03 - turn the solar coordinate label into an instrument readout. */
 body[data-route='solar'] .viewport-coordinate {
   border-left: 1px solid #f1c77d70;
   padding-left: 10px;
@@ -778,14 +760,12 @@ body[data-route='solar'] .viewport-coordinate::before {
   box-shadow: 0 0 8px #f1c77d78;
 }
 
-/* Round 04 - clarify the selected orbital neighbourhood. */
 body[data-route='solar'] .zone-button.active small {
   outline: 1px solid #f1c77d77;
   outline-offset: 3px;
   box-shadow: 0 0 15px #f1c77d40;
 }
 
-/* Round 05 - add a static coordinate beacon to the atlas. */
 body[data-route='atlas'] .sky-workbench .map-label {
   display: inline-flex;
   align-items: center;
@@ -804,14 +784,12 @@ body[data-route='atlas'] .sky-workbench .map-label::before {
     0 0 10px #a8e8fad9;
 }
 
-/* Round 06 - finish the chart with a fine cyan survey datum. */
 body[data-route='atlas'] .sky-workbench .map-corner {
   padding-top: 7px;
   border-top: 1px solid #a8e8fa45;
   color: #a8c6d0;
 }
 
-/* Round 07 - distinguish the active theory data channel. */
 body[data-route='unknown'] .editorial-index .tab.active {
   box-shadow:
     inset 0 -2px #bda4f2,
@@ -819,7 +797,6 @@ body[data-route='unknown'] .editorial-index .tab.active {
   text-shadow: 0 0 12px #bda4f255;
 }
 
-/* Round 08 - add an acquisition marker to the theory status chip. */
 body[data-route='unknown'] .unknown-page .status-chip {
   display: inline-flex;
   align-items: center;
@@ -838,7 +815,6 @@ body[data-route='unknown'] .unknown-page .status-chip::before {
   box-shadow: 0 0 9px #bda4f2a6;
 }
 
-/* Round 09 - frame the lead observatory image with a cool optical edge. */
 body[data-route='observatory'] .image-exhibition .featured-photo {
   border-color: #9dcaff55;
   box-shadow:
@@ -846,7 +822,6 @@ body[data-route='observatory'] .image-exhibition .featured-photo {
     inset 0 0 0 1px #9dcaff0b;
 }
 
-/* Round 10 - give each exhibition label a sensor-strip marker. */
 body[data-route='observatory'] .image-exhibition .photo-tag {
   border-color: #9dcaff55;
   background: linear-gradient(90deg, #9dcaff45 0 2px, transparent 2px 7px), #07111bd9;

@@ -1,4 +1,3 @@
-// Original, locally synthesised ambient sound. No audio is started before a click.
 let context,
   master,
   timer,
@@ -174,7 +173,6 @@ function movieScore(event) {
   }
 }
 
-// Short original camera cues follow the same explicit audio switch as the score.
 export function playSpaceCue(kind = 'reveal') {
   if (!enabled || !context || context.state !== 'running' || document.hidden) return;
   const at = context.currentTime,
@@ -219,8 +217,6 @@ export function playSpaceCue(kind = 'reveal') {
   );
 }
 
-// Local mechanical foley, gated by the same user-controlled sound switch.
-// A stylised bridge monitor sound, rather than sound propagating through vacuum.
 export function playShipCue(system, opening = true) {
   if (!enabled || !context || context.state !== 'running' || document.hidden) return;
   const direction = opening ? 1 : 0.76;

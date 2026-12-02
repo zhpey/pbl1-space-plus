@@ -1,4 +1,3 @@
-/* Flight operations: original ship, physical controls and a plain archive terminal. */
 .shipboard {
   position: absolute;
   inset: 0;
@@ -511,7 +510,6 @@ body[data-paused='true'] .ship-warp-overlay > i {
 body[data-portal-renderer='fallback'] .ship-fallback-model {
   display: block;
 }
-/* The archive is a readable file index. No repeated image cards or round arrow badges. */
 .od-content {
   background: #070d12;
 }
@@ -1161,7 +1159,6 @@ body[data-portal-renderer='fallback'] .ship-fallback-model {
   }
 }
 
-/* The WebGL ship is framed against this box, rather than the browser center. */
 .ship-scene-viewport {
   position: absolute;
   left: 23%;
@@ -1451,7 +1448,6 @@ body[data-portal-renderer='fallback'] .ship-fallback-model {
   }
 }
 
-/* Mechanism progress comes from the animated scene, not an independent timer. */
 .ship-motion {
   display: flex;
   align-items: center;
@@ -1533,7 +1529,6 @@ body[data-portal-renderer='fallback'] .ship-fallback-model {
   background: #a5cbd0;
 }
 
-/* Iteration 01: cinematic hierarchy, quiet framing and readable controls. */
 .shipboard::before {
   content: '';
   position: absolute;
@@ -1789,7 +1784,6 @@ body[data-ship-warp='true'] .ship-feedback {
   }
 }
 
-/* Flight deck: the same live scene, viewed through an original 3D cabin. */
 .ship-deck-ui {
   display: none;
 }

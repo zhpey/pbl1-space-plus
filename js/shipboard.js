@@ -102,17 +102,63 @@ const cmd = (action, extra = {}) =>
 export function renderShipboard() {
   return `<div class="ship-mode-switch" role="group" aria-label="首页视图"><button data-flight-view="ship" aria-pressed="${view === 'ship'}">飞船操作</button><button data-flight-view="scene" aria-pressed="${view === 'scene'}">宇宙观景</button></div>
  <div class="shipboard" aria-label="远行者号飞船操作台">
-  <header class="ship-heading"><span>WA—01 / EXPLORATION VESSEL</span><h1>远行者号</h1><p>检查飞船系统，选择你要探索的站点。</p></header>
+  <header class="ship-heading"><span>WA—01 / EXPLORATION VESSEL</span><h1>远行者号</h1>
+        <p>检查飞船系统，选择你要探索的站点。</p>
+      </header>
   <div class="ship-orbit-label"><span>任务区域</span><b data-ship-location>地球轨道</b><small>艺术化操作演示 · 非真实飞行模拟</small></div>
   <nav class="ship-system-menu" aria-label="飞船部件">${shipSystems.map((s) => `<button data-ship-select="${s.id}" aria-pressed="false"><span>${s.no}</span><b>${s.name}</b><small data-ship-menu-state="${s.id}">待检查</small></button>`).join('')}</nav>
-  <div class="ship-scene-viewport" aria-hidden="true"></div>
+  <div class="ship-scene-viewport" aria-hidden="true">
+      </div>
   <div class="ship-feedback" data-ship-feedback>点击船体部件启动，再点一次收回或关闭。</div>
   <div class="ship-hotspots" aria-label="三维部件定位"><svg class="ship-leaders" aria-hidden="true">${shipSystems.map((s) => `<path data-ship-leader="${s.id}"/><circle data-ship-pin="${s.id}" r="2"/>`).join('')}</svg>${shipSystems.map((s) => `<button data-ship-anchor="${s.id}" data-ship-select="${s.id}" aria-label="操作${s.name}" title="${s.action}；再次点击关闭" style="visibility:hidden"><i></i><span>${s.no}<b>${s.name}</b></span></button>`).join('')}</div>
-  <div class="ship-fallback-model"><svg viewBox="0 0 600 420" role="img" aria-label="飞船二维操作视图"><defs><linearGradient id="shipmetal"><stop stop-color="#57616a"/><stop offset=".4" stop-color="#d7d2c2"/><stop offset="1" stop-color="#323d44"/></linearGradient></defs><g fill="url(#shipmetal)" stroke="#121c24" stroke-width="3"><path d="M300 46 345 130 345 310 255 310 255 130Z"/><g data-ship-select="engine"><rect x="156" y="186" width="64" height="169" rx="23"/><rect x="380" y="186" width="64" height="169" rx="23"/><path d="M220 220H255V280H220ZM345 220H380V280H345Z"/></g><path data-ship-select="bridge" d="M275 135H325L333 182H267Z" fill="#61979b"/><g data-ship-select="power" fill="#364c64"><path d="M67 176H154V285H67ZM446 176H533V285H446Z"/><path d="M80 196H140M80 219H140M80 242H140M80 264H140M459 196H519M459 219H519M459 242H519M459 264H519" stroke="#b4a77b" stroke-width="1"/></g><g data-ship-select="radar"><path d="M302 245V196M270 211Q302 246 334 211Z" fill="#c8b89a"/></g><rect data-ship-select="lab" x="243" y="199" width="31" height="56" rx="9"/><path data-ship-select="bay" d="M278 287H322V330H278Z" fill="#3e4b54"/></g></svg><p>当前设备使用二维操作视图；部件功能仍可使用。</p></div>
-  <aside class="ship-inspector" aria-labelledby="ship-inspector-title"><div class="ship-inspector-top"><span data-ship-panel-kicker>PRE-FLIGHT / 启航检查</span><button data-ship-overview>总览</button></div><h2 id="ship-inspector-title">飞船等待你的指令。</h2><p data-ship-description>点击模型上的部件，或使用左侧部件清单。每个部件都有独立动作。</p><div class="ship-part-actions"><button data-ship-toggle hidden></button><button data-ship-inspect aria-pressed="false" hidden>近看部件</button><button data-ship-read hidden>查阅相关档案</button></div><div class="ship-inspect-angles" role="group" aria-label="部件观察角度" hidden><button data-ship-angle="default" aria-pressed="true">斜视</button><button data-ship-angle="side" aria-pressed="false">侧面</button><button data-ship-angle="aft" aria-pressed="false">后方</button><button data-ship-angle="top" aria-pressed="false">上方</button></div><div class="ship-motion" hidden><span data-ship-motion-label>机构待命</span><progress data-ship-motion max="1" value="0" aria-label="部件动作进度"></progress></div><div class="ship-navigation"><label for="ship-destination">下一站</label><select id="ship-destination" aria-label="跃迁目的地">${destinations.map((d, i) => `<option value="${i}"${i === targetIndex ? ' selected' : ''}>${d.name}</option>`).join('')}</select></div><div class="ship-preflight"><div><span>动力</span><b data-ship-check="engine">待命</b></div><div><span>供电</span><b data-ship-check="power">待命</b></div><div><span>航线</span><b data-ship-check="radar">待命</b></div></div><button class="ship-launch" data-ship-launch disabled>直接跃迁</button><button class="ship-arrival-file" data-ship-arrival-file hidden></button></aside>
-  <div class="ship-task-log" role="status" aria-live="polite"><span>航行记录</span><p data-ship-log>${message}</p></div>
+  <div class="ship-fallback-model"><svg viewBox="0 0 600 420" role="img" aria-label="飞船二维操作视图">
+          <defs>
+            <linearGradient id="shipmetal">
+              <stop stop-color="#57616a"/>
+              <stop offset=".4" stop-color="#d7d2c2"/>
+              <stop offset="1" stop-color="#323d44"/></linearGradient></defs>
+          <g fill="url(#shipmetal)" stroke="#121c24" stroke-width="3">
+            <path d="M300 46 345 130 345 310 255 310 255 130Z"/>
+            <g data-ship-select="engine">
+              <rect x="156" y="186" width="64" height="169" rx="23"/>
+              <rect x="380" y="186" width="64" height="169" rx="23"/>
+              <path d="M220 220H255V280H220ZM345 220H380V280H345Z"/></g>
+            <path data-ship-select="bridge" d="M275 135H325L333 182H267Z" fill="#61979b"/>
+            <g data-ship-select="power" fill="#364c64">
+              <path d="M67 176H154V285H67ZM446 176H533V285H446Z"/>
+              <path
+                d="M80 196H140M80 219H140M80 242H140M80 264H140M459 196H519M459 219H519M459 242H519M459 264H519"
+                stroke="#b4a77b"
+                stroke-width="1"
+              /></g>
+            <g data-ship-select="radar">
+              <path d="M302 245V196M270 211Q302 246 334 211Z" fill="#c8b89a"/></g>
+            <rect data-ship-select="lab" x="243" y="199" width="31" height="56" rx="9"/>
+            <path data-ship-select="bay" d="M278 287H322V330H278Z" fill="#3e4b54"/></g></svg><p>当前设备使用二维操作视图；部件功能仍可使用。</p>
+      </div>
+  <aside class="ship-inspector" aria-labelledby="ship-inspector-title">
+        <div class="ship-inspector-top"><span data-ship-panel-kicker>PRE-FLIGHT / 启航检查</span><button data-ship-overview>总览</button></div>
+        <h2 id="ship-inspector-title">飞船等待你的指令。</h2>
+        <p data-ship-description>点击模型上的部件，或使用左侧部件清单。每个部件都有独立动作。</p>
+        <div class="ship-part-actions"><button data-ship-toggle hidden></button><button data-ship-inspect aria-pressed="false" hidden>近看部件</button><button data-ship-read hidden>查阅相关档案</button></div>
+        <div class="ship-inspect-angles" role="group" aria-label="部件观察角度" hidden><button data-ship-angle="default" aria-pressed="true">斜视</button><button data-ship-angle="side" aria-pressed="false">侧面</button><button data-ship-angle="aft" aria-pressed="false">后方</button><button data-ship-angle="top" aria-pressed="false">上方</button></div>
+        <div class="ship-motion" hidden><span data-ship-motion-label>机构待命</span><progress data-ship-motion max="1" value="0" aria-label="部件动作进度"></progress></div>
+        <div class="ship-navigation"><label for="ship-destination">下一站</label><select id="ship-destination" aria-label="跃迁目的地">${destinations.map((d, i) => `<option value="${i}"${i === targetIndex ? ' selected' : ''}>${d.name}</option>`).join('')}</select></div>
+        <div class="ship-preflight">
+          <div><span>动力</span><b data-ship-check="engine">待命</b></div>
+          <div><span>供电</span><b data-ship-check="power">待命</b></div>
+          <div><span>航线</span><b data-ship-check="radar">待命</b></div>
+        </div><button class="ship-launch" data-ship-launch disabled>直接跃迁</button><button class="ship-arrival-file" data-ship-arrival-file hidden></button></aside>
+  <div class="ship-task-log" role="status" aria-live="polite"><span>航行记录</span><p data-ship-log>${message}</p>
+      </div>
   <div class="ship-view-tools"><button data-ship-reset>复位视角</button><button data-ship-orbit aria-pressed="false" title="环绕展示；拖动模型可接管镜头，快捷键 O">环绕展示</button><button data-ship-guided aria-pressed="false" title="逐个开启并近看六个系统，随时选择部件可接管">自动巡检</button><button data-ship-deck aria-pressed="false" title="进入驾驶席，快捷键 V">进入驾驶席</button><button data-ship-start-flight title="进入三维飞行航道">亲自驾驶</button><button data-ship-lighting aria-pressed="true">关闭舷灯</button><span>拖动旋转 · Shift 滚轮缩放 · 1—6 操作部件</span></div>
-  <section class="exp-flight-ui" tabindex="-1" data-exp-flight-ui aria-label="飞船驾驶" hidden>
+  <section
+        class="exp-flight-ui"
+        tabindex="-1"
+        data-exp-flight-ui
+        aria-label="飞船驾驶"
+        hidden
+      >
    <div class="exp-flight-readout">
     <label for="flight-destination">目的地</label>
     <select id="flight-destination" data-flight-destination>${destinations.map((d, i) => `<option value="${i}">${d.name}</option>`).join('')}</select>
@@ -143,7 +189,12 @@ export function renderShipboard() {
    </div>
    <p class="exp-flight-keys">W 推进 · S / 空格制动 · 方向键移动 · Shift 增压 · Esc 退出</p>
   </section>
-  <div class="ship-deck-ui"><header><span>WAYFARER / FLIGHT DECK</span><b>驾驶席</b><button data-ship-exit-deck>返回船外 · V</button></header><p>拖动环顾 · 点击仪表操作系统 · Esc 返回船外</p><div class="ship-deck-route"><label>下一站<select data-ship-deck-destination aria-label="驾驶席跃迁目的地">${destinations.map((d, i) => `<option value="${i}"${i === targetIndex ? ' selected' : ''}>${d.name}</option>`).join('')}</select></label><button data-ship-deck-launch disabled>等待系统就绪</button><small data-ship-region-kind></small><button class="ship-arrival-file" data-ship-arrival-file hidden></button></div><nav aria-label="驾驶席系统">${shipSystems.map((s) => `<button data-ship-select="${s.id}" aria-pressed="false"><small>${s.no}</small>${s.name}</button>`).join('')}</nav></div>
+  <div class="ship-deck-ui">
+        <header><span>WAYFARER / FLIGHT DECK</span><b>驾驶席</b><button data-ship-exit-deck>返回船外 · V</button></header>
+        <p>拖动环顾 · 点击仪表操作系统 · Esc 返回船外</p>
+        <div class="ship-deck-route"><label>下一站<select data-ship-deck-destination aria-label="驾驶席跃迁目的地">${destinations.map((d, i) => `<option value="${i}"${i === targetIndex ? ' selected' : ''}>${d.name}</option>`).join('')}</select></label><button data-ship-deck-launch disabled>等待系统就绪</button><small data-ship-region-kind></small><button class="ship-arrival-file" data-ship-arrival-file hidden></button></div>
+        <nav aria-label="驾驶席系统">${shipSystems.map((s) => `<button data-ship-select="${s.id}" aria-pressed="false"><small>${s.no}</small>${s.name}</button>`).join('')}</nav>
+      </div>
   <footer class="ship-command-bar"><span><b data-ship-progress>0 / 6</b> 部件已检查</span><div><button data-od-film-start>播放远航电影</button><button data-ship-library>档案终端</button><button data-od-jump="od-worlds">任务分区</button><button data-ship-pause>暂停动画</button><label class="ship-quality">画质<select data-ship-quality aria-label="飞船场景画质"><option value="auto">自动</option><option value="high">精细</option><option value="low">流畅</option></select></label></div><small>WAYFARER / OPERATIONS</small></footer>
   <div class="ship-warp-overlay" hidden><span data-ship-warp-phase>航线锁定</span><b data-ship-warp-target>月球静海</b><i></i><button data-ship-cancel>取消跃迁 · Esc</button></div>
  </div>`;

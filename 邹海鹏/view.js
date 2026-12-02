@@ -19,9 +19,14 @@ export function renderView(s) {
           ${renderOrbitControls(s)}
         </div>
         <aside class="console-telemetry" aria-label="太阳系概览">
-          <div class="solar-star-note"><span class="eyebrow">OUR STAR / 太阳</span><span class="solar-emblem" aria-hidden="true"></span><h2>一颗恒星，<br>八个行星世界。</h2><button class="primary" data-action="sun">打开太阳档案 ${arrow}</button></div>
+          <div class="solar-star-note">
+            <span class="eyebrow">OUR STAR / 太阳</span><span class="solar-emblem" aria-hidden="true"></span>
+            <h2>一颗恒星，<br>八个行星世界。</h2>
+            <button class="primary" data-action="sun">打开太阳档案 ${arrow}</button>
+          </div>
           <div class="solar-mass"><small>太阳占太阳系总质量</small><strong>99.86<span>%</span></strong></div>
-          <p class="console-disclaimer">轨道、尺寸与速度经过艺术化调整，用于认识结构，并非实时星历。</p><button class="text-button pbl-instrument-jump" data-instrument-jump="voyager-log">回看旅行者 2 号 ↓</button>
+          <p class="console-disclaimer">轨道、尺寸与速度经过艺术化调整，用于认识结构，并非实时星历。</p>
+          <button class="text-button pbl-instrument-jump" data-instrument-jump="voyager-log">回看旅行者 2 号 ↓</button>
         </aside>
       </div>
     </section>`;

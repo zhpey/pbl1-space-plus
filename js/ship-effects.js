@@ -1,7 +1,5 @@
 import * as THREE from 'three';
 
-// Small attitude-control nozzles react to actual camera-relative vessel turning.
-// All effects share the main scene clock and stop with the animation control.
 export function createShipEffects({ vessel, engines, materials }) {
   const group = new THREE.Group();
   group.name = 'wa-attitude-control';

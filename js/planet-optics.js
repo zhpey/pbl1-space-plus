@@ -23,7 +23,6 @@ export function createEarthAtmosphere(geometry, planet, light) {
    uniform vec3 uCenter, uSun;
    uniform float uRadius;
    void main(){
-    // Integrate a thin, exponentially thinning shell along the viewing ray.
     vec3 origin=(vWorld-uCenter)/uRadius;
     vec3 ray=normalize(vWorld-cameraPosition);
     float h=dot(origin,ray);
@@ -47,7 +46,6 @@ export function createEarthAtmosphere(geometry, planet, light) {
     gl_FragColor=vec4(inscatter*4.9*phase,1.);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
-    // Additive blending happens in the current render target's color space.
     gl_FragColor.rgb*=min(1.,length(inscatter)*23.);
    }`,
     })
@@ -65,7 +63,6 @@ export function createEarthAtmosphere(geometry, planet, light) {
   return atmosphere;
 }
 
-// Radii are in Saturn equatorial radii. Fine banding is illustrative.
 const ringProfile = `
  float rangeMask(float r,float lo,float hi,float s){
   return smoothstep(lo-s,lo+s,r)*(1.-smoothstep(hi-s,hi+s,r));
@@ -131,7 +128,6 @@ export function addSaturnRings(planet, surface, light) {
    void main(){
     vec4 band=ringProfile(length(vRing));
     vec3 p=(vWorld-uCenter)/uRadius;
-    // Ray toward the Sun, with the same polar flattening as the globe.
     vec3 q=p+uAxis*dot(p,uAxis)*.109;
     vec3 sun=normalize(uSun+uAxis*dot(uSun,uAxis)*.109);
     float along=dot(-q,sun);
@@ -143,7 +139,6 @@ export function addSaturnRings(planet, surface, light) {
     float phase=.83+.17*pow(.5+.5*dot(view,uSun),2.);
     float lit=mix(.33,.81,illuminated)+abs(incidence)*.33;
     float opacity=1.-exp(-band.a*1.8/max(.48,abs(elevation)));
-    // Soften the outermost strand when its projected width is subpixel.
     opacity*=1.-.68*smoothstep(2.322,2.332,length(vRing));
     gl_FragColor=vec4(band.rgb*lit*phase*mix(1.,.085,eclipse),opacity);
     #include <tonemapping_fragment>

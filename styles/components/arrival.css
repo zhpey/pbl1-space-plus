@@ -1,4 +1,3 @@
-/* Home observation mode. Keep the canvas visible behind the controls. */
 body[data-flight-mode='scene'] .od-chapter-kicker {
   gap: 10px;
   font-size: 11px;
@@ -91,7 +90,6 @@ body[data-odyssey-clean='true'][data-flight-mode='scene'] .ship-mode-switch {
   visibility: hidden;
 }
 
-/* A single, keyboard-accessible disclosure keeps the primary actions clear. */
 body[data-route='universe'][data-flight-mode='scene'] .od-key-hint {
   align-items: center;
   flex-wrap: wrap;
@@ -296,7 +294,6 @@ body:not([data-portal-renderer='webgl']) .od-key-hint .od-scene-options-panel [d
     min-height: 28px;
   }
 }
-/* Planet observation uses the same scene as the station, with a compact lesson panel. */
 body[data-flight-mode='scene'] .od-key-hint .od-observation-launch {
   display: inline-flex;
   align-items: center;
@@ -531,7 +528,6 @@ body[data-portal-renderer='fallback'] .observation-fallback-note {
   }
 }
 
-/* Keep the lesson readable without tinting the model or the telescope crop. */
 body[data-od-observation] .od-orbital-tag {
   visibility: hidden;
 }

@@ -66,9 +66,6 @@ function upgrade(node) {
   for (const image of node.querySelectorAll?.('img') || []) upgradeImage(image);
 }
 
-// Prepare rendered markup while detached. If src is first connected and only
-// then replaced with srcset by MutationObserver, browsers may download both
-// the full JPEG and the responsive AVIF/WebP candidate.
 export function prepareResponsiveImages(root) {
   upgrade(root);
 }

@@ -22,7 +22,26 @@ export function planetReading(s) {
       ['卫星世界', profile.moons],
       ['我们怎样探索它', profile.mission],
     ]
-  )}<div class="reading-callout"><span class="eyebrow">一个值得追问的问题</span><h3>${profile.question}</h3><p>${profile.answer}</p></div></section><section class="comparison-section">${heading('WORLDS SIDE BY SIDE', '把两个世界放在一起。', '选择任意两颗行星，比较尺度、时间与环境。行星温度的参考层不同，请结合类别阅读。')}<div class="compare-controls"><label>第一颗行星<select data-action="compare" data-value="compareA">${options(a.id)}</select></label><button class="discovery-icon" data-action="compare-swap" aria-label="交换两颗行星" title="交换两颗行星">↔</button><label>第二颗行星<select data-action="compare" data-value="compareB">${options(b.id)}</select></label></div>${renderSizeComparison(a, b)}<div class="table-scroll"><table class="comparison-table"><caption>${a.name}与${b.name}的近似数据对比</caption><thead><tr><th scope="col">指标</th><th scope="col">${a.name}</th><th scope="col">${b.name}</th></tr></thead><tbody>${[
+  )}<div class="reading-callout"><span class="eyebrow">一个值得追问的问题</span><h3>${profile.question}</h3>
+        <p>${profile.answer}</p>
+      </div>
+    </section>
+    <section class="comparison-section">${heading('WORLDS SIDE BY SIDE', '把两个世界放在一起。', '选择任意两颗行星，比较尺度、时间与环境。行星温度的参考层不同，请结合类别阅读。')}<div class="compare-controls"><label>第一颗行星<select data-action="compare" data-value="compareA">${options(a.id)}</select></label><button
+          class="discovery-icon"
+          data-action="compare-swap"
+          aria-label="交换两颗行星"
+          title="交换两颗行星"
+        >↔</button><label>第二颗行星<select data-action="compare" data-value="compareB">${options(b.id)}</select></label></div>${renderSizeComparison(a, b)}<div class="table-scroll">
+        <table class="comparison-table">
+          <caption>${a.name}与${b.name}的近似数据对比</caption>
+          <thead>
+            <tr>
+              <th scope="col">指标</th>
+              <th scope="col">${a.name}</th>
+              <th scope="col">${b.name}</th>
+            </tr>
+          </thead>
+          <tbody>${[
     ['类型', a.type, b.type],
     ['平均半径', a.radius + ' km', b.radius + ' km'],
     ['平均日心距离', a.distance + ' AU', b.distance + ' AU'],
@@ -33,5 +52,14 @@ export function planetReading(s) {
     .map((row) => `<tr><th scope="row">${row[0]}</th><td>${row[1]}</td><td>${row[2]}</td></tr>`)
     .join(
       ''
-    )}</tbody></table></div><p class="comparison-insight" role="status">${b.name}的平均半径约为${a.name}的 <strong>${ratio} 倍</strong>。距离、体积与大气环境共同塑造不同的行星世界。</p><p class="reading-footnote">地球、金星、火星等温度主要是地表参考值；巨行星常引用云层附近的温度，因此不能把这列简单视为同一高度的测量。<a href="https://science.nasa.gov/solar-system/planets/" target="_blank" rel="noopener noreferrer">NASA 行星资料 ↗</a></p></section>`;
+    )}</tbody>
+        </table>
+      </div>
+      <p class="comparison-insight" role="status">${b.name}的平均半径约为${a.name}的 <strong>${ratio} 倍</strong>。距离、体积与大气环境共同塑造不同的行星世界。</p>
+      <p class="reading-footnote">地球、金星、火星等温度主要是地表参考值；巨行星常引用云层附近的温度，因此不能把这列简单视为同一高度的测量。<a
+          href="https://science.nasa.gov/solar-system/planets/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >NASA 行星资料 ↗</a></p>
+    </section>`;
 }

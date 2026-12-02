@@ -1,6 +1,5 @@
 @use './design-system' as ds;
 
-/* Reading, observation and navigation. The spacecraft keeps its own layout. */
 :root {
   --interface-paper: #{ds.$color-paper};
   --interface-muted: #{ds.$color-muted};
@@ -50,7 +49,6 @@ html {
   @include ds.focus-ring(ds.$color-focus, 5px);
 }
 
-/* A readable masthead and a directory that works on small screens. */
 .od-topbar .od-header-nav {
   gap: clamp(20px, 2.6vw, 40px);
 }
@@ -170,7 +168,6 @@ html {
   padding-top: 20px;
 }
 
-/* Quiet data at the edge of the scene, with clear room for the planet. */
 body[data-flight-mode='scene'] .od-hero-copy {
   top: 22%;
 }
@@ -249,7 +246,6 @@ body[data-flight-mode='scene'] .od-facts > button {
   padding: 13px 0;
 }
 
-/* A route index connects the opening scene to the science chapters. */
 .interface-arrival {
   display: grid;
   grid-template-columns: minmax(170px, 0.68fr) minmax(0, 2.32fr);
@@ -372,7 +368,6 @@ body[data-flight-mode='scene'] .od-facts > button {
   margin-left: auto;
 }
 
-/* A map is legible without taking a second screen before its controls. */
 .cosmos-chart {
   grid-template-columns: minmax(0, 1fr) 285px;
   border: 1px solid var(--interface-edge);
@@ -482,7 +477,6 @@ body[data-flight-mode='scene'] .od-facts > button {
   }
 }
 
-/* Small, attributed photographs distinguish files without filling the page. */
 .od-file-row {
   position: relative;
   grid-template-columns: 23px 74px minmax(0, 1fr);
@@ -727,7 +721,6 @@ body[data-flight-mode='scene'] .od-facts > button {
   }
 }
 
-/* An exhibition lead with a bounded image, then five compact encounters. */
 body[data-route='observatory'] .image-exhibition {
   background: linear-gradient(110deg, #08101bec, #0b1420c9);
 }
@@ -867,7 +860,6 @@ body[data-route='observatory'] .image-exhibition {
   .od-atlas-stage {
     height: 590px;
   }
-  /* Keep atlas captions close to their bodies on tablet-width maps. */
   .od-atlas-stage .od-atlas-node > .od-sphere {
     margin-bottom: 0;
   }
@@ -1255,7 +1247,6 @@ body[data-route='observatory'] .image-exhibition {
   }
 }
 
-/* 01. A shared palette and readable type for the journey and member pages. */
 :root {
   --interface-ink: #080f19;
   --interface-paper: #e4edf3;
@@ -1286,7 +1277,6 @@ body[data-route='observatory'] .image-exhibition {
   color: #fff;
 }
 
-/* 02. The same navigation language, including a usable touch target. */
 .topbar:not(.od-topbar) .header-nav a {
   font-size: 12px;
   letter-spacing: 0.06em;
@@ -1316,10 +1306,6 @@ body[data-route='observatory'] .image-exhibition {
   min-width: 36px;
 }
 
-/* 02b. At tablet zoom levels the old vertical directory covered the reading room.
-   Switch it to the same compact rail used on phones before the content becomes
-   narrower than the rail itself. This keeps headings, filters and article copy
-   on one shared alignment line. */
 @media (min-width: 760px) and (max-width: 1100px) {
   body:not([data-route='universe']) .topbar:not(.od-topbar) {
     margin-inline: 20px;
@@ -1389,8 +1375,6 @@ body[data-route='observatory'] .image-exhibition {
   }
 }
 
-/* The member pages already have a persistent side directory. At tablet widths,
-   hide the duplicate header links so the brand and actions keep their rhythm. */
 @media (min-width: 761px) and (max-width: 900px) {
   .topbar:not(.od-topbar) {
     margin-inline: 20px;
@@ -1410,8 +1394,6 @@ body[data-route='observatory'] .image-exhibition {
   }
 }
 
-/* Keep the shared member masthead stable before flexbox has enough room for the
-   full brand lockup. The odyssey masthead owns a different layout and is excluded. */
 @media (max-width: 382px) {
   .topbar:not(.od-topbar) {
     margin-inline: 12px;
@@ -1442,7 +1424,6 @@ body[data-route='observatory'] .image-exhibition {
     gap: 6px;
   }
 }
-/* 03. A directory that tells you where you are. */
 .interface-directory nav button[aria-current='location'] {
   background: #b7d4ed0d;
 }
@@ -1458,7 +1439,6 @@ body[data-route='observatory'] .image-exhibition {
   transition: background 0.18s;
 }
 
-/* 04. A quiet sense of position during the long home-page journey. */
 .interface-progress {
   position: fixed;
   z-index: 55;
@@ -1510,7 +1490,6 @@ body:is([data-space-film='true'], [data-odyssey-dialog='true']) .interface-retur
   display: none;
 }
 
-/* 05. Hover and keyboard focus share the same restrained visual response. */
 .od-file-row:focus-within {
   background: linear-gradient(90deg, #b4d1eb08, transparent);
 }
@@ -1565,7 +1544,6 @@ body:is([data-space-film='true'], [data-odyssey-dialog='true']) .interface-retur
   }
 }
 
-/* 06. Keep the moving sky behind the text rather than inside every line. */
 .sky-workbench .atlas-copy {
   background: linear-gradient(135deg, #102033ed, #0a1320ed);
 }
@@ -1595,7 +1573,6 @@ body:is([data-space-film='true'], [data-odyssey-dialog='true']) .interface-retur
   background: linear-gradient(135deg, #122136ed, #09121fe8);
 }
 
-/* 07. A compact sky catalogue gives the stars room on a phone. */
 .sky-workbench .atlas-catalogue .tab {
   font-size: 12px;
   color: #b6c9d9;
@@ -1617,7 +1594,6 @@ body:is([data-space-film='true'], [data-odyssey-dialog='true']) .interface-retur
   max-width: 100%;
 }
 
-/* 08. The question index behaves like an instrument selector. */
 .cosmic-editorial .editorial-index {
   flex-wrap: nowrap;
   overflow-x: auto;
@@ -1634,7 +1610,6 @@ body:is([data-space-film='true'], [data-odyssey-dialog='true']) .interface-retur
 .cosmic-editorial .editorial-index .tab.active {
   border-bottom: 1px solid #d1c3eb;
 }
-/* Tablet widths need a second row for the full theory index; do not hide its last topics in a horizontal strip. */
 @media (min-width: 761px) and (max-width: 900px) {
   .cosmic-editorial .editorial-index {
     flex-wrap: wrap;
@@ -1660,7 +1635,6 @@ body:is([data-space-film='true'], [data-odyssey-dialog='true']) .interface-retur
   padding: 7px 10px;
 }
 
-/* 09. Planet selectors read as a single navigation instrument. */
 body:not([data-route='universe']) .planet-dock {
   border-top-color: #b4cce033;
 }
@@ -1698,7 +1672,6 @@ body:not([data-route='universe']) .planet-dock {
   line-height: 1.9;
 }
 
-/* 10. The letter remains a scene, with a direct way into reading. */
 .interface-letter-entry {
   display: inline-flex;
   align-items: center;
@@ -1841,7 +1814,6 @@ body:not([data-route='universe']) .planet-dock {
   }
 }
 
-/* 11. Gallery captions stay separate from the image rather than covering it. */
 .interface-gallery-note {
   display: flex;
   justify-content: space-between;
@@ -1870,7 +1842,6 @@ body:not([data-route='universe']) .planet-dock {
   font-size: 11px;
 }
 
-/* 12. A query can be cleared without losing the chosen archive category. */
 .od-search {
   gap: 12px;
 }
@@ -1900,7 +1871,6 @@ body:not([data-route='universe']) .planet-dock {
   background: #b4d2ee0a;
 }
 
-/* 13. A remembered reading preference, scoped to the full article readers. */
 .interface-reading-settings {
   display: flex;
   align-items: center;
@@ -1939,7 +1909,6 @@ html[data-interface-reading='comfortable']
   font-size: 24px;
 }
 
-/* 14. Short displays, long titles and touch devices retain room to operate. */
 .interface-directory {
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -2040,7 +2009,6 @@ html[data-interface-reading='comfortable']
   }
 }
 
-/* 15. Every new response is event-driven; no ambient animation loop is added. */
 @include ds.reduced-motion {
   .side-nav a,
   .interface-directory nav button,

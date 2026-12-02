@@ -17,16 +17,33 @@ const details = {
 
 function disk(planet, maxRadius) {
   const percent = (radius(planet) / maxRadius) * 100;
-  return `<div class="scale-world"><div class="scale-well" aria-hidden="true"><span style="--disk:${percent.toFixed(3)}%;--planet-ink:${planet.color}"></span></div><strong>${planet.name}</strong><small>${diameter(planet)} km</small></div>`;
+  return `<div class="scale-world">
+    <div class="scale-well" aria-hidden="true">
+      <span style="--disk:${percent.toFixed(3)}%;--planet-ink:${planet.color}"></span>
+    </div>
+    <strong>${planet.name}</strong><small>${diameter(planet)} km</small>
+  </div>`;
 }
 
 export function renderScaleReading(planet) {
   const maxRadius = Math.max(radius(earth), radius(planet));
   const ratio = radius(planet) / radius(earth);
   return `<div class="scale-disks">${disk(earth, maxRadius)}${disk(planet, maxRadius)}</div>
-    <dl class="scale-measures"><div><dt>直径 / 地球</dt><dd>${ratio.toFixed(2)} 倍</dd></div><div><dt>体积 / 地球（球体近似）</dt><dd>${Number((ratio ** 3).toPrecision(3)).toLocaleString('zh-CN')} 倍</dd></div></dl>
+    <dl class="scale-measures">
+    <div>
+      <dt>直径 / 地球</dt>
+      <dd>${ratio.toFixed(2)} 倍</dd>
+    </div>
+    <div>
+      <dt>体积 / 地球（球体近似）</dt>
+      <dd>${Number((ratio ** 3).toPrecision(3)).toLocaleString('zh-CN')} 倍</dd>
+    </div>
+  </dl>
     <p class="instrument-note">${details[planet.id]}</p>
-    <details class="instrument-detail"><summary>这个倍数怎么来的？</summary><p>直径比 = ${diameter(planet)} ÷ ${diameter(earth)}。把行星近似成球体时，体积比 = 直径比的三次方。</p></details>`;
+    <details class="instrument-detail">
+    <summary>这个倍数怎么来的？</summary>
+    <p>直径比 = ${diameter(planet)} ÷ ${diameter(earth)}。把行星近似成球体时，体积比 = 直径比的三次方。</p>
+  </details>`;
 }
 
 let currentPlanetId;
@@ -37,9 +54,16 @@ export function renderScaleLab(planetId) {
   currentPlanetId = planetId;
   const planet = planets.find((item) => item.id === comparisonPlanetId) || earth;
   return `<section class="pbl-instrument scale-lab" id="planet-scale" aria-labelledby="scale-title">
-    <header><div><span class="instrument-kicker">PLANETARY SCALE</span><h2 id="scale-title">把行星放在同一把尺上</h2></div><label class="instrument-select">与地球比较<select data-scale-target>${planets.map((item) => `<option value="${item.id}" ${item === planet ? 'selected' : ''}>${item.name}</option>`).join('')}</select></label></header>
+    <header>
+      <div>
+        <span class="instrument-kicker">PLANETARY SCALE</span>
+        <h2 id="scale-title">把行星放在同一把尺上</h2>
+      </div>
+      <label class="instrument-select">与地球比较<select data-scale-target>${planets.map((item) => `<option value="${item.id}" ${item === planet ? 'selected' : ''}>${item.name}</option>`).join('')}</select></label>
+    </header>
     <div data-scale-reading aria-live="polite">${renderScaleReading(planet)}</div>
-    <footer>两枚圆盘按同一比例绘制。换一组时会重新取景。圆盘直径取天体平均直径。 <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" target="_blank" rel="noopener">NASA 行星数据 ↗</a></footer>
+    <footer>两枚圆盘按同一比例绘制。换一组时会重新取景。圆盘直径取天体平均直径。 <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" target="_blank" rel="noopener">NASA 行星数据 ↗</a>
+    </footer>
   </section>`;
 }
 

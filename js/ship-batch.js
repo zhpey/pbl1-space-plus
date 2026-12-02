@@ -1,8 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
-// Merge only immobile, unnamed armor boxes directly on the hull.
-// Articulated modules, picking IDs and diagnostic object names stay intact.
 export function batchStaticHull(vessel) {
   const groups = new Map();
   for (const object of [...vessel.children]) {

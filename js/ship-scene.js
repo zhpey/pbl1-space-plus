@@ -15,7 +15,6 @@ import { createShipGuidance } from './ship-guidance.js';
 import { createFlightState, stepFlight, assistFlightInput } from './flight-physics.js';
 import { createFlightField } from './flight-field.js';
 
-// Original fictional spacecraft. Each selectable assembly is actual scene geometry.
 export function createShipScene({ scene, camera, makePlanet, invalidate, renderer, mainLight }) {
   const root = new THREE.Group();
   root.name = 'ship-operations';
@@ -324,7 +323,6 @@ export function createShipScene({ scene, camera, makePlanet, invalidate, rendere
     for (let j = 0; j < 3; j++)
       box(vessel, 0.095, 0.055, 0.07, materials.orange, [side * 0.59, 0.434, -0.8 + j * 0.8]);
   }
-  // Layered armor, inset flank panels and instanced fasteners break up the flat deck.
   shell(
     vessel,
     [
@@ -411,7 +409,6 @@ export function createShipScene({ scene, camera, makePlanet, invalidate, rendere
       [side * 2.14, 0.18, 1.72]
     );
   }
-  // Articulated flight deck and a local holographic navigation display.
   bridge.position.set(0, 0.38, -1.95);
   box(bridge, 1.12, 0.25, 1.25, materials.dark, [0, 0.1, 0]);
   const canopy = new THREE.Group();
@@ -468,7 +465,6 @@ export function createShipScene({ scene, camera, makePlanet, invalidate, rendere
   for (const radius of [0.16, 0.34, 0.53])
     ring(holo, radius, 0.007, hologramMaterial, [0, 0, 0], [Math.PI / 2, 0, 0]);
   mesh(holo, new THREE.SphereGeometry(0.06, 12, 8), materials.light, [0.15, 0.02, 0.24]);
-  // Two independently detailed engines. Nozzles and actual plume geometry are visible.
   const plumes = [],
     halos = [],
     engineCores = [],
@@ -556,7 +552,6 @@ export function createShipScene({ scene, camera, makePlanet, invalidate, rendere
     engineLights.push(spill);
     box(pod, 0.065, 0.75, 0.8, materials.hull, [side * 0.35, 0.58, 0.35], [0, 0, side * -0.3]);
   }
-  // Hinged photovoltaic wings: the hinge moves, rather than swapping pictures.
   const wings = [];
   for (const side of [-1, 1]) {
     const hinge = new THREE.Group();
@@ -573,7 +568,6 @@ export function createShipScene({ scene, camera, makePlanet, invalidate, rendere
       box(hinge, 0.025, 0.025, 1.72, materials.silver, [x, 0.06, 0]);
     }
   }
-  // Directional dish and a visible scanning wave.
   radar.position.set(0.33, 0.39, 0.9);
   tube(radar, 0.065, 0.065, 0.75, materials.silver, [0, 0.34, 0], [0, 0, 0]);
   const antenna = new THREE.Group();
@@ -602,7 +596,6 @@ export function createShipScene({ scene, camera, makePlanet, invalidate, rendere
   );
   radar.add(scan);
   scan.rotation.x = -Math.PI / 2;
-  // Extending optical payload and split protective shutters.
   lab.position.set(-0.76, 0.12, -1.15);
   tube(lab, 0.25, 0.25, 1.03, materials.hull, [0, 0, 0]);
   ring(lab, 0.257, 0.025, materials.silver, [0, 0, -0.43]);
@@ -620,7 +613,6 @@ export function createShipScene({ scene, camera, makePlanet, invalidate, rendere
     const o = box(lab, 0.26, 0.14, 0.65, materials.hull, [side * 0.14, 0.16, -0.43]);
     shutters.push({ o, side });
   }
-  // Rear cargo hatch and a probe that leaves the bay, then returns.
   bay.position.set(0, -0.04, 2.8);
   box(bay, 1, 0.08, 0.95, materials.dark, [0, -0.32, 0]);
   box(bay, 1, 0.08, 0.95, materials.dark, [0, 0.32, 0]);
@@ -651,7 +643,6 @@ export function createShipScene({ scene, camera, makePlanet, invalidate, rendere
   }
   const probeMast = box(probe, 0.02, 0.33, 0.02, materials.silver, [0.1, 0.25, 0]);
   probeMast.name = 'wa-probe-mast';
-  // Low-density stars continue through the viewport; warp gives them real velocity.
   const detail = createShipDetail({
     vessel,
     modules,
@@ -764,7 +755,6 @@ export function createShipScene({ scene, camera, makePlanet, invalidate, rendere
     let p = first.object;
     while (p && !p.userData.shipPart) p = p.parent;
     if (p) return p.userData.shipPart;
-    // Hull armor belongs to the nearest compartment too: there are no dead panels.
     const local = vessel.worldToLocal(first.point.clone());
     return Object.keys(anchorPoints).reduce((a, b) =>
       local.distanceToSquared(anchorPoints[a]) < local.distanceToSquared(anchorPoints[b]) ? a : b
@@ -1166,8 +1156,6 @@ export function createShipScene({ scene, camera, makePlanet, invalidate, rendere
     aim.copy(focus);
     camera.lookAt(aim);
     camera.updateMatrixWorld(true);
-    // Place the vessel in its layout box using camera axes, including document scroll.
-    // A world-Y scroll offset is incorrect with this oblique camera.
     const worldPerPixel = (tangent * cameraPosition.distanceTo(focus)) / canvasRect.height;
     const offsetX = viewport.left + viewport.width / 2 - canvasRect.left - canvasRect.width / 2;
     const offsetY = canvasRect.top + canvasRect.height / 2 - viewport.top - viewport.height / 2;

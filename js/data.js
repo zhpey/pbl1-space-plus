@@ -1,4 +1,3 @@
-// Public data facade; content is maintained in the five member folders.
 export const routes = [
   { id: 'universe', name: '星空地图', en: 'STAR MAP', icon: '✦' },
   { id: 'explore', name: '行星漫游', en: 'EXPLORER', icon: '◉' },

@@ -23,8 +23,6 @@ export function crossedFlightGate(previous, current, gate) {
   return Math.hypot(x, y) <= gate.radius - 0.35;
 }
 
-// Steering moves across the flight corridor. Attitude follows the controls visually,
-// so releasing them levels the ship and never leaves thrust pointing off course.
 export function assistFlightInput(state, input, gate) {
   if (!input.thrust || input.brake || input.yaw || input.pitch || !gate) return input;
   const { position } = state;

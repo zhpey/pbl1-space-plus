@@ -1,4 +1,3 @@
-// Guided preflight uses the scene clock. It never schedules background timers.
 export function createShipGuidance({ step, state }) {
   const systems = ['bridge', 'engine', 'power', 'radar', 'lab', 'bay'];
   let running = false,

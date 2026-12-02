@@ -20,8 +20,17 @@ export function renderView(s) {
       <div class="star-map" tabindex="-1">
         <span class="map-label">${c.en}</span>
         <svg viewBox="0 0 330 350" role="img" aria-label="${c.name}简化星图">
-          <defs><pattern id="atlas-reference-grid" width="33" height="35" patternUnits="userSpaceOnUse"><path d="M33 0H0V35" fill="none" stroke="currentColor"/></pattern></defs>
-          <rect class="atlas-reference-grid" width="330" height="350" fill="url(#atlas-reference-grid)" aria-hidden="true"/>
+          <defs>
+            <pattern id="atlas-reference-grid" width="33" height="35" patternUnits="userSpaceOnUse">
+              <path d="M33 0H0V35" fill="none" stroke="currentColor"/>
+            </pattern>
+          </defs>
+          <rect
+            class="atlas-reference-grid"
+            width="330"
+            height="350"
+            fill="url(#atlas-reference-grid)"
+            aria-hidden="true"/>
           <g class="atlas-figure">
             ${c.lines.map(([a, b]) => `<line x1="${c.stars[a][0]}" y1="${c.stars[a][1]}" x2="${c.stars[b][0]}" y2="${c.stars[b][1]}"/>`).join('')}
             ${c.stars.map(([x, y, r], index) => `<circle data-map-star="${index}" class="${isFinderStar(c.id, index) ? 'finder-highlight' : ''}" cx="${x}" cy="${y}" r="${r}"/>`).join('')}
@@ -36,7 +45,9 @@ export function renderView(s) {
         <span class="atlas-season">${c.season}</span>
         <p>${c.desc}</p>
         <p class="science-note">${c.note}</p>
-        <div class="buttons"><button class="text-button" data-action="zodiac">星座与十二星座的区别 <span>↗</span></button></div>
+        <div class="buttons">
+          <button class="text-button" data-action="zodiac">星座与十二星座的区别 <span>↗</span></button>
+        </div>
       </aside>
     </div>
     ${renderFinder(c.id)}

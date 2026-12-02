@@ -1,5 +1,4 @@
 @import url('./cinematic.css');
-/* Full-viewport cinematic entrance. The planets themselves live in WebGL. */
 body[data-route='universe'] .topbar {
   position: absolute;
   inset: 0 0 auto;

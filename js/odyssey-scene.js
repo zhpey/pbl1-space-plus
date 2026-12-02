@@ -12,8 +12,6 @@ import {
   createBlackHole,
 } from './odyssey-optics.js';
 
-// One scene, one WebGL context. Distances and camera paths are composed for
-// storytelling; the astronomical source imagery is kept separate from them.
 export function createOdysseyScene({ scene, camera, makePlanet, invalidate, mainLight, renderer }) {
   const root = new THREE.Group();
   root.name = 'odyssey';
@@ -384,8 +382,6 @@ export function createOdysseyScene({ scene, camera, makePlanet, invalidate, main
       apply(i);
       document.body.style.setProperty('--od-flight', '0');
     } else {
-      // Warm the destination during departure. An early change only redirects
-      // the existing flight, so repeated clicks don't restart the camera move.
       getStage(i);
       if (flight && !flight.switched) {
         flight.index = i;
@@ -539,8 +535,6 @@ export function createOdysseyScene({ scene, camera, makePlanet, invalidate, main
     if (flight) {
       if (moving) flight.time += Math.min(wallDelta, 0.12);
       const progress = Math.min(1, flight.time / flightDuration);
-      // Keep the star streaks bright across the cut, then let the incoming
-      // view settle after the streaks have faded.
       const { lerp, smootherstep } = THREE.MathUtils;
       const handoff = smootherstep(progress, 0.37, 0.64);
       const departure = smootherstep(progress, 0, 0.43) * (1 - handoff);
@@ -662,7 +656,6 @@ export function createOdysseyScene({ scene, camera, makePlanet, invalidate, main
           equator.rotation.set(0.54 + Math.sin(t * 0.19) * 0.06 * free, 0, 0);
           mainLight.position.set(-1, -0.17, 0.57).lerp(saturnObservationLight, observationBlend);
           if (observationBlend > 0) {
-            // Set elevation relative to the actual line of sight, including on mobile.
             saturnView.copy(camera.position).sub(planet.position).sub(current.position).normalize();
             saturnUp
               .copy(worldUp)
@@ -839,7 +832,7 @@ export function createOdysseyScene({ scene, camera, makePlanet, invalidate, main
       reduced.removeEventListener('change', reducedChange);
       root.removeFromParent();
       root.traverse((o) => {
-        if (!o.isMesh && !o.isPoints && !o.isLine) return; // Shared sphere geometry belongs to the universe renderer.
+        if (!o.isMesh && !o.isPoints && !o.isLine) return;
         if (o.geometry?.type !== 'SphereGeometry') o.geometry?.dispose();
         for (const m of [].concat(o.material || [])) m.dispose();
       });

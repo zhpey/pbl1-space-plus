@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 import { createShipInstruments } from './ship-instruments.js';
 
-// A real 3D cabin around the viewing position, sharing the external scene.
 export function createShipFlightDeck({ root, camera, environment }) {
   const group = new THREE.Group();
   group.name = 'wa-flight-deck-view';

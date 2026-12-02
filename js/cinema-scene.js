@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 
-// An opt-in camera performance. It owns no renderer and never changes routes.
 export function createCinemaDirector({ camera, bodies, invalidate }) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let performance = null,

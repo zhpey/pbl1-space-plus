@@ -48,7 +48,12 @@ function renderFrames() {
   );
   if (view === 'original') {
     const frame = frames[0];
-    return `<figure class="webb-panorama"><img src="${odysseyAsset(frame.image)}" alt="${frame.alt}" width="${frame.width}" height="${frame.height}" loading="lazy" decoding="async"><figcaption><strong>宇宙悬崖</strong><span>船底座 · NGC 3324</span></figcaption></figure>
+    return `<figure class="webb-panorama">
+      <img src="${odysseyAsset(frame.image)}" alt="${frame.alt}" width="${frame.width}" height="${frame.height}" loading="lazy" decoding="async">
+      <figcaption>
+        <strong>宇宙悬崖</strong><span>船底座 · NGC 3324</span>
+      </figcaption>
+    </figure>
       <div class="webb-credits"><span>查看原图</span>${credits.join('')}</div>`;
   }
   const images = frames.map(
@@ -57,8 +62,18 @@ function renderFrames() {
   );
   const marker = '<span class="webb-marker" aria-hidden="true"></span>';
   if (view === 'split') {
-    return `<figure class="webb-overlay"><div class="webb-frame" data-detail="true">${images[1]}${images[0]}<span class="webb-divider" aria-hidden="true"></span>${marker}</div><figcaption>${credits[0]}${credits[1]}</figcaption></figure>
-      <label class="webb-slider">拖动分界线比较<input type="range" min="0" max="100" value="${split}" data-webb-split aria-label="分界线左侧近红外画面比例" aria-valuetext="${split}% 近红外"></label>`;
+    return `<figure class="webb-overlay">
+      <div class="webb-frame" data-detail="true">${images[1]}${images[0]}<span class="webb-divider" aria-hidden="true"></span>${marker}</div>
+      <figcaption>${credits[0]}${credits[1]}</figcaption>
+    </figure>
+      <label class="webb-slider">拖动分界线比较<input
+        type="range"
+        min="0"
+        max="100"
+        value="${split}"
+        data-webb-split
+        aria-label="分界线左侧近红外画面比例"
+        aria-valuetext="${split}% 近红外"></label>`;
   }
   return images
     .map(
