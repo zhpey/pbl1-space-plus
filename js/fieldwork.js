@@ -40,7 +40,7 @@ export function renderWaveComparison(s) {
             <p class="field-credit">NASA, ESA/Hubble and the Hubble Heritage Team</p>${source('https://esahubble.org/images/heic1501a/', '可见光观测档案')}</figcaption>
         </figure>
   <figure>
-          <div class="wave-image"><img src="${assetRoot}${band.image}" width="1200" height="1123" alt="${band.alt}" loading="lazy"></div>
+          <div class="wave-image"><img src="${band.image}" width="1200" height="1123" alt="${band.alt}" loading="lazy"></div>
           <figcaption><span class="eyebrow">${band.instrument}</span><h3>${band.question}</h3>
             <p>${band.body}</p>
             <p class="field-credit">${band.credit}</p>${source(band.url, '当前影像观测档案')}</figcaption>

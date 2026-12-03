@@ -1,0 +1,180 @@
+.member-observation {
+  --observation-accent: #e9c49e;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(18px, 4vw, 48px);
+  width: min(1120px, calc(100% - 64px));
+  margin: clamp(42px, 7vw, 90px) auto;
+  padding: clamp(20px, 4vw, 46px);
+  border: 1px solid #9caab934;
+  background: #111923;
+  color: #f1f4f6;
+  pointer-events: auto;
+}
+
+.member-observation-copy,
+.member-observation-image {
+  min-width: 0;
+}
+
+.member-observation h2 {
+  max-width: 20ch;
+  margin: 0 0 13px;
+  font-size: clamp(1.45rem, 3vw, 2.55rem);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.member-observation p {
+  margin: 0;
+  color: #d2d9df;
+  font-size: 0.93rem;
+  line-height: 1.8;
+}
+
+.member-observation p.member-observation-task {
+  margin: 16px 0;
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--observation-accent);
+  color: var(--observation-accent);
+}
+
+.member-observation-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+
+.member-observation-links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 4px;
+  color: var(--observation-accent);
+  font-size: 0.85rem;
+  text-decoration-line: underline;
+  text-underline-offset: 4px;
+}
+
+.member-observation-image {
+  margin: 0;
+}
+
+.member-observation-image a {
+  display: block;
+}
+
+.member-observation-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #0a1018;
+}
+
+.member-observation-image figcaption {
+  margin-top: 7px;
+  color: #a8b4c2;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.member-observation--explore {
+  --observation-accent: #ffbc91;
+  border-top: 3px solid #d9926b;
+  background: linear-gradient(135deg, #2e211b, #15181c 76%);
+}
+
+.member-observation--solar {
+  --observation-accent: #f5d280;
+  grid-template-columns: minmax(0, 1fr);
+  background-color: #0a1925;
+  background-image:
+    repeating-linear-gradient(0deg, #84b4cb11 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(90deg, #84b4cb11 0 1px, transparent 1px 26px);
+}
+
+.member-observation--solar .member-observation-copy {
+  max-width: 70ch;
+  padding-inline-start: 14px;
+  border-inline-start: 3px solid #f5d280;
+}
+
+.member-observation--solar .member-observation-image {
+  grid-row: 1;
+}
+
+.member-observation--solar .member-observation-image img {
+  aspect-ratio: auto;
+  max-height: 330px;
+  object-fit: contain;
+}
+
+.member-observation--atlas {
+  --observation-accent: #b4e7d3;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 25% 30%, #173638, #09151e 73%);
+}
+
+.member-observation--atlas .member-observation-image {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.member-observation--atlas .member-observation-image img {
+  border-radius: 16px;
+}
+
+.member-observation--unknown {
+  --observation-accent: #624591;
+  align-items: stretch;
+  gap: 24px;
+  background: #ebe6f0;
+  color: #282138;
+}
+
+.member-observation--unknown .member-observation-copy {
+  align-self: center;
+}
+
+.member-observation--unknown p,
+.member-observation--unknown figcaption {
+  color: #483e55;
+}
+
+.member-observation--unknown .member-observation-image img {
+  aspect-ratio: 1;
+}
+
+.member-observation--observatory {
+  --observation-accent: #c3dcff;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  background: #10141e;
+}
+
+.member-observation--observatory .member-observation-image img {
+  aspect-ratio: 4 / 5;
+  max-height: 510px;
+  object-fit: contain;
+}
+
+@media (max-width: 720px) {
+  .member-observation {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    width: calc(100% - 28px);
+  }
+
+  .member-observation--solar .member-observation-image,
+  .member-observation--atlas .member-observation-image {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .member-observation--observatory .member-observation-image img {
+    max-height: 380px;
+  }
+}

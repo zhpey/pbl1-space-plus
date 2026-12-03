@@ -102,6 +102,9 @@
   color: #f3f6fa;
   font-size: 0.96rem;
 }
+.lesson-inquiries {
+  background: #101a26;
+}
 .lesson-layout {
   display: grid;
   grid-template-columns: minmax(230px, 0.76fr) minmax(0, 1.75fr);
@@ -231,6 +234,50 @@
   border-left: 3px solid var(--lesson-accent);
   border-radius: 5px;
   background: #14202e;
+}
+.lesson-experiment {
+  display: grid;
+  gap: 9px;
+  margin: 22px 0;
+  padding: clamp(14px, 3vw, 24px);
+  border: 1px solid #91abc659;
+  border-radius: 8px;
+  background: #111b27;
+}
+.lesson-experiment h4,
+.lesson-experiment p {
+  margin: 0;
+}
+.lesson-experiment p {
+  font-size: 0.88rem;
+}
+.lesson-experiment label,
+.lesson-experiment-result {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 5px 12px;
+  color: #d8e4ef;
+  font-size: 0.9rem;
+}
+.lesson-experiment label {
+  margin-top: 8px;
+}
+.lesson-experiment input,
+.lesson-experiment progress {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--lesson-accent);
+  margin: 0;
+}
+.lesson-experiment input {
+  min-height: 30px;
+  cursor: pointer;
+}
+.lesson-experiment output {
+  color: var(--lesson-accent);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
 }
 .lesson-exercise .reading-disclosure {
   margin: 10px 0 0;

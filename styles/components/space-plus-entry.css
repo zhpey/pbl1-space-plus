@@ -1,0 +1,47 @@
+.od-space-plus {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(215px, 0.72fr);
+  align-items: center;
+  gap: clamp(18px, 5vw, 72px);
+  padding: clamp(22px, 4vw, 48px);
+  border: 1px solid #9ac5cb40;
+  background: radial-gradient(ellipse at 80% 110%, #233d44, transparent 64%), #111b26;
+  pointer-events: auto;
+}
+.od-space-plus h2 {
+  margin: 0 0 12px;
+  font-size: clamp(24px, 4vw, 46px);
+}
+.od-space-plus p {
+  max-width: 38ch;
+  margin: 0;
+  color: #b4c5cc;
+  line-height: 1.85;
+}
+.od-space-plus nav {
+  display: grid;
+  gap: 5px;
+}
+.od-space-plus nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 8px 2px;
+  border-bottom: 1px solid #a8c4cb39;
+  color: #e4eeee;
+}
+.od-space-plus nav a:hover {
+  color: #aee0d5;
+}
+.od-space-journey {
+  background: radial-gradient(ellipse at 80% 110%, #34314c, transparent 64%), #151c2c;
+}
+.od-space-journey nav a:hover {
+  color: #dec9ff;
+}
+@media (max-width: 660px) {
+  .od-space-plus {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

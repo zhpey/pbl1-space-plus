@@ -4,6 +4,7 @@ import { assetRoot, photoRoot } from './assets.js';
 import { imageCredits, odysseyAsset } from './odyssey-data.js';
 import { photos, routes } from './data.js';
 import { renderReadingDetails } from './reading-details.js';
+import { lessonExperiments } from './lesson-experiments.js';
 
 const siteRoot = new URL('..', assetRoot);
 const savedViews = new Map();
@@ -80,6 +81,7 @@ function renderArticle(route, lesson) {
     ${renderFigure(lesson.id)}
     ${lesson.paragraphs.map((text, index) => `<section class="lesson-paragraph"><h4>${sectionLabels[route][index]}</h4><p>${escape(text)}</p></section>`).join('')}
     ${lesson.table ? renderTable(lesson.table) : ''}
+    ${lessonExperiments[lesson.id] ? renderExperiment(lesson.id, lessonExperiments[lesson.id]) : ''}
     <div class="lesson-exercise"><h4>试着回答</h4><p>${escape(lesson.question)}</p>${renderReadingDetails(`lesson-${lesson.id}`, '查看解析', `<p>${escape(lesson.answer)}</p>`)}</div>
     <div class="lesson-paper-links" aria-label="资料与延伸阅读"><a href="${escape(sourceUrl)}" ${external}>${escape(sourceName)} ↗</a><a href="#${escape(lesson.related)}" data-lesson-scene>回到场景 · ${escape(related.name)} ↑</a><a href="${escape(lessonUrl(route, lesson.id))}">此篇的直达链接 ↗</a></div>
     ${
@@ -105,6 +107,33 @@ function renderTable([caption, headers, rows]) {
     <thead><tr>${headers.map((header) => `<th scope="col">${escape(header)}</th>`).join('')}</tr></thead>
     <tbody>${rows.map(([label, ...values]) => `<tr><th scope="row">${escape(label)}</th>${values.map((value) => `<td>${escape(value)}</td>`).join('')}</tr>`).join('')}</tbody>
   </table>`;
+}
+
+const experimentNumber = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 });
+
+function readout(value, unit) {
+  return [experimentNumber.format(value), unit].filter(Boolean).join(' ');
+}
+
+function renderExperiment(id, experiment) {
+  const result = experiment.compute(experiment.initial);
+  return `<section class="lesson-experiment" data-lesson-experiment="${id}" aria-labelledby="experiment-title-${id}">
+    <h4 id="experiment-title-${id}">动手计算</h4>
+    <p>${escape(experiment.assumption)}</p>
+    <label for="lesson-input-${id}">
+      <span>${escape(experiment.label)}</span>
+      <span data-experiment-value>${escape(readout(experiment.initial, experiment.unit))}</span>
+    </label>
+    <input id="lesson-input-${id}" type="range" min="${experiment.min}" max="${experiment.max}"
+      step="${experiment.step}" value="${experiment.initial}"
+      aria-valuetext="${escape(readout(experiment.initial, experiment.unit))}" data-experiment-input>
+    <div class="lesson-experiment-result">
+      <span>${escape(experiment.result)}</span>
+      <output for="lesson-input-${id}">${escape(readout(result, experiment.resultUnit))}</output>
+    </div>
+    <progress max="${experiment.maxResult}" value="${result}" aria-hidden="true"></progress>
+    ${experiment.detail ? `<p data-experiment-detail>${escape(experiment.detail(experiment.initial))}</p>` : ''}
+  </section>`;
 }
 
 function updateList(section, collection, view) {
@@ -147,6 +176,8 @@ export function renderLessonCollection(route) {
   const lesson = collection.entries.find((entry) => entry.id === view.id);
   const groups = [...new Set(collection.entries.map((entry) => entry.group))];
   const featured = collection.entries.find((entry) => entry.id === collection.featured);
+  const inquiries = collection.entries.filter((entry) => entry.group === '数据探究');
+  const firstExperiment = inquiries.find((entry) => lessonExperiments[entry.id]);
   return `<section
       id="science-lessons"
       class="lesson-room lesson-room--${route}"
@@ -164,6 +195,7 @@ export function renderLessonCollection(route) {
       <ol>${collection.guide.map(([id, title]) => `<li><button type="button" data-open-lesson="${id}">${escape(title)}<span aria-hidden="true">↗</span></button></li>`).join('')}</ol>
     </nav>
     ${featured && !collection.guide.some(([id]) => id === featured.id) ? `<button type="button" class="lesson-featured" data-open-lesson="${featured.id}"><span>重点专题</span><strong>${escape(featured.title)}</strong><span aria-hidden="true">↓</span></button>` : ''}
+    ${firstExperiment ? `<button type="button" class="lesson-featured lesson-inquiries" data-open-lesson="${firstExperiment.id}" data-open-inquiries><span>数据探究</span><strong>浏览 ${inquiries.length} 个案例与计算练习</strong><span aria-hidden="true">↓</span></button>` : ''}
     <div class="lesson-layout">
       <div class="lesson-index"><label class="lesson-search">搜索专题<input type="search" data-lesson-search placeholder="关键词或主题" value="${escape(view.query)}"></label>
         <label class="lesson-filter">主题<select data-lesson-filter><option value="">全部主题</option>${groups.map((group) => `<option${group === view.group ? ' selected' : ''}>${escape(group)}</option>`).join('')}</select></label>
@@ -203,6 +235,23 @@ export function setupLessonReader(app) {
     updateList(section, collection, view);
   }
 
+  function updateExperiment(event) {
+    const input = event.target.closest('[data-experiment-input]');
+    if (!input) return;
+    const section = input.closest('[data-lesson-experiment]');
+    const experiment = lessonExperiments[section.dataset.lessonExperiment];
+    const value = input.valueAsNumber;
+    const result = experiment.compute(value);
+    const inputText = readout(value, experiment.unit);
+    input.setAttribute('aria-valuetext', inputText);
+    section.querySelector('[data-experiment-value]').textContent = inputText;
+    section.querySelector('output').textContent = readout(result, experiment.resultUnit);
+    section.querySelector('progress').value = result;
+    if (experiment.detail) {
+      section.querySelector('[data-experiment-detail]').textContent = experiment.detail(value);
+    }
+  }
+
   function emphasizeInstrumentResult(instrument, resultSelector) {
     if (motion.matches) return;
     if (pendingFeedback.has(instrument)) cancelAnimationFrame(pendingFeedback.get(instrument));
@@ -232,6 +281,7 @@ export function setupLessonReader(app) {
     activeFeedback.clear();
   });
   app.addEventListener('input', update);
+  app.addEventListener('input', updateExperiment);
   app.addEventListener('change', update);
   app.addEventListener('change', (event) => {
     const scale = event.target.closest('[data-scale-target]');
@@ -260,12 +310,18 @@ export function setupLessonReader(app) {
     if (!lesson) return;
     const view = savedViews.get(route);
     const reader = section.querySelector('[data-lesson-reader]');
+    if (button.hasAttribute('data-open-inquiries')) {
+      view.group = '数据探究';
+      view.query = '';
+      section.querySelector('[data-lesson-filter]').value = view.group;
+      section.querySelector('[data-lesson-search]').value = '';
+    }
     if (view.id !== lesson.id) {
       view.id = lesson.id;
       reader.innerHTML = renderArticle(route, lesson);
       reader.firstElementChild.classList.add('lesson-paper-entering');
-      updateList(section, collection, view);
     }
+    updateList(section, collection, view);
     showHeading(reader.querySelector('#lesson-title'), true);
   });
   return {

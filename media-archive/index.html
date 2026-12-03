@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#091018" />
+    <meta name="description" content="浏览太空+扩展影像与航天视频档案，查看高清素材、来源和署名。" />
+    <title>观测档案扩展库 · 太空+</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="archive.css" />
+    <script type="module" src="archive.js"></script>
+  </head>
+  <body>
+    <main class="archive-shell">
+      <header class="archive-header">
+        <a class="archive-brand" href="../">太空<sup>+</sup><span>SPACE PLUS</span></a>
+        <a class="back-link" href="../訾舒然/">返回影像与故事 <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <section class="archive-intro" aria-labelledby="archive-title">
+        <h1 id="archive-title">观测档案</h1>
+        <p class="intro-copy">浏览行星、星云、星系与航天任务影像。打开档案即可查看高清图、任务视频及原始出处。</p>
+        <div class="archive-stats" aria-live="polite">
+          <div><strong id="record-count">—</strong><span>条本地档案</span></div>
+          <div><strong id="archive-size">—</strong><span>站内影像与视频</span></div>
+        </div>
+      </section>
+
+      <section class="archive-browser" aria-labelledby="browser-title">
+        <div class="browser-heading">
+          <h2 id="browser-title">浏览档案</h2>
+          <label class="search-box">
+            <span class="visually-hidden">搜索标题、说明或署名</span>
+            <input id="search" type="search" placeholder="搜索天体、任务或仪器" autocomplete="off" />
+            <span aria-hidden="true">⌕</span>
+          </label>
+        </div>
+
+        <div class="filters" role="group" aria-label="媒体类型">
+          <button class="filter-button is-active" type="button" data-kind="all" aria-pressed="true">全部</button>
+          <button class="filter-button" type="button" data-kind="image" aria-pressed="false">影像</button>
+          <button class="filter-button" type="button" data-kind="video" aria-pressed="false">视频</button>
+          <label class="category-select">
+            <span>图集</span>
+            <select id="collection-filter">
+              <option value="all">全部图集</option>
+              <option value="deep-sky">深空高清图集</option>
+              <option value="solar-system">太阳系高清图集</option>
+              <option value="general">基础档案</option>
+            </select>
+          </label>
+          <label class="category-select">
+            <span>主题</span>
+            <select id="category-filter" aria-label="按主题筛选">
+              <option value="all">所有主题</option>
+            </select>
+          </label>
+          <span id="visible-count" class="visible-count" role="status"></span>
+        </div>
+
+        <div id="archive-grid" class="archive-grid" aria-busy="true">
+          <p class="loading-message">正在整理观测记录…</p>
+        </div>
+        <button id="show-more" class="filter-button show-more" type="button" hidden>查看更多档案</button>
+      </section>
+    </main>
+
+    <dialog id="asset-dialog" class="asset-dialog" aria-labelledby="dialog-title">
+      <button class="dialog-close" type="button" aria-label="关闭档案">×</button>
+      <div id="dialog-content"></div>
+    </dialog>
+  </body>
+</html>

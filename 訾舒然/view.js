@@ -1,8 +1,9 @@
-import { photos, chapters } from './data.js';
+import { chapters } from './data.js';
 import { planets } from '../js/data.js';
 import { photoRoot } from '../js/assets.js';
 import { visiblePhotos, renderDiscoveryLink } from '../js/discovery.js';
 const arrow = '<span aria-hidden="true">↗</span>';
+const archivePage = new URL('../media-archive/', import.meta.url).href;
 const tab = (action, id, label, selected) =>
   `<button class="tab ${selected ? 'active' : ''}" data-action="${action}" data-value="${id}" aria-pressed="${selected}">${label}</button>`;
 export function renderView(s) {
@@ -13,7 +14,11 @@ export function renderView(s) {
           <div class="eyebrow">深空影像展</div>
           <h1 class="page-title" id="page-title">光走了很久，才抵达这里。</h1>
           <p class="intro">从恒星诞生的尘埃云，到数百万光年外的星系。</p>
-          <a class="gallery-story-link" href="#story">阅读原创星际来信 →</a> <button class="text-button pbl-instrument-jump" data-instrument-jump="webb-compare">走近韦伯星云 ↓</button>
+          <div class="gallery-actions">
+            <a class="gallery-story-link" href="#story">阅读原创星际来信 →</a>
+            <a class="gallery-archive-link" href="${archivePage}">打开观测档案扩展库 ↗</a>
+            <button class="text-button pbl-instrument-jump" data-instrument-jump="webb-compare">走近韦伯星云 ↓</button>
+          </div>
         </div>
         <div class="photo-filters" aria-label="影像分类">${[
       ['all', '全部'],

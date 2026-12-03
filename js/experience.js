@@ -49,7 +49,7 @@ function archiveView() {
 }
 function bandView() {
   const b = waveBands.find((b) => b.id === selectedBand);
-  return `<figure><img src="${picture(b.image)}" alt="${b.alt}" loading="lazy" width="1200" height="900"><figcaption>${b.instrument}<span>${b.bands}</span></figcaption></figure><div class="band-copy"><span class="eyebrow">PILLARS OF CREATION</span><h3>${b.question}</h3><p>${b.body}</p><div class="band-explanation"><span>读懂颜色</span><p>${b.color}</p></div><small>${b.date}</small><p class="band-credit">${b.credit}</p><a class="experience-source" href="${b.url}" target="_blank" rel="noopener noreferrer">查看观测与图像说明 ↗</a></div>`;
+  return `<figure><img src="${b.image}" alt="${b.alt}" loading="lazy" width="1200" height="900"><figcaption>${b.instrument}<span>${b.bands}</span></figcaption></figure><div class="band-copy"><span class="eyebrow">PILLARS OF CREATION</span><h3>${b.question}</h3><p>${b.body}</p><div class="band-explanation"><span>读懂颜色</span><p>${b.color}</p></div><small>${b.date}</small><p class="band-credit">${b.credit}</p><a class="experience-source" href="${b.url}" target="_blank" rel="noopener noreferrer">查看观测与图像说明 ↗</a></div>`;
 }
 
 export function renderSpaceExperience() {

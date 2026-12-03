@@ -6,7 +6,7 @@ import { createOdysseyScene } from './odyssey-scene.js';
 import { createFilmPost } from './film-post.js';
 import { worlds } from './worlds.js';
 import { planets, chapters } from './data.js';
-import { assetRoot } from './assets.js';
+import { planetTextureAsset, planetTexturePath } from './assets.js';
 import { textureAssetUrl } from './shared/texture-assets.js';
 
 function createStaticStarfield() {
@@ -108,10 +108,7 @@ function createUniverseFallback(
       state = { ...state, ...next };
       const id = state.route === 'story' ? chapters[state.chapter]?.planet : state.planet;
       const planet = planets.find((item) => item.id === id) || planets[2];
-      const image =
-        planet.id === 'saturn'
-          ? assetRoot + 'odyssey/saturn-map.jpg'
-          : assetRoot + 'textures/' + planet.texture + '.jpg';
+      const image = planetTextureAsset(planet.texture, 960);
       fallback.style.backgroundImage = `url('${image}')`;
       syncFallback();
     },
@@ -241,7 +238,7 @@ export function createUniverse(canvas, callbacks = {}) {
     if (!textures.has(name)) {
       const url = textureUrl(name);
       textureUrls.set(name, url);
-      const earth = name === 'cinematic/earth-day';
+      const earth = name === 'odyssey/earth-day';
       const finish = () => {
         if (!disposed) {
           if (earth) delete canvas.dataset.earthTexturePending;
@@ -257,19 +254,7 @@ export function createUniverse(canvas, callbacks = {}) {
     return textures.get(name);
   }
   function textureUrl(name) {
-    const upgrade = {
-      'cinematic/earth-day': 'earth-day',
-      'cinematic/earth-night': 'earth-night',
-      jupiter: 'jupiter-map',
-      mars: 'mars-map',
-      moon: 'moon-map',
-      saturn: 'saturn-map',
-    }[name];
-    const path = upgrade
-      ? `odyssey/${upgrade}.jpg`
-      : name.startsWith('cinematic/')
-        ? `${name}.jpg`
-        : `textures/${name}.jpg`;
+    const path = name.startsWith('odyssey/') ? `${name}.jpg` : planetTexturePath(name);
     return textureAssetUrl(path);
   }
   const models = new Map();
@@ -290,7 +275,7 @@ export function createUniverse(canvas, callbacks = {}) {
   function makePlanet(p) {
     const g = new THREE.Group();
     const material = new THREE.MeshPhongMaterial({
-      map: texture(p.id === 'earth' ? 'cinematic/earth-day' : p.texture),
+      map: texture(p.id === 'earth' ? 'odyssey/earth-day' : p.texture),
       shininess: p.id === 'earth' ? 22 : 3,
       specular: new THREE.Color(p.id === 'earth' ? 0x263949 : 0x080808),
     });
@@ -308,7 +293,7 @@ export function createUniverse(canvas, callbacks = {}) {
         cloudOffset = { value: 0 };
       material.emissive.set('#ffc58d');
       material.emissiveIntensity = 0.85;
-      material.emissiveMap = texture('cinematic/earth-night');
+      material.emissiveMap = texture('odyssey/earth-night');
       material.onBeforeCompile = (shader) => {
         shader.uniforms.uEarthSun = sunView;
         shader.uniforms.uCloudOffset = cloudOffset;

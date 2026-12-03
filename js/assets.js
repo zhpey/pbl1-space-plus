@@ -8,5 +8,6 @@ const sharedPlanetMaps = {
   moon: 'odyssey/moon-map.jpg',
   saturn: 'odyssey/saturn-map.jpg',
 };
-export const planetTextureAsset = (name) =>
-  textureAssetUrl(sharedPlanetMaps[name] || `textures/${name}.jpg`, 480);
+export const planetTexturePath = (name) => sharedPlanetMaps[name] || `textures/${name}.jpg`;
+export const planetTextureAsset = (name, width = 480) =>
+  textureAssetUrl(planetTexturePath(name), width);

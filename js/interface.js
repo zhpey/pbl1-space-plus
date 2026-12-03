@@ -4,6 +4,8 @@ const sections = [
   ['od-hero', '序章', '向群星出发'],
   ['od-destinations', '星图', '选择下一个世界'],
   ['od-worlds', '专题', '走进五个主题世界'],
+  ['od-space-plus', '生命与异世界', '调查线索，登陆虚构行星'],
+  ['od-space-journey', '从宇宙起源到未来', '追溯宇宙，守护地球，规划未来任务'],
   ['exp-light-lab', '观测', '读懂光与颜色'],
   ['exp-signal', '信号', '把距离变成等待'],
   ['od-archive', '档案', '留住一个宇宙问题'],

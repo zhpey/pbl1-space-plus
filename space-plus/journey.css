@@ -1,0 +1,114 @@
+.space-journey {
+  --base: #0e141d;
+  --accent: #cde0f6;
+  background: var(--base);
+}
+
+.journey-cover {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: 26rem;
+  padding-block: 3rem 4.5rem;
+  overflow: clip;
+  background: #07090c;
+}
+
+.journey-heading h1 {
+  color: #f0f3f5;
+  font-size: 4.75rem;
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+.journey-heading > p {
+  max-width: 25em;
+  margin-top: 1.15rem;
+  color: #d3dae2;
+}
+
+.journey-cover-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.journey-cover-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 66% 40%;
+  filter: brightness(.86);
+  mask-image: linear-gradient(90deg, transparent 12%, #000 68%);
+}
+
+.journey-cover-photo figcaption {
+  position: absolute;
+  inset: auto 0 .65rem;
+  text-align: end;
+}
+
+.journey-cover-photo figcaption a {
+  display: inline-block;
+  padding: .3rem .6rem;
+  background: #07090ce8;
+}
+
+.journey-chapters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem;
+  margin-block: 1rem 2rem;
+}
+
+.journey-chapters a {
+  --chapter-accent: #dac7fc;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: .35rem;
+  padding: clamp(.65rem, 2.4vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--chapter-accent);
+  background: #17222f;
+  color: #edf2f6;
+  text-decoration: none;
+}
+
+.journey-chapters a:nth-child(2) { --chapter-accent: #a9ddbe; }
+.journey-chapters a:nth-child(3) { --chapter-accent: #a8c9ef; }
+
+.journey-chapters a:hover {
+  border-color: var(--chapter-accent);
+  background: #223043;
+}
+
+.journey-chapters a::after {
+  grid-column: 2;
+  grid-row: 1;
+  content: '↓' / '';
+  color: var(--chapter-accent);
+}
+
+.journey-chapters strong { font-size: 1.1rem; }
+
+.journey-chapters span {
+  grid-column: 1 / -1;
+  color: #b7c4d3;
+  font-size: .88rem;
+}
+
+@media (max-width: 650px) {
+  .journey-cover { min-height: 20rem; padding-block: 2rem 3.3rem; }
+  .journey-heading h1 { font-size: 2.65rem; }
+  .journey-heading > p { margin-top: .75rem; }
+  .journey-cover-photo img { mask-image: linear-gradient(105deg, transparent 5%, #0009 100%); }
+}
+
+@media (max-width: 440px) {
+  .journey-chapters { grid-template-columns: minmax(0, 1fr); }
+  .journey-chapters a { grid-template-columns: auto minmax(0, 1fr) auto; gap: .7rem; }
+  .journey-chapters a::after { grid-column: 3; }
+  .journey-chapters span { grid-column: 2; align-self: center; }
+}

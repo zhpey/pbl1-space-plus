@@ -106,36 +106,10 @@ const foundationalArticles = [
   image: new URL('../朱雷/images/' + a.image, import.meta.url).href,
 }));
 
-const diagramAsCover = new Set([
-  'solar-moonbase',
-  'image-color',
-  'image-archive',
-  'theory-evidence',
-  'theory-expansion',
-  'planet-impact',
-  'solar-station',
-  'solar-rocket',
-]);
 export const articles = [
   ...foundationalArticles.map((a) => ({
     ...a,
     sections: [...a.sections, ...(fieldnotes[a.id] || [])],
   })),
-  ...topics.map((t) => {
-    const original = foundationalArticles.find((a) => a.id === t.imageFrom);
-    const diagram = new URL('../朱雷/images/' + t.id + '.svg', import.meta.url).href;
-    const illustration = diagramAsCover.has(t.id);
-    return {
-      ...original,
-      ...t,
-      diagram: illustration ? null : diagram,
-      ...(illustration
-        ? {
-            image: diagram,
-            caption: t.title + '：原创概念关系示意图，非观测影像或工程图纸',
-            credit: 'SPACE PLUS / 原创教学示意',
-          }
-        : {}),
-    };
-  }),
+  ...topics.map((topic) => ({ ...topic, module: 'atlas' })),
 ];

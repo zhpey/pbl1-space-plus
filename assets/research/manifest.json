@@ -19,7 +19,7 @@
       "processing": "Resized proportionally to at most 1600 pixels; converted to JPEG. No cropping, recolouring or alignment."
     },
     {
-      "file": "pillars-infrared.jpg",
+      "file": "../../訾舒然/images/pillars.jpg",
       "source_page": "https://esahubble.org/images/heic1501b/",
       "download_url": "https://cdn.esahubble.org/archives/images/screen/heic1501b.jpg",
       "credit": "NASA, ESA/Hubble and the Hubble Heritage Team",
@@ -30,10 +30,10 @@
       ],
       "local_pixels": [
         1280,
-        1200
+        1199
       ],
-      "sha256": "720a1b946d2cbb7de23a3f71bff485a63036850164c5d19ce93b69d984992770",
-      "processing": "Resized proportionally to at most 1600 pixels; converted to JPEG. No cropping, recolouring or alignment."
+      "sha256": "4389ecf8575dac63a7aa44b31bdcc959b256d060c4c1d33ba9fc85ef40061123",
+      "processing": "Shared with the Hubble image in the member gallery."
     },
     {
       "file": "pillars-webb.jpg",

@@ -12,15 +12,13 @@
 | venus_surface.jpg | venusmap.jpg |
 | earth_daymap.jpg | earthmap1k.jpg |
 | earth_bump.jpg | earthbump1k.jpg |
-| earth_clouds.jpg | earthcloudmap.jpg |
-| earth_cloudmask.jpg | earthcloudmaptrans.jpg |
 | earth_cloudalpha.jpg | 本地将 earthcloudmaptrans.jpg 灰度反转，用作云层透明度 |
-| mars.jpg | marsmap1k.jpg |
-| jupiter.jpg | jupitermap.jpg |
+| 火星主纹理 | `odyssey/mars-map.jpg`（共享纹理） |
+| 木星主纹理 | `odyssey/jupiter-map.jpg`（共享纹理） |
 | 土星主纹理 | `odyssey/saturn-map.jpg`（共享纹理） |
 | uranus.jpg | uranusmap.jpg |
 | neptune.jpg | neptunemap.jpg |
-| moon.jpg | moonmap1k.jpg（预留素材） |
+| 月球主纹理 | `odyssey/moon-map.jpg`（共享纹理） |
 | sun.jpg | sunmap.jpg |
 
 纹理表现用于教学。金星纹理是云层下地表的可视化，海王星的传统深蓝纹理不等同于重新校准后的自然色。土星环由代码生成。
@@ -74,7 +72,7 @@ NASA 影像使用说明：<https://www.nasa.gov/nasa-brand-center/images-and-med
 | 本地文件 | 内容与来源 | 署名／说明 |
 | --- | --- | --- |
 | pillars-optical.jpg | [ESA/Hubble heic1501a](https://esahubble.org/images/heic1501a/) | NASA, ESA/Hubble and the Hubble Heritage Team；按比例转为 JPEG |
-| pillars-infrared.jpg | [ESA/Hubble heic1501b](https://esahubble.org/images/heic1501b/) | NASA, ESA/Hubble and the Hubble Heritage Team；按比例转为 JPEG |
+| ../訾舒然/images/pillars.jpg | [ESA/Hubble heic1501b](https://esahubble.org/images/heic1501b/) | NASA, ESA/Hubble and the Hubble Heritage Team；按比例转为 JPEG |
 | pillars-webb.jpg | [NASA Webb 创生之柱](https://science.nasa.gov/asset/webb/pillars-of-creation-nircam-and-miri-composite-image/) | NASA, ESA, CSA, STScI；含图像处理署名，颜色是多滤镜数据映射 |
 | sgra.jpg | [ESO / EHT 人马座 A*](https://www.eso.org/public/news/eso2208-eht-mw/) | EHT Collaboration；射电观测数据重建，不是普通光学照片 |
 | change6.jpg | [国家航天局：嫦娥六号月背影像](https://www.cnsa.gov.cn/n6758823/n6758842/c10543340/content.html) | 国家航天局；2024-06-04 发布，影像经鹊桥二号回传 |

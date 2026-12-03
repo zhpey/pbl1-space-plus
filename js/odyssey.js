@@ -59,6 +59,9 @@ const icon = `<svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
     <circle cx="37" cy="10" r="2" fill="currentColor" stroke="none"/></svg>`;
 const arrow = '<span aria-hidden="true">↗</span>';
 const sunrisePage = new URL('../sunrise.html', import.meta.url).href;
+const archivePage = new URL('../media-archive/', import.meta.url).href;
+const expansionPage = new URL('../space-plus/', import.meta.url).href;
+const journeyPage = new URL('../space-plus/journey.html', import.meta.url).href;
 const sceneTitles = {
   earth: ['向群星，', '出发。'],
   moon: ['月球。', '静寂之地'],
@@ -90,7 +93,7 @@ function command(action, extra = {}) {
 
 export function renderOdysseyHeader(s) {
   const audio = isSpaceAudioEnabled();
-  return `<header class="topbar od-topbar"><a class="brand od-brand" href="#universe" data-od-jump="od-hero" aria-label="太空加首页">${icon}<span><b>太空<sup>+</sup></b><small>SPACE PLUS</small></span></a><nav class="od-header-nav" aria-label="远航导航"><a href="#od-hero" data-od-jump="od-hero" class="active">宇宙序章</a><a href="#od-destinations" data-od-jump="od-destinations">航行星图</a><a href="#od-archive" data-od-jump="od-archive">档案终端</a><a href="#od-worlds" data-od-jump="od-worlds">探索篇章</a></nav>
+  return `<header class="topbar od-topbar"><a class="brand od-brand" href="#universe" data-od-jump="od-hero" aria-label="太空加首页">${icon}<span><b>太空<sup>+</sup></b><small>SPACE PLUS</small></span></a><nav class="od-header-nav" aria-label="远航导航"><a href="#od-hero" data-od-jump="od-hero" class="active">宇宙序章</a><a href="#od-destinations" data-od-jump="od-destinations">航行星图</a><a href="#od-archive" data-od-jump="od-archive">档案终端</a><a href="#od-worlds" data-od-jump="od-worlds">探索篇章</a><a href="${expansionPage}">生命与异世界</a><a href="${journeyPage}">从宇宙起源到未来</a></nav>
       <div class="od-header-actions"><span class="od-visit-counter"><i></i><b data-od-count>${visited.size}</b> / 08 已探索</span><button
           class="space-audio"
           data-space-audio
@@ -195,6 +198,22 @@ export function renderOdysseyHome(worlds) {
           </div>
           <p>五条导览路线 · ${lessonTotal} 篇科普专题</p>
         </header>${renderWorldPortals(worlds)}</section>
+ <section id="od-space-plus" class="od-section od-space-plus" aria-labelledby="od-space-plus-title">
+    <div><h2 id="od-space-plus-title">生命与异世界</h2><p>调查外星生命的线索，登陆受提瓦特启发的虚构行星，或自己在网页里寻找一颗凌星的行星。</p></div>
+    <nav aria-label="生命与异世界">
+      <a href="${expansionPage}#life">外星生命搜寻 <span aria-hidden="true">↗</span></a>
+      <a href="${expansionPage}#fiction">三境星远征 <span aria-hidden="true">↗</span></a>
+      <a href="${expansionPage}#labs">动手实验 <span aria-hidden="true">↗</span></a>
+    </nav>
+ </section>
+ <section id="od-space-journey" class="od-section od-space-plus od-space-journey" aria-labelledby="od-space-journey-title">
+    <div><h2 id="od-space-journey-title">从宇宙起源到未来</h2><p>顺着宇宙的时间轴读观测证据，看看卫星如何帮我们守护地球，再试着为一次太空任务做决策。</p></div>
+    <nav aria-label="从宇宙起源到未来">
+      <a href="${journeyPage}#origins">宇宙起源 <span aria-hidden="true">↗</span></a>
+      <a href="${journeyPage}#earth">守护地球 <span aria-hidden="true">↗</span></a>
+      <a href="${journeyPage}#future">探索未来 <span aria-hidden="true">↗</span></a>
+    </nav>
+ </section>
  ${renderImageControls()}
  <section class="pbl-instrument od-distance-note" aria-labelledby="od-distance-title">
         <header>
@@ -227,7 +246,8 @@ export function renderOdysseyHome(worlds) {
           <div><span class="od-eyebrow"><i></i> 03 / BEYOND THE BEAUTIFUL</span><h2>档案终端</h2>
           </div>
           <div>
-            <p>不止于惊叹，更想知道为什么。<br>16 份航行档案，连接真实影像背后的科学。</p><button data-od-sources class="od-inline-source">资料核验 / NASA · ESA · ESO ↗</button></div>
+            <p>16 份航行档案，连接真实影像背后的科学。</p>
+            <div class="od-archive-links"><a class="od-inline-source" href="${archivePage}">观测档案扩展库 ↗</a><button data-od-sources class="od-inline-source">资料核验 / NASA · ESA · ESO ↗</button></div></div>
         </header>${renderArchiveFeature()}<div class="exp-curiosity"><span>从一个问题开始</span><button data-exp-query="引力透镜">光为什么会弯曲？ ↗</button><button data-exp-query="海洋">哪里还可能有海洋？ ↗</button><button data-exp-surprise>替我选一份档案 ＋</button></div>
         <div class="od-archive-toolbar">
           <div class="od-archive-tabs" role="group" aria-label="筛选科学档案">${['全部', '行星', '观测', '宇宙', '探索', '已收藏'].map((c) => `<button data-od-category="${c}" aria-pressed="${c === category}">${c}</button>`).join('')}</div><label class="od-search"><span>⌕</span><input type="search" placeholder="寻找一个宇宙问题" value="${escape(query)}" aria-label="搜索深空档案"><kbd>/</kbd></label></div>

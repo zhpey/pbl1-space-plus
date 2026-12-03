@@ -25,8 +25,10 @@ import { bindFinder } from '../朱雷/star-finder.js';
 import { renderEvidence, bindEvidence } from '../滕紫涵/evidence.js';
 import { renderWebbCompare, bindWebbCompare } from '../訾舒然/webb-compare.js';
 import { setupInterface } from './interface.js';
-import { renderLessonCollection, setupLessonReader } from './lesson-reader.js';
+import { lessonUrl, renderLessonCollection, setupLessonReader } from './lesson-reader.js';
 import { lessonCollections } from './lesson-data.js';
+import { renderMemberObservation } from './member-observations.js';
+import { setupMemberGallery } from './member-gallery.js';
 import { enableLazyImages, prepareResponsiveImages } from './shared/image-loading.js';
 const stylesheet = document.querySelector('[data-site-style]');
 if (stylesheet?.media === 'print' && !stylesheet.dataset.failed) {
@@ -52,6 +54,7 @@ const app = document.querySelector('#app');
 enableLazyImages(app);
 const controller = createController();
 const lessonReader = setupLessonReader(app);
+const memberGallery = setupMemberGallery(app);
 const experience = setupSpaceExperience();
 const cinema = setupCinematicPresentation();
 const odyssey = setupOdysseyExperience();
@@ -98,7 +101,7 @@ function renderObservingInstrument(state) {
 function renderLessonEntry(route) {
   const collection = lessonCollections[route];
   if (!collection) return '';
-  return `<aside class="lesson-entry" style="--lesson-accent:${collection.accent}"><a href="#science-lessons" data-instrument-jump="science-lessons"><strong>${collection.title}</strong><span>${collection.entries.length} 篇专题与练习 ↓</span></a></aside>`;
+  return `<aside class="lesson-entry" style="--lesson-accent:${collection.accent}"><a href="#science-lessons" data-instrument-jump="science-lessons"><strong>${collection.title}</strong><span>${collection.entries.length} 篇专题与练习 ↓</span></a><a href="#member-gallery" data-instrument-jump="member-gallery"><strong>观测图集</strong><span>浏览本栏观测案例 ↓</span></a></aside>`;
 }
 function render() {
   const state = controller.state;
@@ -108,7 +111,7 @@ function render() {
   const markup =
     renderHeader(state) +
     renderSidebar(state) +
-    `<main id="page-content" tabindex="-1">${renderContent(state)}${renderLessonEntry(state.route)}${renderDock(state)}${renderObservingInstrument(state)}${renderReadingEntry(state)}${renderLessonCollection(state.route)}${renderFieldGuide(state.route)}${renderLearning(state)}${renderNextChapter(state.route)}</main>` +
+    `<main id="page-content" tabindex="-1">${renderContent(state)}${renderLessonEntry(state.route)}${renderDock(state)}${renderObservingInstrument(state)}${renderMemberObservation(state.route, lessonUrl)}${memberGallery.render(state.route)}${renderReadingEntry(state)}${renderLessonCollection(state.route)}${renderFieldGuide(state.route)}${renderLearning(state)}${renderNextChapter(state.route)}</main>` +
     renderControls(state) +
     renderFooter(state) +
     `<div class="dialog-host ${state.dialog ? '' : 'hidden'}">${renderDialog(state)}</div>`;

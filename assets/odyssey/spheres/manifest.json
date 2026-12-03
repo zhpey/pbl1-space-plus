@@ -12,7 +12,7 @@
   },
   {
     "file": "jupiter.jpg",
-    "derived_from": "textures/jupiter.jpg",
+    "derived_from": "jupitermap.jpg",
     "source": "https://planetpixelemporium.com/planets.html",
     "distribution": "https://github.com/jeromeetienne/threex.planets/tree/master/images",
     "credit": "Planet Pixel Emporium / original project texture collection",
@@ -23,7 +23,7 @@
   },
   {
     "file": "mars.jpg",
-    "derived_from": "textures/mars.jpg",
+    "derived_from": "marsmap1k.jpg",
     "source": "https://planetpixelemporium.com/planets.html",
     "distribution": "https://github.com/jeromeetienne/threex.planets/tree/master/images",
     "credit": "Planet Pixel Emporium / original project texture collection",
@@ -34,7 +34,7 @@
   },
   {
     "file": "moon.jpg",
-    "derived_from": "textures/moon.jpg",
+    "derived_from": "moonmap1k.jpg",
     "source": "https://planetpixelemporium.com/planets.html",
     "distribution": "https://github.com/jeromeetienne/threex.planets/tree/master/images",
     "credit": "Planet Pixel Emporium / original project texture collection",

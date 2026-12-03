@@ -20,7 +20,14 @@ const escape = (value) =>
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
   );
 const searchable = (a) =>
-  [a.title, a.lead, a.category, ...a.sections.map((s) => s.title + ' ' + s.text)]
+  [
+    a.title,
+    a.lead,
+    a.category,
+    ...a.sections.map((s) => s.title + ' ' + s.text),
+    a.conceptNotes?.title,
+    ...(a.conceptNotes?.entries.flat() || []),
+  ]
     .join(' ')
     .toLocaleLowerCase();
 const matches = (a, q) => searchable(a).includes(q.trim().toLocaleLowerCase());
@@ -75,22 +82,52 @@ export function findArticle(id) {
   return localArticles.find((a) => a.id === id);
 }
 
+function renderConceptNotes({ title, entries }) {
+  return `<aside class="article-concept-notes" aria-labelledby="article-concept-title">
+    <h3 id="article-concept-title">${escape(title)}</h3>
+    <dl>${entries.map(([term, description]) => `<div>
+      <dt>${escape(term)}</dt>
+      <dd>${escape(description)}</dd>
+    </div>`).join('')}</dl>
+  </aside>`;
+}
+
 export function renderArticle(a) {
-  const siblings = collections[a.module],
-    index = siblings.indexOf(a);
-  return `<div class="article-meta">${a.category || '基础科普'} · 约 ${minutes(a)} 分钟 · ${a.sections.length} 个阅读小节</div><p class="article-lead">${a.lead}</p><figure class="article-figure"><img src="${a.image}" alt="${a.caption}" decoding="async"><figcaption>${a.caption}<span>Credit: ${a.credit}</span></figcaption></figure><div class="article-body">${a.sections
-    .map(
-      (section, i) =>
-        `<section><span class="reading-number">${String(i + 1).padStart(2, '0')}</span><h3>${section.title}</h3>${section.text
-          .split('\n')
-          .filter(Boolean)
-          .map((p) => `<p>${p}</p>`)
-          .join(
-            ''
-          )}</section>${a.diagram && i === 2 ? `<figure class="article-figure concept-figure"><img src="${a.diagram}" alt="${a.title}：概念关系示意图" loading="lazy"><figcaption>原创概念图 · 用于梳理阅读线索，不代表天体比例、实际观测或工程图纸。<span>Credit: SPACE PLUS / 成员专题制作</span></figcaption>
-            </figure>` : ''}`
-    )
-    .join(
-      ''
-    )}</div>${a.task ? `<aside class="article-task"><span class="eyebrow">YOUR TURN / 小组探究</span><h3>把知识变成一次行动</h3><p>${a.task}</p></aside>` : ''}<footer class="article-sources"><p>资料依据：${a.source}</p><p>本文为中文科普整理与原创教学设计，数值为近似参考值。示意图、观测影像与艺术想象的区别见图注。</p>${a.sourceUrl ? `<details><summary>查看原始档案与出处</summary><a href="${a.sourceUrl}" target="_blank" rel="noopener noreferrer">原始资料（可选外部查证）→</a></details>` : ''}</footer><nav class="article-pagination" aria-label="继续阅读专题">${index > 0 ? `<button data-action="article" data-value="${siblings[index - 1].id}">← 上一篇</button>` : '<span></span>'}${index < siblings.length - 1 ? `<button data-action="article" data-value="${siblings[index + 1].id}">下一篇 →</button>` : '<span>本组专题已读到最后一篇</span>'}</nav>`;
+  const siblings = collections[a.module];
+  const index = siblings.indexOf(a);
+  const figure = a.image
+    ? `<figure class="article-figure">
+      <img src="${escape(a.image)}" alt="${escape(a.caption)}" decoding="async">
+      <figcaption>${escape(a.caption)}<span>Credit: ${escape(a.credit)}</span></figcaption>
+    </figure>`
+    : '';
+  const sections = a.sections.map((section, index) => {
+    const paragraphs = section.text
+      .split('\n')
+      .filter(Boolean)
+      .map((text) => `<p>${escape(text)}</p>`)
+      .join('');
+    return `<section>
+      <span class="reading-number">${String(index + 1).padStart(2, '0')}</span>
+      <h3>${escape(section.title)}</h3>
+      ${paragraphs}
+    </section>`;
+  });
+  if (a.conceptNotes) sections.splice(3, 0, renderConceptNotes(a.conceptNotes));
+
+  return `<div class="article-meta">${a.category || '基础科普'} · 约 ${minutes(a)} 分钟 · ${a.sections.length} 个阅读小节</div>
+    <p class="article-lead">${escape(a.lead)}</p>
+    ${figure}
+    <div class="article-body">${sections.join('')}</div>
+    ${a.task ? `<aside class="article-task"><span class="eyebrow">YOUR TURN / 小组探究</span><h3>把知识变成一次行动</h3><p>${escape(a.task)}</p></aside>` : ''}
+    <footer class="article-sources">
+      <p>资料依据：${escape(a.source)}</p>
+      <p>本文为中文科普整理与原创教学设计，数值为近似参考值。${figure ? '图片性质见图注。' : ''}</p>
+      ${a.sourceUrl ? `<details><summary>查看原始档案与出处</summary><a href="${escape(a.sourceUrl)}" target="_blank" rel="noopener noreferrer">原始资料（可选外部查证）→</a></details>` : ''}
+      ${a.imageSourceUrl ? `<p><a href="${escape(a.imageSourceUrl)}" target="_blank" rel="noopener noreferrer">影像原始档案 ↗</a></p>` : ''}
+    </footer>
+    <nav class="article-pagination" aria-label="继续阅读专题">
+      ${index > 0 ? `<button data-action="article" data-value="${siblings[index - 1].id}">← 上一篇</button>` : '<span></span>'}
+      ${index < siblings.length - 1 ? `<button data-action="article" data-value="${siblings[index + 1].id}">下一篇 →</button>` : '<span>本组专题已读到最后一篇</span>'}
+    </nav>`;
 }

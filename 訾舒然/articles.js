@@ -32,12 +32,11 @@ const foundationalArticles = [
     id: 'image-webb',
     title: '韦布与哈勃，谁看得更远？',
     lead: '两者的研究重点与波段不同，“谁更先进”无法概括全部差别。把观测互相对照，往往比单独比较照片更有价值。',
-    image: 'webb.jpg',
-    sharedImage: true,
+    image: 'webb-telescope.jpg',
     sections: [
       {
         title: '为什么韦布重视红外',
-        text: '宇宙膨胀会使遥远天体的光红移，红外观测适合研究部分早期星系；它也有助于研究尘埃遮挡区域和较冷天体。韦布的分段主镜、遮阳板及低温工作环境，共同服务于这些观测目标。',
+        text: '宇宙膨胀会使遥远天体的光红移，红外观测适合研究部分早期星系；它也有助于研究尘埃遮挡区域和较冷天体。韦布的分段主镜、遮阳板及低温工作环境，共同服务于这些观测目标。地面揭幕照片里能看到主镜由六边形镜片组成。入轨展开之后，研究人员还要微调每一面镜片，使它们合成一面有效的主镜。',
       },
       {
         title: 'L2附近有什么作用',
@@ -49,9 +48,10 @@ const foundationalArticles = [
       },
     ],
     source: 'NASA James Webb Space Telescope / Hubble',
-    caption: '艺术概念图 · 韦伯望远镜的金色分段主镜与多层遮阳板',
-    credit: 'NASA / GSFC / CIL',
+    caption: '2016 年地面实拍 · 韦布望远镜分段主镜揭幕',
+    credit: 'NASA / GSFC / Bill Hrybyk · NASA 档案 GSFC_20161102_2016-21507_012',
     sourceUrl: 'https://science.nasa.gov/mission/webb/',
+    imageSourceUrl: 'https://images.nasa.gov/details/GSFC_20161102_2016-21507_012',
     module: 'observatory',
   },
   {
@@ -112,36 +112,10 @@ const foundationalArticles = [
     : new URL('../訾舒然/images/' + a.image, import.meta.url).href,
 }));
 
-const diagramAsCover = new Set([
-  'solar-moonbase',
-  'image-color',
-  'image-archive',
-  'theory-evidence',
-  'theory-expansion',
-  'planet-impact',
-  'solar-station',
-  'solar-rocket',
-]);
 export const articles = [
   ...foundationalArticles.map((a) => ({
     ...a,
     sections: [...a.sections, ...(fieldnotes[a.id] || [])],
   })),
-  ...topics.map((t) => {
-    const original = foundationalArticles.find((a) => a.id === t.imageFrom);
-    const diagram = new URL('../訾舒然/images/' + t.id + '.svg', import.meta.url).href;
-    const illustration = diagramAsCover.has(t.id);
-    return {
-      ...original,
-      ...t,
-      diagram: illustration ? null : diagram,
-      ...(illustration
-        ? {
-            image: diagram,
-            caption: t.title + '：原创概念关系示意图，非观测影像或工程图纸',
-            credit: 'SPACE PLUS / 原创教学示意',
-          }
-        : {}),
-    };
-  }),
+  ...topics.map((topic) => ({ ...topic, module: 'observatory' })),
 ];

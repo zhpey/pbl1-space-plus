@@ -1,6 +1,7 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const { pathToFileURL } = require('node:url');
 const { rolldown } = require(process.env.PBL_ROLLDOWN || 'rolldown');
 const { PurgeCSS } = require('purgecss');
 const { transform: transformCss } = require('lightningcss');
@@ -9,6 +10,7 @@ const { siteUrl } = require('../site.config.cjs');
 const { cleanOldBuilds } = require('./clean-old-builds.cjs');
 const { optimizeImages } = require('./optimize-images.cjs');
 const root = path.resolve(__dirname, '..');
+const outputComments = { legal: true, annotation: false, jsdoc: false };
 const cssTargets = {
   chrome: 111 << 16,
   edge: 111 << 16,
@@ -38,6 +40,9 @@ const cssFiles = [
   'styles/pages/fast-preview.css',
   'styles/components/instruments.css',
   'styles/components/lesson-reader.css',
+  'styles/components/member-observation.css',
+  'styles/components/member-gallery.css',
+  'styles/components/space-plus-entry.css',
   'styles/themes/sci-fi-effects.css',
   'styles/base/accessibility.css',
 ];
@@ -163,6 +168,9 @@ function launchMarkup(base, title, intro) {
   if (base === './') {
     links.unshift(`<a href="${base}sunrise.html">轨道日出 <span aria-hidden="true">↗</span></a>`);
   }
+  links.push(`<a href="${base}media-archive/">观测档案 <span aria-hidden="true">↗</span></a>`);
+  links.push(`<a href="${base}space-plus/index.html">生命与异世界 <span aria-hidden="true">↗</span></a>`);
+  links.push(`<a href="${base}space-plus/journey.html">从宇宙起源到未来 <span aria-hidden="true">↗</span></a>`);
 
   return `<main id="launch-preview" class="launch-preview">
       <a class="launch-brand" href="${base}">太空<sup>+</sup> <span>SPACE PLUS</span></a>
@@ -187,16 +195,43 @@ function escapeXml(value) {
     (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[char]
   );
 }
+async function prepareMemberGallery() {
+  const readModule = (file) => import(pathToFileURL(path.join(root, file)).href);
+  const [{ imageRecords }, { deepSkyRecords }, { solarSystemImageRecords }] = await Promise.all([
+    readModule('media-archive/image-records.js'),
+    readModule('media-archive/deep-sky/records.js'),
+    readModule('media-archive/solar-system/records.js'),
+  ]);
+  const records = new Map(
+    [...imageRecords, ...deepSkyRecords, ...solarSystemImageRecords].map((record) => [record.id, record])
+  );
+  const galleries = await Promise.all(
+    pages.slice(1).map(([directory]) => readModule(path.join(directory, 'observation-gallery.js')))
+  );
+  const used = {};
+  for (const { observationGallery: { entries } } of galleries) {
+    for (const { record: id } of entries) {
+      const { thumbnail, title, credit } = records.get(id) || {};
+      if (!thumbnail) throw new Error(`Missing observation gallery image: ${id}`);
+      await fs.access(path.join(root, 'media-archive', thumbnail));
+      used[id] = { thumbnail, title, credit };
+    }
+  }
+  const source = `export const galleryRecords = ${JSON.stringify(used, null, 2)};\n`;
+  await fs.writeFile(path.join(root, 'js/member-gallery-records.generated.js'), source);
+}
 async function run() {
   const modes = process.argv.slice(2).filter((arg) => arg === '--dev' || arg === '--prod');
   if (modes.length > 1) throw new Error('Choose either --dev or --prod.');
   const mode = modes[0] === '--dev' ? 'dev' : 'prod';
   const imageResult = await optimizeImages();
+  await prepareMemberGallery();
   if (imageResult.manifestChanged)
     console.log(`Prepared responsive image manifest for ${imageResult.images} sources.`);
   const vendor = path.join(root, 'vendor/three');
   const build = await rolldown({
     input: { site: path.join(root, 'js/main.js') },
+    experimental: { attachDebugInfo: 'none' },
     plugins: [
       {
         name: 'local-three',
@@ -213,10 +248,24 @@ async function run() {
     format: 'es',
     entryFileNames: 'public-[name]-[hash].js',
     chunkFileNames: 'public-[name]-[hash].js',
+    comments: outputComments,
     minify: mode === 'prod',
   });
   const entry = output.find((item) => item.type === 'chunk' && item.isEntry);
   if (!entry) throw new Error('No site entry was generated.');
+  await Promise.all(
+    [['main', 'public-expansion'], ['journey', 'public-journey']].map(async ([source, output]) => {
+      const expansion = await rolldown({
+        input: path.join(root, 'space-plus', source + '.js'),
+        experimental: { attachDebugInfo: 'none' },
+      });
+      await expansion.write({
+        file: path.join(root, 'space-plus', output + '.js'),
+        format: 'iife',
+        comments: outputComments,
+      });
+    })
+  );
   const staticImports = new Set();
   function collectImports(chunk) {
     for (const name of chunk.imports) {
@@ -248,7 +297,9 @@ async function run() {
             css: [{ raw: css }],
             dynamicAttributes: [/^data-/, /^aria-/],
             rejected: true,
-            safelist: { greedy: [/^od-sphere-/, /^cosmos-world-/, /^lesson-room--/] },
+            safelist: {
+              greedy: [/^od-sphere-/, /^cosmos-world-/, /^lesson-room--/, /^member-observation--/, /^member-gallery--/],
+            },
           })
         )[0]
       : { css, rejected: [] };
@@ -349,6 +400,9 @@ async function run() {
   const sitemapUrls = [
     ...pages.map(([directory]) => absoluteUrl(directory ? `${encodeURI(directory)}/` : '')),
     absoluteUrl('sunrise.html'),
+    absoluteUrl('media-archive/'),
+    absoluteUrl('space-plus/'),
+    absoluteUrl('space-plus/journey.html'),
   ];
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.map((url) => `  <url><loc>${escapeXml(url)}</loc></url>`).join('\n')}\n</urlset>\n`;
   await fs.writeFile(path.join(root, 'sitemap.xml'), sitemap);

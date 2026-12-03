@@ -4,6 +4,66 @@ const sky = n('NASA · 观星指南', 'skywatching/');
 const moon = n('NASA · 月相', 'moon/moon-phases/');
 const small = n('NASA · 小行星、彗星与流星', 'asteroids-comets-meteors/facts/');
 export const sources = {
+  'mercury-solar-day': n('NASA · 水星自转、公转与太阳日', 'mercury/facts/'),
+  'venus-volcanism': [
+    'NASA · 麦哲伦号金星火山变化研究',
+    'https://www.nasa.gov/solar-system/nasas-magellan-data-reveals-volcanic-activity-on-venus/',
+  ],
+  'ingenuity-flight': n('NASA · 机智号火星直升机', 'mission/mars-2020-perseverance/ingenuity-mars-helicopter/'),
+  'cassini-occultation': n('NASA · 卡西尼号无线电科学仪器', 'mission/cassini/spacecraft/cassini-orbiter/radio-science-subsystem/'),
+  'ganymede-magnetosphere': n(
+    'NASA · 哈勃观测木卫三极光与地下海洋',
+    'missions/hubble/nasas-hubble-observations-suggest-underground-ocean-on-jupiters-largest-moon/'
+  ),
+  'triton-geysers': n('NASA · 海卫一及其喷流', 'neptune/moons/triton/'),
+  'geostationary-orbit': n(
+    'NASA · 地球卫星轨道目录',
+    'earth/earth-observatory/catalog-of-earth-satellite-orbits/'
+  ),
+  'perseverance-edl': [
+    'NASA · 毅力号着陆前任务说明',
+    'https://www.nasa.gov/solar-system/7-things-to-know-about-the-nasa-rover-about-to-land-on-mars/',
+  ],
+  'landsat-repeat': n('NASA · Landsat 9 全球重复成像', 'mission/landsat-9/'),
+  'parker-heat': [
+    'NASA · 帕克太阳探测器的隔热设计',
+    'https://www.nasa.gov/solar-system/traveling-to-the-sun-why-wont-parker-solar-probe-melt/',
+  ],
+  'dawn-ion': n('NASA · 黎明号离子推进技术', 'mission/dawn/technology/ion-propulsion/'),
+  'voyager-power': n('NASA · 旅行者号的航天器与供电', 'mission/voyager/spacecraft/'),
+  'sky-geometry': ['OpenStax · 天球与恒星的视运动', 'https://openstax.org/books/astronomy-2e/pages/2-1-the-sky-above'],
+  'twilight-stages': ['美国国家气象局 · 曙暮光的三个阶段', 'https://www.weather.gov/fsd/twilight'],
+  'telescope-optics': ['OpenStax · 望远镜', 'https://openstax.org/books/astronomy-2e/pages/6-1-telescopes'],
+  'galilean-moons': n('NASA · 木星的卫星', 'jupiter/jupiter-moons/'),
+  'station-pass': ['NASA · 国际空间站过境预报', 'https://www.nasa.gov/spot-the-station/'],
+  'supernova-neutrinos': [
+    'Kamiokande 合作组 · SN 1987A 的中微子观测',
+    'https://doi.org/10.1103/PhysRevLett.58.1490',
+  ],
+  'fast-radio-bursts': ['CHIME · 快速射电暴观测', 'https://chime-experiment.ca/en/science/frb'],
+  'desi-bao': ['DESI 合作组 · 重子声学振荡首年测量', 'https://arxiv.org/abs/2404.03002'],
+  'stellar-diameters': [
+    'OpenStax · 恒星直径的测量',
+    'https://openstax.org/books/astronomy-2e/pages/18-3-diameters-of-stars',
+  ],
+  'standard-siren': ['LIGO/Virgo 等 · GW170817 标准汽笛测距', 'https://arxiv.org/abs/1710.05835'],
+  'ccd-reduction': [
+    'Astropy · CCD 图像校准与测光指南',
+    'https://www.astropy.org/ccd-reduction-and-photometry-guide/v/dev/notebooks/00-00-Preface.html',
+  ],
+  'image-combination': [
+    'Astropy ccdproc · 多帧合成与异常值处理',
+    'https://docs.astropy.org/projects/ccdproc/en/latest/image_combination.html',
+  ],
+  'photutils-psf': [
+    'Astropy Photutils · 点扩展函数匹配',
+    'https://docs.astropy.org/projects/photutils/en/stable/user_guide/psf_matching.html',
+  ],
+  'iraspec-wavecal': [
+    'IRAF · 参考谱线识别与波长标定',
+    'https://iraf.readthedocs.io/en/latest/tasks/noao/onedspec/identify.html',
+  ],
+  'ixpe-crab': n('NASA · IXPE 的 X 射线偏振观测', 'mission/ixpe/'),
   'mars-insight': n('NASA · 洞察号火星地震观测', 'mission/insight/'),
   'deep-space-network': [
     'NASA · 深空网',

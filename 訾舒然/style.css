@@ -11,6 +11,30 @@
 .image-exhibition .page-head {
   max-width: 700px;
 }
+.image-exhibition .gallery-actions {
+  display: flex;
+  pointer-events: auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 11px 22px;
+  margin-top: 17px;
+}
+.image-exhibition .gallery-story-link,
+.image-exhibition .gallery-archive-link {
+  color: #d2b49b;
+  font-size: 12px;
+  text-decoration: none;
+}
+.image-exhibition .gallery-archive-link {
+  padding: 5px 9px;
+  border: 1px solid #b9c8d22b;
+  color: #b7c7d2;
+}
+.image-exhibition .gallery-story-link:hover,
+.image-exhibition .gallery-archive-link:hover {
+  border-color: #d2b49b88;
+  color: #f0c49e;
+}
 .image-exhibition .gallery-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
